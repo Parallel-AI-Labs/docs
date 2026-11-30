@@ -4336,7 +4336,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4344,7 +4344,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -8105,7 +8105,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8113,7 +8113,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8248,7 +8248,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8256,7 +8256,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8421,7 +8421,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8429,7 +8429,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9321,14 +9321,14 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9336,7 +9336,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9439,14 +9439,14 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9454,7 +9454,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9566,7 +9566,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9574,7 +9574,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9721,7 +9721,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9729,7 +9729,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10163,7 +10163,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10171,7 +10171,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10269,7 +10269,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10277,7 +10277,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10405,7 +10405,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10413,7 +10413,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10464,7 +10464,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10472,7 +10472,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19031,7 +19031,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19039,7 +19039,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19101,7 +19101,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19109,7 +19109,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22833,7 +22833,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22841,7 +22841,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23053,7 +23053,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23061,7 +23061,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23127,7 +23127,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23135,7 +23135,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31081,7 +31081,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31089,7 +31089,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36236,7 +36236,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36244,7 +36244,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36347,7 +36347,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36355,7 +36355,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55082,7 +55082,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55090,7 +55090,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55185,7 +55185,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55193,7 +55193,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -81034,6 +81034,10 @@
                             "type": "string",
                             "description": "Smart list ID whose rows become recipients"
                           },
+                          "listConditions": {
+                            "type": "object",
+                            "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                          },
                           "fieldMappings": {
                             "type": "object",
                             "description": "Field mapping for resolving recipient email from a list row"
@@ -81068,7 +81072,7 @@
                           },
                           "totalRecipients": {
                             "type": "integer",
-                            "description": "Total rows in the associated smart list at read time"
+                            "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                           },
                           "delivered": {
                             "type": "integer",
@@ -81256,6 +81260,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -81290,7 +81298,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -81405,6 +81413,10 @@
                   "listId": {
                     "type": "string",
                     "description": "ID of the smart list whose rows become recipients"
+                  },
+                  "listConditions": {
+                    "type": "object",
+                    "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                   },
                   "fieldMappings": {
                     "type": "object",
@@ -81560,6 +81572,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -81594,7 +81610,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -81788,6 +81804,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -81822,7 +81842,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -81937,6 +81957,10 @@
                   "listId": {
                     "type": "string",
                     "description": "Smart list ID whose rows become recipients"
+                  },
+                  "listConditions": {
+                    "type": "object",
+                    "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                   },
                   "fieldMappings": {
                     "type": "object",
@@ -82180,7 +82204,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82188,7 +82212,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82302,6 +82326,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -82336,7 +82364,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -82533,6 +82561,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -82567,7 +82599,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -82764,6 +82796,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -82798,7 +82834,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -82995,6 +83031,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -83029,7 +83069,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -83251,6 +83291,10 @@
                       "type": "string",
                       "description": "Smart list ID whose rows become recipients"
                     },
+                    "listConditions": {
+                      "type": "object",
+                      "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -83285,7 +83329,7 @@
                     },
                     "totalRecipients": {
                       "type": "integer",
-                      "description": "Total rows in the associated smart list at read time"
+                      "description": "Rows in the associated smart list that match listConditions at read time, or the materialized recipient count once sending starts"
                     },
                     "delivered": {
                       "type": "integer",
@@ -83493,6 +83537,188 @@
             }
           },
           "description": "Test email target"
+        }
+      }
+    },
+    "/api/v0/marketing-campaigns/{campaignId}/recipients/preview": {
+      "post": {
+        "tags": [
+          "Marketing Campaigns"
+        ],
+        "operationId": "marketing_campaigns_previewCampaignRecipients",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "No list chosen, invalid conditions, or the campaign is already sending/sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Campaign not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Who the campaign would send to right now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "listRowId": {
+                            "type": "string",
+                            "description": "Smart list row this recipient comes from"
+                          },
+                          "email": {
+                            "type": "string",
+                            "description": "Address the email would go to (null when the row has none)"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Name from the row, when it has one"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "\"pending\" (will be sent) or \"skipped\""
+                          },
+                          "reason": {
+                            "type": "string",
+                            "description": "Why a row is skipped: no email, duplicate email or unsubscribed"
+                          }
+                        }
+                      },
+                      "description": "One page of recipients, in send order"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Items matching the status and search filters"
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "matchingRows": {
+                          "type": "integer",
+                          "description": "List rows that match listConditions (all rows when there are none)"
+                        },
+                        "willSend": {
+                          "type": "integer",
+                          "description": "Recipients the campaign would send to"
+                        },
+                        "skipped": {
+                          "type": "integer",
+                          "description": "Matching rows that would be skipped"
+                        },
+                        "skippedReasons": {
+                          "type": "object",
+                          "description": "Skipped rows counted by reason"
+                        }
+                      },
+                      "description": "Totals for the whole audience"
+                    }
+                  },
+                  "description": "Who the campaign would send to right now"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Preview who a draft or scheduled campaign would send to, before sending.",
+        "description": "Applies exactly the rules the real send uses: the smart list, its\nlistConditions, the email field mapping, and skipping rows with no email,\nduplicate addresses and unsubscribed addresses. Nothing is sent or saved.\nRecipients are chosen for real when sending starts, so rows added or\nchanged after a preview can still change the final audience.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "listId": {
+                    "type": "string",
+                    "description": "Override smart list to preview instead of the saved one"
+                  },
+                  "listConditions": {
+                    "type": "object",
+                    "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                  },
+                  "fieldMappings": {
+                    "type": "object",
+                    "description": "Override email field mapping, e.g. {\"email\": [\"Work Email\"]}"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Only return items with this status: \"pending\" (will be sent) or \"skipped\""
+                  },
+                  "search": {
+                    "type": "string",
+                    "description": "Case-insensitive match on email or name"
+                  },
+                  "page": {
+                    "type": "integer",
+                    "description": "1-indexed page, default 1"
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "description": "Page size, 1-100, default 25"
+                  }
+                },
+                "description": "Preview who the campaign would send to right now, using exactly the rules the real send uses. Nothing is sent or saved. listId, listConditions and fieldMappings preview unsaved changes and fall back to the saved campaign when omitted."
+              }
+            }
+          },
+          "description": "Optional unsaved audience settings, filters and paging"
         }
       }
     },
@@ -83745,7 +83971,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -83753,7 +83979,7 @@
             }
           },
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87541,7 +87767,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87549,7 +87775,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -87640,7 +87866,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87648,7 +87874,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -88880,7 +89106,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88888,7 +89114,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {

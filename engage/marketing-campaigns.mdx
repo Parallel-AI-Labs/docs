@@ -27,6 +27,7 @@ A marketing campaign is a **one-time broadcast email** sent from a sender profil
    - **Sender Profile** — who the email comes from (required)
    - **From Name** and **Reply-To** — optional overrides
    - **Smart List** — the audience for this campaign
+   - **Send only to rows where** — *(optional)* conditions that send to part of the list, such as `Segment` equals `Customer`. Leave it empty to send to the whole list
    - **Advanced → Email field** — pick which list column holds the email address (auto-detected in most cases)
 5. Build the email body:
    - **Visual Builder** — a drag-and-drop email editor
@@ -39,6 +40,24 @@ A marketing campaign is a **one-time broadcast email** sent from a sender profil
 8. Click **Save**, **Save & Schedule**, or **Save & Send Now**
 
 > **Sender tip:** For bulk sending, use a dedicated sending profile (such as one backed by a high-volume email service). Personal inbox profiles work but show a warning — they aren't built for large sends.
+
+## Sending to Part of a List
+
+You don't need a separate Smart List for each audience. Add a column that labels each contact (for example `Segment` with values like `Customer`, `Past signup` and `Newsletter`), then give each campaign its own conditions under **Send only to rows where**. Each campaign goes only to the rows that match.
+
+- Conditions use the same columns and operators as Smart List action conditions, including action columns such as a Router or Decision column.
+- Conditions ignore upper and lower case, so `Tags` contains `agency` matches a contact tagged `Agency`. To reach contacts tagged agency **or** entrepreneur, set the match to `OR` and add one `Tags` contains condition for each tag.
+- After you save, the editor shows how many rows match.
+- Recipients are picked when sending starts. Rows added or relabeled after that don't join a campaign that is already sending.
+- Through the API or MCP, set `listConditions` on the campaign, for example `{"combinator": "AND", "filters": [{"field": "Segment", "operator": "equals", "value": "Customer"}], "groups": []}`.
+
+## Previewing Recipients
+
+Click **Preview** under the Smart List to see exactly who the campaign would go to right now. The preview uses the same rules as the real send: the list, its conditions and the email column. It shows how many people will get the email and lists every matching row as **Will send** or **Skipped** (no email, a repeat of an address already on the list, or unsubscribed). You can search by email or name, and nothing is sent or saved.
+
+Clicking **Send** opens the same preview as a final review, with **Send** at the bottom. Recipients are picked for real when sending starts, so rows added or changed after you preview can still change the final audience.
+
+Through the API or MCP, call `POST /api/v0/marketing-campaigns/{campaignId}/recipients/preview`.
 
 ## Using Templates
 
@@ -127,7 +146,7 @@ The campaign detail view also includes a per-recipient table (search by email) a
 
 ## How It Connects
 
-- **[Smart Lists](/find-enrich/smart-lists)** — every campaign targets one list; build and enrich it first
+- **[Smart Lists](/find-enrich/smart-lists)** — every campaign targets one list, optionally narrowed by conditions; build and enrich it first
 - **[Enrichment](/find-enrich/lead-data/enrichment)** — fill in missing emails before you send
 - **[Integrations](/settings/integrations)** — sending profiles are backed by your connected email services
 
