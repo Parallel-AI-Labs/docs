@@ -39,6 +39,10 @@
       "description": "OpenAI-compatible chat completions API."
     },
     {
+      "name": "Co-Founder",
+      "description": "The Co-Founder writes posts, first messages, follow-ups and replies each day and holds them in a queue for the owner. Read the queue (approvals_listApprovals with status=pending), approve or reject an item (approvals_updateApproval; approving sends or publishes it), have a draft rewritten from a note (approvals_reviseApproval), and manage the Co-Founder itself: status, start, feedback and standing rules, who it targets, the owner's angle, and each channel's mode (approval, autopilot or off)."
+    },
+    {
       "name": "Companies",
       "description": "Manage companies and workspaces. Each company has its own agents, lists, sequences, and other resources."
     },
@@ -2057,7 +2061,7 @@
         "operationId": "documents_getDocumentContents",
         "parameters": [
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2065,7 +2069,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2124,7 +2128,7 @@
         "operationId": "documents_getDocument",
         "parameters": [
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2132,7 +2136,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -8101,7 +8105,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8109,7 +8113,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8244,7 +8248,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8252,7 +8256,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8417,7 +8421,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8425,7 +8429,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9324,7 +9328,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9332,7 +9336,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9442,7 +9446,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9450,7 +9454,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9562,7 +9566,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9570,7 +9574,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9717,7 +9721,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9725,7 +9729,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -22829,7 +22833,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22837,7 +22841,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27771,7 +27775,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27779,7 +27783,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28177,7 +28181,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28185,7 +28189,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28253,7 +28257,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28261,7 +28265,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31077,7 +31081,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31085,7 +31089,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39602,7 +39606,7 @@
                   },
                   "tiktokPost": {
                     "type": "object",
-                    "description": "Required to publish tiktok_video content: {privacyLevel (one of the account's privacyLevelOptions, see GET /api/v0/content/tiktok-creator), title?, allowComment?, allowDuet?, allowStitch?, brandOrganic?, brandedContent?}. A TikTok cannot be scheduled."
+                    "description": "Required to publish tiktok_video content: {privacyLevel (one of the account's privacyLevelOptions, see GET /api/v0/content/tiktok-creator), caption? (up to 2,200 characters), allowComment?, allowDuet?, allowStitch?, brandOrganic?, brandedContent?}. A TikTok cannot be scheduled."
                   }
                 },
                 "required": [
@@ -51461,6 +51465,1850 @@
         "summary": "Upload a single brand kit image (favicon/logo/custom) via multipart form data."
       }
     },
+    "/api/v0/approvals": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_listApprovals",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "One or more of pending, approved, rejected, comma-separated. `pending` is the queue waiting on the owner."
+            },
+            "description": "One or more of pending, approved, rejected, comma-separated. `pending` is the queue waiting on the owner."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "One of post, lead, follow_up, reply: a social or blog post, a first message to a new person, a follow-up message, or a reply."
+            },
+            "description": "One of post, lead, follow_up, reply: a social or blog post, a first message to a new person, a follow-up message, or a reply."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number, starting at 1.",
+              "default": 1
+            },
+            "description": "Page number, starting at 1."
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Results per page (max 100).",
+              "default": 20
+            },
+            "description": "Results per page (max 100)."
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The queue, or decided items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "companyId": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "One of post, lead, follow_up, reply."
+                          },
+                          "channel": {
+                            "type": "string",
+                            "description": "Where it goes out, e.g. email or linkedin."
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "preview": {
+                            "type": "object",
+                            "description": "What the owner reviews: the draft itself."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "One of pending, approved, rejected."
+                          },
+                          "feedback": {
+                            "type": "string"
+                          },
+                          "resultRefs": {
+                            "type": "object",
+                            "description": "What carrying out the decision produced."
+                          },
+                          "errorMessage": {
+                            "type": "string",
+                            "description": "Why an approved item failed to go out."
+                          },
+                          "decidedDate": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "executedDate": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "created_date": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "description": "One item of the Co-Founder's work, waiting on the owner or already decided."
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total matching items across all pages."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Approvals by priority then newest, filterable by type and one or more comma-separated statuses."
+      }
+    },
+    "/api/v0/approvals/{approvalId}": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_getApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "One of post, lead, follow_up, reply."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Where it goes out, e.g. email or linkedin."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "preview": {
+                      "type": "object",
+                      "description": "What the owner reviews: the draft itself."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "One of pending, approved, rejected."
+                    },
+                    "feedback": {
+                      "type": "string"
+                    },
+                    "resultRefs": {
+                      "type": "object",
+                      "description": "What carrying out the decision produced."
+                    },
+                    "errorMessage": {
+                      "type": "string",
+                      "description": "Why an approved item failed to go out."
+                    },
+                    "decidedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "executedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "created_date": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "description": "One item of the Co-Founder's work, waiting on the owner or already decided."
+                }
+              }
+            }
+          }
+        },
+        "summary": "One item of the Co-Founder's work, with its full draft.",
+        "description": "A waiting TikTok post also has `tiktokCreator`: the account it goes to and what it may post."
+      },
+      "patch": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_updateApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already decided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The item after the change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "One of post, lead, follow_up, reply."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Where it goes out, e.g. email or linkedin."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "preview": {
+                      "type": "object",
+                      "description": "What the owner reviews: the draft itself."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "One of pending, approved, rejected."
+                    },
+                    "feedback": {
+                      "type": "string"
+                    },
+                    "resultRefs": {
+                      "type": "object",
+                      "description": "What carrying out the decision produced."
+                    },
+                    "errorMessage": {
+                      "type": "string",
+                      "description": "Why an approved item failed to go out."
+                    },
+                    "decidedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "executedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "created_date": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "description": "One item of the Co-Founder's work, waiting on the owner or already decided."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Approve or reject a waiting item, or edit its words.",
+        "description": "Send `status` (approved or rejected) with optional `feedback` to decide it. Approving carries it out: the email or message is sent, or the post is published. Send `copy` to change an email or message before it goes. Only waiting items can be changed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "description": "approved or rejected. Approving carries the item out: the email or message is sent, or the post is published. Rejecting skips it."
+                  },
+                  "feedback": {
+                    "type": "string",
+                    "description": "A note to the Co-Founder that goes with the decision."
+                  },
+                  "copy": {
+                    "type": "object",
+                    "properties": {
+                      "subject": {
+                        "type": "string",
+                        "description": "Emails only."
+                      },
+                      "body": {
+                        "type": "string"
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "A LinkedIn connection note."
+                      }
+                    },
+                    "description": "The owner's own edit of an email or message. It goes out exactly as edited; who it goes to never changes. Posts are changed with reviseApproval instead."
+                  }
+                },
+                "description": "Decide a waiting item, edit its words, or both in one call."
+              }
+            }
+          },
+          "description": "The decision, an edit, or both"
+        }
+      }
+    },
+    "/api/v0/approvals/{approvalId}/revise": {
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_reviseApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already decided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Have a waiting Co-Founder draft rewritten from the owner's `note`. It stays waiting and comes back to the",
+        "description": "queue rewritten, for approval. The note changes only this draft, unless the owner chose `makeRule`: then it\nalso becomes standing rules for all work, and the other waiting drafts that break them are rewritten too.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "description": "What to change about the draft, in plain words."
+                  },
+                  "makeRule": {
+                    "type": "boolean",
+                    "description": "Also make the note a standing rule for all future work, and rewrite the other waiting drafts that break it (default false)."
+                  }
+                },
+                "required": [
+                  "note"
+                ]
+              }
+            }
+          },
+          "description": "What to change"
+        }
+      }
+    },
+    "/api/v0/approvals/{approvalId}/posted": {
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_markApprovalPosted",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The item, marked done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "One of post, lead, follow_up, reply."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Where it goes out, e.g. email or linkedin."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "preview": {
+                      "type": "object",
+                      "description": "What the owner reviews: the draft itself."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "One of pending, approved, rejected."
+                    },
+                    "feedback": {
+                      "type": "string"
+                    },
+                    "resultRefs": {
+                      "type": "object",
+                      "description": "What carrying out the decision produced."
+                    },
+                    "errorMessage": {
+                      "type": "string",
+                      "description": "Why an approved item failed to go out."
+                    },
+                    "decidedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "executedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "created_date": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "description": "One item of the Co-Founder's work, waiting on the owner or already decided."
+                }
+              }
+            }
+          }
+        },
+        "summary": "The owner posted a waiting Instagram, Facebook or LinkedIn post themselves: it is done, and nothing goes out."
+      }
+    },
+    "/api/v0/approvals/{approvalId}/restore": {
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_restoreApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The item, waiting again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "companyId": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "One of post, lead, follow_up, reply."
+                    },
+                    "channel": {
+                      "type": "string",
+                      "description": "Where it goes out, e.g. email or linkedin."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "preview": {
+                      "type": "object",
+                      "description": "What the owner reviews: the draft itself."
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "One of pending, approved, rejected."
+                    },
+                    "feedback": {
+                      "type": "string"
+                    },
+                    "resultRefs": {
+                      "type": "object",
+                      "description": "What carrying out the decision produced."
+                    },
+                    "errorMessage": {
+                      "type": "string",
+                      "description": "Why an approved item failed to go out."
+                    },
+                    "decidedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "executedDate": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "created_date": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "description": "One item of the Co-Founder's work, waiting on the owner or already decided."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Undo a skip: the item waits in the queue again."
+      }
+    },
+    "/api/v0/approvals/{approvalId}/retry": {
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "approvals_retryApproval",
+        "parameters": [
+          {
+            "name": "approvalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Carry out a failed approved item again."
+      }
+    },
+    "/api/v0/co-founder/accounts": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_getMainAccounts",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The main account per slot, as {slot: {kind, id}}, and the social platforms the business leads with",
+        "description": "(postChannels, in order), so setup shows those first."
+      }
+    },
+    "/api/v0/co-founder/accounts/{slot}/posts-yourself": {
+      "put": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_setPostsYourself",
+        "parameters": [
+          {
+            "name": "slot",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The owner posts this platform's posts themselves (`on` true) or not; returns {postsYourself}.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "type": "boolean",
+                    "description": "True (default) when the owner posts this platform by hand."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/accounts/{slot}/mode": {
+      "put": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_setChannelMode",
+        "parameters": [
+          {
+            "name": "slot",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Turn a channel off, to waiting for approval, or onto autopilot (`mode`); returns {autopilot, channelsOff}.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "description": "One of off, approval, autopilot. approval holds each draft for the owner; autopilot sends without waiting (blog, linkedin, facebook, instagram, email, linkedinOutreach only); off stops drafts for the channel. Channels: blog, linkedin, facebook, instagram, email, linkedinOutreach, tiktok."
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/status": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_getStatus",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Whether the Co-Founder has been started, and its daily task's state."
+      }
+    },
+    "/api/v0/co-founder/start": {
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_start",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start (or resume) the Co-Founder and run it now. Send `timezone` for its daily schedule.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "timezone": {
+                    "type": "string",
+                    "description": "IANA timezone for the daily run, e.g. America/Los_Angeles."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/angle": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_getAngle",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The questions that draw out what sets the owner apart (written for this business the first time), the",
+        "description": "owner's answers and their angle."
+      },
+      "put": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_setAngle",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Send `answers` ([{question, answer}]) to save them and write the angle from them, or `statement` to",
+        "description": "save the owner's own wording of it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Answers to the getAngle questions: [{question, answer}]."
+                  },
+                  "statement": {
+                    "type": "string",
+                    "description": "What sets the owner apart, in their own words."
+                  }
+                },
+                "description": "Send `answers` to have the angle written from them, or `statement` to save your own wording."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/feedback": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_getFeedback",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The standing rules, feedback waiting to be read, and what came of recent feedback."
+      },
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_addFeedback",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Send the Co-Founder feedback (`text`). It reads it right away and decides what becomes a rule.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "Feedback for the Co-Founder. It reads it right away and decides what becomes a rule."
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/rules/{ruleId}": {
+      "delete": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_deleteRule",
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete a standing rule."
+      }
+    },
+    "/api/v0/co-founder/targeting": {
+      "get": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_getTargeting",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Who the Co-Founder is targeting: the customers it writes for and the groups of people it looks for."
+      },
+      "post": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_addTargetingSegment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a group: `name`, `description`, `titles`, `companySizes`, `sizeMin`, `sizeMax`, `industries`,",
+        "description": "`keywords`, `countries` and `companyCountries` (two-letter codes), `cities`, `states`, `companyCities`.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "titles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "companySizes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "sizeMin": {
+                    "type": "integer"
+                  },
+                  "sizeMax": {
+                    "type": "integer"
+                  },
+                  "industries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "countries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Two-letter country codes for where the person is."
+                  },
+                  "companyCountries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Two-letter country codes for the company."
+                  },
+                  "cities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "states": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "companyCities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "A group of people to look for: `name`, `description`, `titles`, `companySizes`, `sizeMin`, `sizeMax`, `industries`, `keywords`, `countries` and `companyCountries` (two-letter codes), `cities`, `states`, `companyCities`. On edit, fields left out are kept."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/targeting/audience": {
+      "put": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_setTargetingAudience",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rewrite who the customers are (`description`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "description": "Who the customers are, in plain words."
+                  }
+                },
+                "required": [
+                  "description"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/co-founder/targeting/{icpId}": {
+      "put": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_setTargetingSegment",
+        "parameters": [
+          {
+            "name": "icpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Edit one group: `name`, `description`, `titles`, `companySizes`, `sizeMin`, `sizeMax`, `industries`,",
+        "description": "`keywords`, `countries` and `companyCountries` (two-letter codes), `cities`, `states`, `companyCities`.\nFields left out are kept.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "titles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "companySizes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "sizeMin": {
+                    "type": "integer"
+                  },
+                  "sizeMax": {
+                    "type": "integer"
+                  },
+                  "industries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "countries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Two-letter country codes for where the person is."
+                  },
+                  "companyCountries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Two-letter country codes for the company."
+                  },
+                  "cities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "states": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "companyCities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "A group of people to look for: `name`, `description`, `titles`, `companySizes`, `sizeMin`, `sizeMax`, `industries`, `keywords`, `countries` and `companyCountries` (two-letter codes), `cities`, `states`, `companyCities`. On edit, fields left out are kept."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Co-Founder"
+        ],
+        "operationId": "co_founder_removeTargetingSegment",
+        "parameters": [
+          {
+            "name": "icpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Stop looking for one group. Its customer profile stays."
+      }
+    },
     "/api/v0/voices": {
       "get": {
         "tags": [
@@ -53234,7 +55082,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53242,7 +55090,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53337,7 +55185,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53345,7 +55193,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -61533,7 +63381,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61541,7 +63389,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61580,7 +63428,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61588,7 +63436,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61666,7 +63514,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61674,7 +63522,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61715,7 +63563,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -61723,7 +63571,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -82472,7 +84320,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82480,7 +84328,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82539,7 +84387,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82547,7 +84395,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82635,7 +84483,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82643,7 +84491,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82704,7 +84552,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82712,7 +84560,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -84442,7 +86290,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -84450,7 +86298,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
