@@ -36,6 +36,7 @@ A marketing campaign is a **one-time broadcast email** sent from a sender profil
    - **Send Now** — begins sending immediately
    - **Schedule for Later** — pick a date, time, and timezone
    - *(Optional)* set per-day **send windows** so email only goes out during chosen hours
+   - *(Optional)* turn on **Send at each person's usual reading time** (see [Send-Time Optimization](#send-time-optimization))
 7. *(Recommended)* Send yourself a **test** first to check formatting and links
 8. Click **Save**, **Save & Schedule**, or **Save & Send Now**
 
@@ -50,6 +51,31 @@ You don't need a separate Smart List for each audience. Add a column that labels
 - After you save, the editor shows how many rows match.
 - Recipients are picked when sending starts. Rows added or relabeled after that don't join a campaign that is already sending.
 - Through the API or MCP, set `listConditions` on the campaign, for example `{"combinator": "AND", "filters": [{"field": "Segment", "operator": "equals", "value": "Customer"}], "groups": []}`.
+
+## A/B Testing
+
+Test up to three versions of a campaign on part of the list, then send the best one to everyone else.
+
+1. In the campaign editor, open **A/B test** and check **Test different versions of this email**
+2. Your campaign's own subject and content are version **A**. Give version **B** its own subject, and click **Design** if it should have different content too. Click **Add** for a version **C**
+3. Choose:
+   - **Test group** — the share of the list (10–50%) that gets the test, split evenly between the versions
+   - **Test for** — how long to wait after the test group is sent before picking a winner
+   - **Winner** — the best **click rate**, the best **open rate**, or **I'll pick it**
+4. Send or schedule the campaign as usual
+
+The test group is sent first. Once the test time is up, the winning version goes to the rest of the list. Open the campaign to see each version's sends, open rate and click rate; while it is waiting for a winner, click **Pick** next to a version to send it to everyone else right away. With **I'll pick it**, you get a notification when the test is over and the rest of the list waits until you pick.
+
+Every version uses version A's poll, sender and send windows. A/B settings are locked once sending starts. Through the API or MCP, set `abTest` on the campaign and call `POST /api/v0/marketing-campaigns/{campaignId}/ab-winner` to pick a winner.
+
+## Send-Time Optimization
+
+With **Send at each person's usual reading time** checked (under **Send time**), people who have opened or clicked your earlier campaigns get this one at the hour of day they usually do. Everyone else is sent in list order as usual.
+
+- It stays inside your send windows, so an hour outside them is skipped.
+- Nobody waits more than a day: after that, everyone left is sent.
+- It works best once you've sent a few campaigns, because it learns from past opens and clicks. Leave it off when the campaign is time-sensitive.
+- Through the API or MCP, set `sendTimeOptimization` to `true`.
 
 ## Previewing Recipients
 
@@ -143,6 +169,10 @@ Open a campaign to see its results, and use the metrics bar for an at-a-glance v
 | **Skipped** | Rows with no email, duplicates, or suppressed contacts |
 
 The campaign detail view also includes a per-recipient table (search by email) and a timeline of sends, opens, and clicks.
+
+### Opens and clicks by people
+
+Many company mail servers run every link in an incoming email through a security scanner, and some mail apps load every image as the email arrives. Those visits aren't people. Opens and clicks from them are left out of your campaign's numbers, A/B test results and send-time optimization, so open and click rates reflect real readers. Campaigns sent before this filtering began keep their original numbers.
 
 ## How It Connects
 
