@@ -19,6 +19,7 @@ Over MCP, every step below is one `platform_execute_action` call with the operat
 | A description of who to target: titles, seniority, industry, size, location | People search, then import or export |
 | A company domain or name, and you want people there | People search with the `companyDomain` or `company` filter |
 | One known person: email, LinkedIn URL, phone, or name with company | `leads_enrichContact` (emails and profile) or `leads_enrichPhone` |
+| An X (Twitter) profile | `leads_enrichXProfile` (emails and profile, and phones with `includePhone`) |
 | Contacts already in a Smart List that need emails or phones | The **Enrichment Waterfall** table action |
 | A list of companies, and you want people at each | The **Find Leads at Company** table action |
 | A Sales Navigator search | `lists_searchSalesNavigator`, then `lists_importLeadSearch` |
@@ -30,8 +31,8 @@ Enrichment always needs a person identifier. A company on its own is rejected wi
 | Operation | Data credits |
 |-----------|--------------|
 | `leads_listFieldOptions`, `leads_searchPeopleDatabase` | Free. Searching requires at least 1 data credit, or remaining capacity in your data-credit window, but never spends it. |
-| `leads_enrichContact`, or import/export with `includeEmail` (the default) | 1 per contact found |
-| `leads_enrichPhone`, or import/export with `includePhone` | 2 per phone number found |
+| `leads_enrichContact`, `leads_enrichXProfile`, or import/export with `includeEmail` (the default) | 1 per contact found |
+| `leads_enrichPhone`, `leads_enrichXProfile` with `includePhone`, or import/export with `includePhone` | 2 per phone number found |
 | **Find Leads at Company** table action | 1 per company that returns people |
 | `lists_searchSalesNavigator` | 1 per lead the search returns |
 
@@ -95,6 +96,26 @@ Call `leads_enrichContact` with any of `firstName`, `lastName`, `email`, `phone`
 Phone numbers come only from `leads_enrichPhone`, which takes the same identifiers. A LinkedIn URL gives the best match rate.
 
 To save the person, add them to a list with `lists_addRows`.
+
+### From an X Profile
+
+Call `leads_enrichXProfile` with `xUrl`. A full profile URL or just the handle both work:
+
+| `xUrl` value | Accepted |
+|--------------|----------|
+| `https://x.com/janedoe` | Yes |
+| `x.com/janedoe` or `twitter.com/janedoe` | Yes |
+| `@janedoe` or `janedoe` | Yes |
+| A link to a post, such as `https://x.com/janedoe/status/123` | Yes, the handle is taken from it |
+| Anything else, such as a LinkedIn URL | No, returns `400` |
+
+The public profile's name, company, and bio are used to find the person's LinkedIn profile, which is then enriched like `leads_enrichContact`. Set `includePhone: true` to also get phone numbers.
+
+It costs 1 data credit per contact found and 2 per phone number found, the same as `leads_enrichContact` and `leads_enrichPhone`.
+
+The response has `xProfile` (the handle, display name, bio, and the matched `linkedinUrl`), `results` and `count`, plus `phones` when you asked for them. If `xProfile.linkedinUrl` is `null`, the profile couldn't be matched to one person; this usually happens when the profile shows only a first name or a handle, or no company or role. If `xProfile` is `null`, the X account wasn't found. Neither costs anything.
+
+`leads_enrichContact` and `leads_enrichPhone` also accept `xUrl`, in the same forms, as an identifier.
 
 ## Enrich Contacts Already in a Smart List
 

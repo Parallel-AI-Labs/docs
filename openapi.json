@@ -4340,7 +4340,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4348,7 +4348,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -9325,7 +9325,7 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
@@ -9443,7 +9443,7 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
@@ -10167,7 +10167,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10175,7 +10175,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10273,7 +10273,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10281,7 +10281,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10409,7 +10409,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10417,7 +10417,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10468,7 +10468,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10476,7 +10476,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19049,7 +19049,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19057,7 +19057,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19119,7 +19119,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19127,7 +19127,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22280,7 +22280,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22288,7 +22288,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22386,7 +22386,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22394,7 +22394,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22514,7 +22514,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22522,7 +22522,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22851,7 +22851,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22859,7 +22859,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26755,7 +26755,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26763,7 +26763,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27043,7 +27043,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27051,7 +27051,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29075,7 +29075,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29083,7 +29083,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29182,7 +29182,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29190,7 +29190,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30941,7 +30941,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30949,7 +30949,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31013,7 +31013,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31021,7 +31021,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31099,7 +31099,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31107,7 +31107,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36361,7 +36361,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36369,7 +36369,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36472,7 +36472,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36480,7 +36480,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39697,7 +39697,7 @@
           }
         },
         "summary": "Publish content to a connected account.",
-        "description": "The request configures the destination and schedule, not the article body.\nBlog post bodies must remain Markdown in `variants.default`; the publisher\nconverts them to destination HTML automatically.\n\nCreate or save the Markdown body first. This endpoint accepts publishing\nconfiguration only, such as `publishAccount`, `collectionId`, and\n`scheduleDateTime`.",
+        "description": "The request configures the destination and schedule, not the article body.\nBlog post bodies must remain Markdown in `variants.default`; the publisher\nconverts them to destination HTML automatically.\n\nCreate or save the Markdown body first. This endpoint accepts publishing\nconfiguration only, such as `publishAccount`, `collectionId`, and\n`scheduleDateTime`.\n\nSend `crossPost: true` to post the piece to another account as well\n(cross-posting): a copy of the account's kind is made (a LinkedIn post\nsent to an X account becomes an X post) and published or scheduled, and\nthe response is that copy. The piece itself is left as it is.",
         "requestBody": {
           "required": true,
           "content": {
@@ -39728,6 +39728,10 @@
                   "collectionId": {
                     "type": "string",
                     "description": "Collection to publish into, instead of an integration. Any website showing the collection picks the post up on its next build."
+                  },
+                  "crossPost": {
+                    "type": "boolean",
+                    "description": "Post a copy of this piece to publishAccount (cross-posting): the copy is its own piece of that account's kind (linkedin_post, facebook_post, instagram_post, tiktok_video or x_post), published or scheduled, and is returned; this piece is unchanged. Social accounts only."
                   },
                   "tiktokPost": {
                     "type": "object",
@@ -40435,7 +40439,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40443,7 +40447,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41220,6 +41224,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41287,6 +41295,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41354,6 +41366,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41421,6 +41437,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41488,6 +41508,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41555,6 +41579,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41622,6 +41650,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41689,6 +41721,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41756,6 +41792,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41823,6 +41863,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41890,6 +41934,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -41957,6 +42005,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42024,6 +42076,10 @@
                                       "instagramIntegration": {
                                         "type": "string",
                                         "description": "Instagram integration ID for instagram_post"
+                                      },
+                                      "xIntegration": {
+                                        "type": "string",
+                                        "description": "X integration ID for x_post"
                                       }
                                     },
                                     "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42293,6 +42349,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42360,6 +42420,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42427,6 +42491,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42494,6 +42562,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42561,6 +42633,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42628,6 +42704,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42695,6 +42775,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42762,6 +42846,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42829,6 +42917,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42896,6 +42988,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -42963,6 +43059,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43030,6 +43130,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43097,6 +43201,10 @@
                                     "instagramIntegration": {
                                       "type": "string",
                                       "description": "Instagram integration ID for instagram_post"
+                                    },
+                                    "xIntegration": {
+                                      "type": "string",
+                                      "description": "X integration ID for x_post"
                                     }
                                   },
                                   "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43326,6 +43434,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43393,6 +43505,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43460,6 +43576,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43527,6 +43647,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43594,6 +43718,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43661,6 +43789,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43728,6 +43860,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43795,6 +43931,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43862,6 +44002,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43929,6 +44073,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -43996,6 +44144,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -44063,6 +44215,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -44130,6 +44286,10 @@
                                   "instagramIntegration": {
                                     "type": "string",
                                     "description": "Instagram integration ID for instagram_post"
+                                  },
+                                  "xIntegration": {
+                                    "type": "string",
+                                    "description": "X integration ID for x_post"
                                   }
                                 },
                                 "description": "Channel-specific settings (auto-publish, integrations, etc.)"
@@ -47625,7 +47785,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -47633,7 +47793,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48229,7 +48389,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48237,7 +48397,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48337,7 +48497,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48345,7 +48505,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48652,7 +48812,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48660,7 +48820,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48699,7 +48859,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48707,7 +48867,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48785,7 +48945,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48793,7 +48953,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48834,7 +48994,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48842,7 +49002,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52371,6 +52531,13 @@
                       }
                     },
                     "description": "The owner's own edit of an email or message. It goes out exactly as edited; who it goes to never changes. Posts are changed with reviseApproval instead."
+                  },
+                  "postTo": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Approving a post: the connected LinkedIn, Facebook, Instagram or X accounts (integration ids) to post it to, instead of its main account. A copy goes to each account of another platform (cross-posting). A TikTok account only for a TikTok post."
                   }
                 },
                 "description": "Decide a waiting item, edit its words, or both in one call."
@@ -52956,7 +53123,7 @@
                 "properties": {
                   "mode": {
                     "type": "string",
-                    "description": "One of off, approval, autopilot. approval holds each draft for the owner; autopilot sends without waiting (blog, linkedin, facebook, instagram, email, linkedinOutreach only); off stops drafts for the channel. Channels: blog, linkedin, facebook, instagram, email, linkedinOutreach, tiktok."
+                    "description": "One of off, approval, autopilot. approval holds each draft for the owner; autopilot sends without waiting (blog, linkedin, facebook, instagram, x, email, linkedinOutreach only); off stops drafts for the channel. Channels: blog, linkedin, facebook, instagram, x, email, linkedinOutreach, tiktok."
                   }
                 },
                 "required": [
@@ -54666,7 +54833,7 @@
                   },
                   "xUrl": {
                     "type": "string",
-                    "description": "X (Twitter) profile URL or @handle; matched to a LinkedIn profile first"
+                    "description": "The person's X (Twitter) profile. A full profile URL or just the handle both work: https://x.com/janedoe, x.com/janedoe, twitter.com/janedoe, @janedoe or janedoe. Matched to a LinkedIn profile first."
                   },
                   "personalCity": {
                     "type": "string",
@@ -54807,7 +54974,7 @@
                   },
                   "xUrl": {
                     "type": "string",
-                    "description": "X (Twitter) profile URL or @handle; matched to a LinkedIn profile first"
+                    "description": "The person's X (Twitter) profile. A full profile URL or just the handle both work: https://x.com/janedoe, x.com/janedoe, twitter.com/janedoe, @janedoe or janedoe. Matched to a LinkedIn profile first."
                   },
                   "personalCity": {
                     "type": "string",
@@ -54947,7 +55114,7 @@
           }
         },
         "summary": "Find the email (and optionally phone) of the person behind an X profile",
-        "description": "Pass an X (Twitter) profile URL or @handle. The public profile is read,\nmatched to the person's LinkedIn profile from their name, company and bio,\nthen enriched like leads_enrichContact: emails, job title, employer and\ncompany data. Set includePhone to also look up phone numbers. Accounts\nwithout a real name or any work details on the profile usually can't be\nmatched. xProfile.linkedinUrl shows the match; a no-match returns\n{results: [], count: 0} and is free. Costs 1 data credit per returned\ncontact and 2 per returned phone number.",
+        "description": "Pass xUrl as either a full X (Twitter) profile URL or just the handle:\nhttps://x.com/janedoe, x.com/janedoe, twitter.com/janedoe, @janedoe and\njanedoe all work. The public profile is read,\nmatched to the person's LinkedIn profile from their name, company and bio,\nthen enriched like leads_enrichContact: emails, job title, employer and\ncompany data. Set includePhone to also look up phone numbers. Accounts\nwithout a real name or any work details on the profile usually can't be\nmatched. xProfile.linkedinUrl shows the match; a no-match returns\n{results: [], count: 0} and is free. Costs 1 data credit per returned\ncontact and 2 per returned phone number.",
         "requestBody": {
           "required": true,
           "content": {
@@ -54961,7 +55128,7 @@
                   },
                   "xUrl": {
                     "type": "string",
-                    "description": "X (Twitter) profile URL (https://x.com/username) or @handle"
+                    "description": "The person's X (Twitter) profile. A full profile URL or just the handle both work: https://x.com/janedoe, x.com/janedoe, twitter.com/janedoe, @janedoe or janedoe."
                   },
                   "includePhone": {
                     "type": "boolean",
@@ -55697,7 +55864,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55705,7 +55872,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55800,7 +55967,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55808,7 +55975,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63996,7 +64163,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64004,7 +64171,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64043,7 +64210,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64051,7 +64218,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64129,7 +64296,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64137,7 +64304,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64178,7 +64345,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -64186,7 +64353,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -82107,7 +82274,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82115,7 +82282,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82265,7 +82432,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -82273,7 +82440,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90568,7 +90735,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90576,7 +90743,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90645,7 +90812,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90653,7 +90820,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90769,7 +90936,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90777,7 +90944,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {

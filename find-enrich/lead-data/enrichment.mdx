@@ -8,13 +8,13 @@ Look up a person or company and get back verified contact details — emails, ph
 
 ## What Is Enrichment?
 
-The Enrichment page is a quick lookup tool. Give it whatever you know about a contact (an email, a phone number, a LinkedIn URL, a name, or a company), and it returns matching contact data you can act on.
+The Enrichment page is a quick lookup tool. Give it whatever you know about a contact (an email, a phone number, a LinkedIn or X profile, a name, or a company), and it returns matching contact data you can act on.
 
 Lookups return available contact and professional information. Available contact details vary by profile.
 
 It works two ways:
 
-- **Exact match** — When you provide a person identifier (email, phone, LinkedIn URL, or a name — add a company to pin down a name), you get back the matching, fully enriched contact.
+- **Exact match** — When you provide a person identifier (email, phone, LinkedIn URL, X profile, or a name — add a company to pin down a name), you get back the matching, fully enriched contact.
 - **Company search** — When you provide just a company name or domain, you get a preview of people at that organization, plus an estimate of how many matches exist. Preview results show names, titles, and LinkedIn profiles; select the people you want and click **Enrich** to look up their contact details.
 
 This is the fast, one-off companion to the enrichment **actions** in [Smart Lists](/find-enrich/smart-lists), which enrich many rows at once.
@@ -23,13 +23,14 @@ This is the fast, one-off companion to the enrichment **actions** in [Smart List
 
 1. Select your company from the sidebar
 2. Click **Enrichment** (under Find & Enrich)
-3. Fill in identifiers. An email, phone, or LinkedIn URL can identify a person; combine a name with a company domain for a name lookup:
+3. Fill in identifiers. An email, phone, LinkedIn URL, or X profile can identify a person; combine a name with a company domain for a name lookup:
    - **First Name / Last Name**
    - **Email** — the highest match rate
    - **Phone**
    - **Company Name**
    - **Company Domain** (e.g., `example.com`)
    - **LinkedIn URL**
+   - **X Profile** — a full X (Twitter) profile URL or just the handle (`https://x.com/janedoe`, `@janedoe`, or `janedoe`)
 4. *(Optional, for company searches)* Narrow the results:
    - **Seniority** — e.g., VP, Director, Manager
    - **Department** — e.g., Sales & Business Development, Engineering
@@ -71,6 +72,7 @@ Failed lookups and empty results are free. Your current balance appears at the t
 
 - **Lead with an email** when you have one — it gives the most reliable match.
 - **Domain, not full URL** — enter `example.com`, not `https://www.example.com/about`. The page cleans it up either way.
+- **X profiles** are matched to a person using the name, company, and bio on the profile. Profiles that show only a first name or a handle, or no company or role, usually can't be matched; if you know who it is, add their name and company instead.
 - **Use the narrowing filters** for company searches to focus on the right seniority and departments before saving.
 
 ## Next Steps
@@ -85,6 +87,8 @@ Failed lookups and empty results are free. Your current balance appears at the t
 - `POST /api/v0/leads/enrich` (`leads_enrichContact`) returns emails and professional and company profiles, without phone numbers, for 1 data credit per returned contact.
 - `POST /api/v0/leads/enrich-phone` (`leads_enrichPhone`) takes the same identifiers and returns phone numbers only, for 2 data credits per returned number.
 
-Both need a person identifier: a name, email, phone, or LinkedIn URL, with an optional company or domain to disambiguate a name. A company on its own is rejected; to find people at a company, use [People Search](/find-enrich/lead-data/people-search) with a company domain filter, which is free. No-match lookups are free.
+- `POST /api/v0/leads/enrich-x-profile` (`leads_enrichXProfile`) takes `xUrl`, either a full X profile URL or just the handle (`https://x.com/janedoe`, `@janedoe`, or `janedoe`), and returns the matched LinkedIn profile plus the person's emails and profile, with phone numbers too when `includePhone` is set. Same rates: 1 data credit per contact, 2 per phone number.
+
+The first two need a person identifier: a name, email, phone, LinkedIn URL, or X profile (`xUrl`), with an optional company or domain to disambiguate a name. A company on its own is rejected; to find people at a company, use [People Search](/find-enrich/lead-data/people-search) with a company domain filter, which is free. No-match lookups are free.
 
 See [Leads via API & MCP](/find-enrich/lead-data/api-and-mcp) for the full workflow.
