@@ -83,6 +83,10 @@
       "description": "Customizable AI personas you can list and chat with."
     },
     {
+      "name": "Forms",
+      "description": "Forms (every question on one page) and surveys (one question at a time): build questions with logic jumps, publish a public link, read responses and per-question results, and export CSV. Set settings.listId to add each respondent to a Smart List."
+    },
+    {
       "name": "Images",
       "description": "Generate AI images with GPT Image, Nano Banana, Seedream, and other models."
     },
@@ -8105,7 +8109,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8113,7 +8117,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8248,7 +8252,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8256,7 +8260,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8421,7 +8425,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8429,7 +8433,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9321,14 +9325,14 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9336,7 +9340,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9439,14 +9443,14 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9454,7 +9458,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9566,7 +9570,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9574,7 +9578,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9721,7 +9725,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9729,7 +9733,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -19045,7 +19049,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19053,7 +19057,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19115,7 +19119,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19123,7 +19127,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27789,7 +27793,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27797,7 +27801,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28195,7 +28199,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28203,7 +28207,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28271,7 +28275,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28279,7 +28283,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31095,7 +31099,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31103,7 +31107,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33287,7 +33291,7 @@
         "operationId": "people_updatePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33295,7 +33299,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33443,7 +33447,7 @@
         "operationId": "people_deletePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33451,7 +33455,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34015,7 +34019,7 @@
         "operationId": "crm_records_deleteNote",
         "parameters": [
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34023,7 +34027,7 @@
             }
           },
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36357,7 +36361,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36365,7 +36369,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36468,7 +36472,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36476,7 +36480,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40431,7 +40435,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40439,7 +40443,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -47621,7 +47625,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -47629,7 +47633,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48225,7 +48229,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48233,7 +48237,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48333,7 +48337,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48341,7 +48345,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -64116,6 +64120,1493 @@
           }
         },
         "summary": "Upload an image to attach as a design reference in the AI chat."
+      }
+    },
+    "/api/v0/forms": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_listForms",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Match on form name"
+            },
+            "description": "Match on form name"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Filter by status: draft or published"
+            },
+            "description": "Filter by status: draft or published"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Filter by type: form or survey (omit for both)"
+            },
+            "description": "Filter by type: form or survey (omit for both)"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId or unknown type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Page of forms, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Form ID"
+                          },
+                          "companyId": {
+                            "type": "string",
+                            "description": "Company ID"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Form name"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "form or survey"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "draft or published"
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            },
+                            "description": "Questions (FormField[])"
+                          },
+                          "settings": {
+                            "type": "object",
+                            "description": "FormSettings"
+                          },
+                          "viewCount": {
+                            "type": "integer",
+                            "description": "Times the public form was opened"
+                          },
+                          "startCount": {
+                            "type": "integer",
+                            "description": "Times someone answered the first question"
+                          },
+                          "responseCount": {
+                            "type": "integer",
+                            "description": "Submitted responses"
+                          },
+                          "createdDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          },
+                          "updatedDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          },
+                          "publishedDate": {
+                            "type": "string",
+                            "description": "ISO timestamp of the last publish"
+                          }
+                        },
+                        "description": "Form"
+                      },
+                      "description": "Forms"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total matching forms"
+                    }
+                  },
+                  "description": "Page of forms"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List forms and surveys, with search, type and status filters."
+      },
+      "post": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_createForm",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Missing or invalid fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created draft form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Form ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Form name"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "form or survey"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "draft or published"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Questions (FormField[])"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "FormSettings"
+                    },
+                    "viewCount": {
+                      "type": "integer",
+                      "description": "Times the public form was opened"
+                    },
+                    "startCount": {
+                      "type": "integer",
+                      "description": "Times someone answered the first question"
+                    },
+                    "responseCount": {
+                      "type": "integer",
+                      "description": "Submitted responses"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "publishedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp of the last publish"
+                    }
+                  },
+                  "description": "Form"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a draft form or survey (`type`, default form). Without `fields` it starts with a name and an email question.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Form name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "form (every question on one page, default) or survey (one question at a time). Cannot be changed later."
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Questions (FormField[]): {id, type, title, required, description?, placeholder?, choices?[{id,label}], allowMultiple?, allowOther?, scaleMin?, scaleMax?, logic?[{when, jumpTo}]}. Types: short_text, long_text, email, phone, number, website, multiple_choice, dropdown, yes_no, rating, opinion_scale, nps, date, statement. Omit for a default name + email form."
+                  },
+                  "settings": {
+                    "type": "object",
+                    "description": "FormSettings: welcomeScreen, thankYouScreen, theme, showProgress, showQuestionNumbers, listId (Smart List that receives each response), closed, closedMessage. Omitted keys take defaults (theme from the brand kit)."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "name"
+                ],
+                "description": "Request body for creating a form"
+              }
+            }
+          },
+          "description": "Form name, optional questions and settings"
+        }
+      }
+    },
+    "/api/v0/forms/{formId}": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_getForm",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Form ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Form name"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "form or survey"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "draft or published"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Questions (FormField[])"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "FormSettings"
+                    },
+                    "viewCount": {
+                      "type": "integer",
+                      "description": "Times the public form was opened"
+                    },
+                    "startCount": {
+                      "type": "integer",
+                      "description": "Times someone answered the first question"
+                    },
+                    "responseCount": {
+                      "type": "integer",
+                      "description": "Submitted responses"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "publishedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp of the last publish"
+                    }
+                  },
+                  "description": "Form"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a form with its questions and settings."
+      },
+      "patch": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_updateForm",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid questions or settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Updated form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Form ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Form name"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "form or survey"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "draft or published"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Questions (FormField[])"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "FormSettings"
+                    },
+                    "viewCount": {
+                      "type": "integer",
+                      "description": "Times the public form was opened"
+                    },
+                    "startCount": {
+                      "type": "integer",
+                      "description": "Times someone answered the first question"
+                    },
+                    "responseCount": {
+                      "type": "integer",
+                      "description": "Submitted responses"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "publishedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp of the last publish"
+                    }
+                  },
+                  "description": "Form"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update a form's name, questions or settings. Questions are validated (types, ids, choices, logic jumps).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Form name"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Full FormField[] (replaces all questions)"
+                  },
+                  "settings": {
+                    "type": "object",
+                    "description": "Full FormSettings (replaces all settings)"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Request body for updating a form (each key replaces the stored value)"
+              }
+            }
+          },
+          "description": "Keys to replace: name, fields, settings"
+        }
+      },
+      "delete": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_deleteForm",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  },
+                  "description": "Success response"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete a form."
+      }
+    },
+    "/api/v0/forms/{formId}/publish": {
+      "post": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_publishForm",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Form has no questions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Published form",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Form ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Form name"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "form or survey"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "draft or published"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Questions (FormField[])"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "FormSettings"
+                    },
+                    "viewCount": {
+                      "type": "integer",
+                      "description": "Times the public form was opened"
+                    },
+                    "startCount": {
+                      "type": "integer",
+                      "description": "Times someone answered the first question"
+                    },
+                    "responseCount": {
+                      "type": "integer",
+                      "description": "Submitted responses"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "publishedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp of the last publish"
+                    }
+                  },
+                  "description": "Form"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Publish a form so its public link accepts responses.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Request body carrying the company ID"
+              }
+            }
+          },
+          "description": "Company ID"
+        }
+      }
+    },
+    "/api/v0/forms/{formId}/unpublish": {
+      "post": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_unpublishForm",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Form back in draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Form ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Form name"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "form or survey"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "draft or published"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Questions (FormField[])"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "FormSettings"
+                    },
+                    "viewCount": {
+                      "type": "integer",
+                      "description": "Times the public form was opened"
+                    },
+                    "startCount": {
+                      "type": "integer",
+                      "description": "Times someone answered the first question"
+                    },
+                    "responseCount": {
+                      "type": "integer",
+                      "description": "Submitted responses"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "publishedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp of the last publish"
+                    }
+                  },
+                  "description": "Form"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Unpublish a form; its public link stops working.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Request body carrying the company ID"
+              }
+            }
+          },
+          "description": "Company ID"
+        }
+      }
+    },
+    "/api/v0/forms/{formId}/duplicate": {
+      "post": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_duplicateForm",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The new draft copy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Form ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Form name"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "form or survey"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "draft or published"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Questions (FormField[])"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "FormSettings"
+                    },
+                    "viewCount": {
+                      "type": "integer",
+                      "description": "Times the public form was opened"
+                    },
+                    "startCount": {
+                      "type": "integer",
+                      "description": "Times someone answered the first question"
+                    },
+                    "responseCount": {
+                      "type": "integer",
+                      "description": "Submitted responses"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "publishedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp of the last publish"
+                    }
+                  },
+                  "description": "Form"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Copy a form as a new draft named \"<name> (copy)\" with no responses.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Request body carrying the company ID"
+              }
+            }
+          },
+          "description": "Company ID"
+        }
+      }
+    },
+    "/api/v0/forms/{formId}/responses": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_listFormResponses",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Match any answer text"
+            },
+            "description": "Match any answer text"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Page of responses, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Response ID"
+                          },
+                          "formId": {
+                            "type": "string",
+                            "description": "Form ID"
+                          },
+                          "answers": {
+                            "type": "object",
+                            "description": "Answers keyed by field id"
+                          },
+                          "otherAnswers": {
+                            "type": "object",
+                            "description": "\"Other\" text keyed by field id"
+                          },
+                          "hidden": {
+                            "type": "object",
+                            "description": "URL query params captured when the form loaded"
+                          },
+                          "completed": {
+                            "type": "boolean",
+                            "description": "Whether the response was completed"
+                          },
+                          "durationSeconds": {
+                            "type": "integer",
+                            "description": "Time taken"
+                          },
+                          "createdDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          }
+                        },
+                        "description": "Form response"
+                      },
+                      "description": "Responses"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total matching responses"
+                    }
+                  },
+                  "description": "Page of form responses, newest first"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List a form's responses, newest first; search matches any answer."
+      }
+    },
+    "/api/v0/forms/{formId}/responses/{responseId}": {
+      "delete": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_deleteFormResponse",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "responseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  },
+                  "description": "Success response"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete one response."
+      }
+    },
+    "/api/v0/forms/{formId}/summary": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_getFormSummary",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Views, starts, completion and per-question results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "views": {
+                      "type": "integer"
+                    },
+                    "starts": {
+                      "type": "integer"
+                    },
+                    "responses": {
+                      "type": "integer"
+                    },
+                    "completionRate": {
+                      "type": "number",
+                      "description": "responses / starts, 0-1"
+                    },
+                    "averageDurationSeconds": {
+                      "type": "number"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Per question: {fieldId, answered, counts?, average?, npsScore?, recent?}"
+                    }
+                  },
+                  "description": "Form results summary"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Results summary: funnel counts, completion rate and per-question breakdowns."
+      }
+    },
+    "/api/v0/forms/{formId}/responses/export": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "forms_exportFormResponses",
+        "parameters": [
+          {
+            "name": "formId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing companyId",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "CSV file: one column per question, then \"Submitted at (UTC)\""
+          }
+        },
+        "summary": "Download every response as CSV."
       }
     },
     "/api/v0/scheduled-tasks": {
@@ -81490,6 +82981,10 @@
                             "type": "object",
                             "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                           },
+                          "categoryId": {
+                            "type": "string",
+                            "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
+                          },
                           "fieldMappings": {
                             "type": "object",
                             "description": "Field mapping for resolving recipient email from a list row"
@@ -81743,6 +83238,10 @@
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                     },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -81924,6 +83423,10 @@
                     "type": "object",
                     "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                   },
+                  "categoryId": {
+                    "type": "string",
+                    "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
+                  },
                   "fieldMappings": {
                     "type": "object",
                     "description": "Field mapping for resolving recipient email from a list row, e.g. {\"email\": [\"Email\", \"Work Email\"]}"
@@ -82089,6 +83592,10 @@
                     "listConditions": {
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
                     },
                     "fieldMappings": {
                       "type": "object",
@@ -82349,6 +83856,10 @@
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                     },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -82529,6 +84040,10 @@
                   "listConditions": {
                     "type": "object",
                     "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                  },
+                  "categoryId": {
+                    "type": "string",
+                    "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
                   },
                   "fieldMappings": {
                     "type": "object",
@@ -82906,6 +84421,10 @@
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                     },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -83167,6 +84686,10 @@
                     "listConditions": {
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
                     },
                     "fieldMappings": {
                       "type": "object",
@@ -83430,6 +84953,10 @@
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
                     },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
+                    },
                     "fieldMappings": {
                       "type": "object",
                       "description": "Field mapping for resolving recipient email from a list row"
@@ -83691,6 +85218,10 @@
                     "listConditions": {
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
                     },
                     "fieldMappings": {
                       "type": "object",
@@ -83974,6 +85505,10 @@
                     "listConditions": {
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
                     },
                     "fieldMappings": {
                       "type": "object",
@@ -84261,6 +85796,10 @@
                     "listConditions": {
                       "type": "object",
                       "description": "Optional conditions choosing which rows of the smart list receive the campaign, so one list can be split into segments without creating new lists. Same conditions tree as smart list action run-conditions and PUT /lists/{listId}/rows where: {\"combinator\": \"AND\"|\"OR\", \"filters\": [{\"field\": <column name>, \"operator\": <operator>, \"value\": <value>}], \"groups\": [...]}. Example: {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Segment\", \"operator\": \"equals\", \"value\": \"Customer\"}], \"groups\": []}. Operators: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. Null or a tree with no filters sends to every row. Recipients are chosen when sending starts; totalRecipients counts the matching rows before then. Locked while sending."
+                    },
+                    "categoryId": {
+                      "type": "string",
+                      "description": "Optional email category ID (from GET /api/v0/marketing-email-categories). People who opted out of the category on the unsubscribe page are skipped. null for no category. Locked while sending."
                     },
                     "fieldMappings": {
                       "type": "object",
@@ -84671,7 +86210,7 @@
           }
         },
         "summary": "Preview who a draft or scheduled campaign would send to, before sending.",
-        "description": "Applies exactly the rules the real send uses: the smart list, its\nlistConditions, the email field mapping, and skipping rows with no email,\nduplicate addresses and unsubscribed addresses. Nothing is sent or saved.\nRecipients are chosen for real when sending starts, so rows added or\nchanged after a preview can still change the final audience.",
+        "description": "Applies exactly the rules the real send uses: the smart list, its\nlistConditions, the email field mapping, and skipping rows with no email,\nduplicate addresses, unsubscribed addresses and addresses that opted out of\nthe campaign's email category. Nothing is sent or saved.\nRecipients are chosen for real when sending starts, so rows added or\nchanged after a preview can still change the final audience.",
         "requestBody": {
           "required": true,
           "content": {
@@ -84690,6 +86229,10 @@
                   "fieldMappings": {
                     "type": "object",
                     "description": "Override email field mapping, e.g. {\"email\": [\"Work Email\"]}"
+                  },
+                  "categoryId": {
+                    "type": "string",
+                    "description": "Override email category to preview instead of the saved one"
                   },
                   "status": {
                     "type": "string",
@@ -86160,7 +87703,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86168,7 +87711,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86227,7 +87770,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86235,7 +87778,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86323,7 +87866,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86331,7 +87874,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86392,7 +87935,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86400,7 +87943,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86512,6 +88055,503 @@
           }
         },
         "summary": "Upload an image to attach as a design reference in the template visual builder chat."
+      }
+    },
+    "/api/v0/marketing-email-categories": {
+      "get": {
+        "tags": [
+          "Marketing Campaigns"
+        ],
+        "operationId": "marketing_campaigns_listEmailCategories",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Company ID (falls back to the authenticated user's current company)"
+            },
+            "description": "Company ID (falls back to the authenticated user's current company)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "1-indexed page, default 1"
+            },
+            "description": "1-indexed page, default 1"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page size, 1-100, default 25"
+            },
+            "description": "Page size, 1-100, default 25"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Email categories, by name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "createdDate": {
+                            "type": "string"
+                          },
+                          "optOutCount": {
+                            "type": "integer",
+                            "description": "How many addresses opted out of this category"
+                          }
+                        },
+                        "description": "A type of marketing email. Campaigns in it skip people who opted out of it."
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the company's email categories, by name, with how many people",
+        "description": "opted out of each."
+      },
+      "post": {
+        "tags": [
+          "Marketing Campaigns"
+        ],
+        "operationId": "marketing_campaigns_createEmailCategory",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Missing or duplicate name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The created category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "createdDate": {
+                      "type": "string"
+                    },
+                    "optOutCount": {
+                      "type": "integer",
+                      "description": "How many addresses opted out of this category"
+                    }
+                  },
+                  "description": "A type of marketing email. Campaigns in it skip people who opted out of it."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create an email category. Everyone gets campaigns in it until they opt",
+        "description": "out on the unsubscribe page.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Category name shown on the unsubscribe page, e.g. \"Newsletter\" (up to 100 characters, unique per company)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Optional line shown under the name on the unsubscribe page (up to 255 characters)"
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (falls back to the authenticated user's current company)"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "description": "An email category's name and description"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/marketing-email-categories/{categoryId}": {
+      "patch": {
+        "tags": [
+          "Marketing Campaigns"
+        ],
+        "operationId": "marketing_campaigns_updateEmailCategory",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing or duplicate name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The updated category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "createdDate": {
+                      "type": "string"
+                    },
+                    "optOutCount": {
+                      "type": "integer",
+                      "description": "How many addresses opted out of this category"
+                    }
+                  },
+                  "description": "A type of marketing email. Campaigns in it skip people who opted out of it."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rename an email category or change its description.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Category name shown on the unsubscribe page, e.g. \"Newsletter\" (up to 100 characters, unique per company)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Optional line shown under the name on the unsubscribe page (up to 255 characters)"
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (falls back to the authenticated user's current company)"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "description": "An email category's name and description"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Marketing Campaigns"
+        ],
+        "operationId": "marketing_campaigns_deleteEmailCategory",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "A campaign that has not finished sending uses the category",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Deletion confirmation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  },
+                  "description": "Result of deleting a campaign"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete an email category. Refused while a draft, scheduled or sending",
+        "description": "campaign uses it."
+      }
+    },
+    "/api/v0/marketing-email-signup-link": {
+      "get": {
+        "tags": [
+          "Marketing Campaigns"
+        ],
+        "operationId": "marketing_campaigns_getEmailSignupLink",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Company ID (falls back to the authenticated user's current company)"
+            },
+            "description": "Company ID (falls back to the authenticated user's current company)"
+          },
+          {
+            "name": "listId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Smart List that confirmed signups join"
+            },
+            "description": "Smart List that confirmed signups join"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "listId is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "List not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The signup page link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Page where people enter their email and pick email categories. They confirm by email, then join the list. The same list always gives the same link."
+                    }
+                  },
+                  "description": "Public signup page for a Smart List"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Link to a public signup page for a Smart List. People enter their email",
+        "description": "and pick the email categories they want, confirm from an email, and then\njoin the list."
       }
     },
     "/api/v0/marketing-campaign-templates": {
@@ -88761,7 +90801,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88769,7 +90809,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -88860,7 +90900,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88868,7 +90908,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -90100,7 +92140,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90108,7 +92148,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
