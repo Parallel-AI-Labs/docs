@@ -8109,7 +8109,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8117,7 +8117,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8252,7 +8252,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8260,7 +8260,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8425,7 +8425,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8433,7 +8433,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9332,7 +9332,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9340,7 +9340,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9450,7 +9450,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9458,7 +9458,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9570,7 +9570,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9578,7 +9578,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9725,7 +9725,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9733,7 +9733,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -22624,7 +22624,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22632,7 +22632,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22730,7 +22730,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22738,7 +22738,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22858,7 +22858,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22866,7 +22866,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23195,7 +23195,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23203,7 +23203,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23415,7 +23415,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23423,7 +23423,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23489,7 +23489,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23497,7 +23497,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23903,6 +23903,9 @@
         },
         "summary": "Start importing the people who engaged with a LinkedIn post into a smart list.",
         "description": "Returns immediately with a background task ID; the scrape and import run\nasynchronously. Poll `GET /lists/{listId}/tasks` until the task reaches a\nterminal status \u2014 its `result` holds `imported` and the post summary\n(authorName, likesCount, commentsCount).\n\nScrapes the post's commenters and likers and adds each person to the list as\na lead row (firstName, lastName, linkedinUrl, headline, positionTitle,\ncompanyName, plus engagementType, commentText, sourcePostUrl and postAuthor).\nSomeone who both commented and liked is recorded once with engagementType\n\"commented_and_liked\".\n\nPeople already on the list are matched on linkedinUrl and enriched in place \u2014\nonly their empty fields are filled \u2014 so re-importing the same post does not\ncreate duplicates.\n\n`postUrl` must be a linkedin.com/posts/\u2026 or linkedin.com/feed/update/\u2026 URL;\nquery parameters are stripped.",
+        "x-features": [
+          "leads"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -24013,6 +24016,9 @@
         },
         "summary": "Start a Sales Navigator search. Returns immediately with a search id.",
         "description": "**The search runs in the background \u2014 this does NOT return the leads.** It\nresponds 202 with a `searchId`; poll `GET /lead-searches/{searchId}` until\nits `status` is no longer \"pending\", then read the leads from `results`.\nA search takes minutes, because each matching profile is enriched\nindividually upstream.\n\n**Do not retry this endpoint while a search is pending.** Every call starts\na new search and charges for it again; polling the id you already have is\nfree. If a call appears to time out, the search is still running \u2014 find it\nin `GET /lead-searches?source=sales_navigator` rather than re-running it.\n\nNothing is written to a smart list: the caller reviews the results and adds\nthe ones it wants through `POST /lists/{listId}/rows`, which is what the\ndashboard does once the user has picked rows.\n\nThe search is specified either by a Sales Navigator people-search URL\n(`searchMode` \"url\") or by structured filters \u2014 jobTitle, location,\ncurrentCompany, school, keywords (`searchMode` \"filters\"). Each result is a\nlead row (firstName, lastName, linkedinUrl, headline, positionTitle,\ncompanyName, location, \u2026) ready to be added to a list as-is.\n\nNo LinkedIn account or session cookie is required: the search is resolved\nfrom public profile data.\n\nCosts 1 data credit per lead returned, charged when the search finishes \u2014\nthe same balance enrichment and People Search draw from. A search that\nmatches nobody or fails is free. Credits are checked against the requested\nceiling before the search starts.",
+        "x-features": [
+          "leads"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -24235,7 +24241,10 @@
           }
         },
         "summary": "List saved lead searches for the company, newest first.",
-        "description": "Result rows are omitted here \u2014 the listing carries the label, result count\nand cost so a history panel can render without pulling every stored row.\nFetch a single search by id to get its results back.\n\nFilter by `source` (\"sales_navigator\", \"enrichment\" or \"people_search\") to show one surface's\nhistory."
+        "description": "Result rows are omitted here \u2014 the listing carries the label, result count\nand cost so a history panel can render without pulling every stored row.\nFetch a single search by id to get its results back.\n\nFilter by `source` (\"sales_navigator\", \"enrichment\" or \"people_search\") to show one surface's\nhistory.",
+        "x-features": [
+          "leads"
+        ]
       }
     },
     "/api/v0/lead-searches/{searchId}": {
@@ -24373,7 +24382,10 @@
           }
         },
         "summary": "Fetch one saved lead search, including the results it returned.",
-        "description": "The results are returned exactly as they were when the search ran, so they\ncan be reviewed and added to a list without paying to run the search again."
+        "description": "The results are returned exactly as they were when the search ran, so they\ncan be reviewed and added to a list without paying to run the search again.",
+        "x-features": [
+          "leads"
+        ]
       },
       "delete": {
         "tags": [
@@ -24550,6 +24562,9 @@
         },
         "summary": "Import a saved search's results into a smart list \u2014 free.",
         "description": "Works for any saved search, whichever surface produced it (a Sales Navigator\nsearch or an enrichment lookup). The results were stored when the search ran\nand were paid for then, so this reuses them and **charges nothing** rather\nthan asking the vendor for the same leads twice.\n\nPeople already on the list are matched on linkedinUrl and enriched in place \u2014\nonly their empty fields are filled \u2014 so importing the same search twice does\nnot create duplicates. Missing columns are created automatically.\n\nPass `rowIndexes` to import only some of the results (0-based, indexing into\nthe search's stored `results`); omit it to import all of them.",
+        "x-features": [
+          "leads"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -24850,6 +24865,9 @@
         },
         "summary": "Move multiple rows from a list to a sequence.",
         "description": "Adds the specified rows to a sequence as new members. Optionally\nremoves them from the source list and applies custom field mappings.",
+        "x-features": [
+          "sequence"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -27099,7 +27117,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27107,7 +27125,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27387,7 +27405,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27395,7 +27413,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29419,7 +29437,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29427,7 +29445,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29526,7 +29544,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29534,7 +29552,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31285,7 +31303,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31293,7 +31311,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31357,7 +31375,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31365,7 +31383,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33635,7 +33653,7 @@
         "operationId": "people_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33643,7 +33661,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33791,7 +33809,7 @@
         "operationId": "people_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33799,7 +33817,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34363,7 +34381,7 @@
         "operationId": "crm_records_deleteNote",
         "parameters": [
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34371,7 +34389,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36888,7 +36906,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36896,7 +36914,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36999,7 +37017,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37007,7 +37025,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40966,7 +40984,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40974,7 +40992,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48437,7 +48455,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48445,7 +48463,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56509,7 +56527,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56517,7 +56535,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56612,7 +56630,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56620,7 +56638,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66342,7 +66360,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66350,7 +66368,7 @@
             }
           },
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88674,7 +88692,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88682,7 +88700,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88741,7 +88759,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88749,7 +88767,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88837,7 +88855,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88845,7 +88863,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88906,7 +88924,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88914,7 +88932,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91259,7 +91277,10 @@
           }
         },
         "summary": "List a website's builder threads",
-        "description": "Each thread is a conversation with the website builder agent and carries\nthe branch its edits go to. A new website has one thread, \"Main\", on\nmain: that first thread is the one that designs in the website's design\nstyle or palette, so move it onto a review branch (update thread) and run\nthe agent in it to build a new site."
+        "description": "Each thread is a conversation with the website builder agent and carries\nthe branch its edits go to. A new website has one thread, \"Main\", on\nmain: that first thread is the one that designs in the website's design\nstyle or palette, so move it onto a review branch (update thread) and run\nthe agent in it to build a new site.",
+        "x-features": [
+          "chat"
+        ]
       },
       "post": {
         "tags": [
@@ -91342,6 +91363,9 @@
         },
         "summary": "Start a new website builder thread",
         "description": "Starts a fresh conversation with the website builder agent, for a new\npiece of work on an existing site. Pass branch so the agent's edits land\non a review branch. To build a brand-new website, use its first thread\ninstead (list threads) \u2014 only that one designs in the chosen style.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -91448,7 +91472,10 @@
           }
         },
         "summary": "Read a website builder thread",
-        "description": "Returns the conversation with the agent, including each tool call it made.\nAfter running the agent, read this about every 30 seconds: the run is\nfinished when the last assistant message has loading false, and its\ncontent is the agent's summary of what it built."
+        "description": "Returns the conversation with the agent, including each tool call it made.\nAfter running the agent, read this about every 30 seconds: the run is\nfinished when the last assistant message has loading false, and its\ncontent is the agent's summary of what it built.",
+        "x-features": [
+          "chat"
+        ]
       },
       "patch": {
         "tags": [
@@ -91539,6 +91566,9 @@
         },
         "summary": "Move a website builder thread onto a review branch, or rename it",
         "description": "Pass branch to make the thread's agent write to that review branch\ninstead of main. Required before running the agent over the API.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -91637,6 +91667,9 @@
         },
         "summary": "Stop the website builder agent",
         "description": "Asks the thread's running agent turn to wrap up. Its work so far is kept.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -91732,6 +91765,9 @@
         },
         "summary": "Run the website builder agent",
         "description": "Sends a message to the built-in website builder agent, which designs and\nwrites the site's pages, layouts and assets itself \u2014 the same agent as\nthe editor's chat. The thread must be on a review branch; the agent\nwrites there, never to main. Returns at once while the agent works (a\nfull site build takes several minutes): read the thread until its last\nmessage is no longer loading, check it with a preview link, then approve\nthe branch (merge) and publish. Send a follow-up message on the same\nthread to make changes.\n\nThe editor gets the turn as a server-sent event stream; API callers get\nthe 202 and read the thread instead.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -91772,7 +91808,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -91780,7 +91816,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91871,7 +91907,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -91879,7 +91915,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93111,7 +93147,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -93119,7 +93155,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
