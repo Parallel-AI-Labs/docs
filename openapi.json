@@ -52,7 +52,11 @@
     },
     {
       "name": "Content",
-      "description": "AI content engine. Use saveContentCampaign to create or update standard and SEO Autopilot campaigns. Non-null targetKeywords enables Autopilot; configure blog delivery in channels.blog_post.subSettings, schedule with publishDaysOfWeek, and pause with frequency=manual. Read campaign records through the existing campaign list and review articles through the Content Engine. No separate Autopilot configuration endpoint is needed."
+      "description": "AI content engine. Use saveContentCampaign to create or update standard and SEO Autopilot campaigns. Non-null targetKeywords enables Autopilot; configure blog delivery in channels.blog_post.subSettings, schedule with publishDaysOfWeek, and pause with frequency=manual. Read campaign records through the existing campaign list and review articles through the Content Engine. No separate Autopilot configuration endpoint is needed.",
+      "x-relatedSkills": [
+        "social-content",
+        "canvas-video"
+      ]
     },
     {
       "name": "Content Research",
@@ -297,7 +301,10 @@
           }
         },
         "summary": "List HeyReach campaigns for an integration, to find a step campaignId.",
-        "description": "Pass companyId and the heyreachIntegrationId as query params; use a returned\ncampaign id as the heyreach_campaign step's campaignId."
+        "description": "Pass companyId and the heyreachIntegrationId as query params; use a returned\ncampaign id as the heyreach_campaign step's campaignId.",
+        "x-features": [
+          "sequence"
+        ]
       }
     },
     "/api/v0/integrations/salesforge/workspaces": {
@@ -361,6 +368,9 @@
         },
         "summary": "List Salesforge workspaces for an integration, to find a step workspaceId.",
         "description": "POST companyId and the salesforgeIntegrationId; use a returned workspace id\nas the salesforge_campaign step's workspaceId.",
+        "x-features": [
+          "sequence"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -450,6 +460,9 @@
         },
         "summary": "List Salesforge sequences in a workspace, to find a step sequenceId.",
         "description": "POST companyId, the salesforgeIntegrationId, and a workspaceId; use a\nreturned sequence id as the salesforge_campaign step's sequenceId.",
+        "x-features": [
+          "sequence"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1788,7 +1801,10 @@
           }
         },
         "summary": "List the sending phone numbers available on a Twilio integration.",
-        "description": "Use this to pick a number for a sender profile's phone or a sequence's\nfallback phoneNumbers. Pass companyId as a query parameter."
+        "description": "Use this to pick a number for a sender profile's phone or a sequence's\nfallback phoneNumbers. Pass companyId as a query parameter.",
+        "x-features": [
+          "sequence"
+        ]
       }
     },
     "/api/v0/integrations/meta-ads/{integration_id}/audiences": {
@@ -1870,7 +1886,10 @@
           }
         },
         "summary": "List Meta Ads custom audiences for an integration, to find a step audienceId.",
-        "description": "Pass companyId as a query param and the integration in the path; use a\nreturned audience id as the meta_ads_audience step's audienceId.\n\nAPI Reference: https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences"
+        "description": "Pass companyId as a query param and the integration in the path; use a\nreturned audience id as the meta_ads_audience step's audienceId.\n\nAPI Reference: https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences",
+        "x-features": [
+          "sequence"
+        ]
       }
     },
     "/api/v0/documents/upload": {
@@ -2065,7 +2084,7 @@
         "operationId": "documents_getDocumentContents",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2073,7 +2092,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2132,7 +2151,7 @@
         "operationId": "documents_getDocument",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2140,7 +2159,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4340,7 +4359,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -4348,7 +4367,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -14791,7 +14810,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -14799,7 +14818,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -14926,7 +14945,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -14934,7 +14953,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19126,7 +19145,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19134,7 +19153,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19196,7 +19215,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19204,7 +19223,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23266,7 +23285,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23274,7 +23293,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27188,7 +27207,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27196,7 +27215,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27476,7 +27495,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27484,7 +27503,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29508,7 +29527,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29516,7 +29535,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29615,7 +29634,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29623,7 +29642,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31374,7 +31393,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31382,7 +31401,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31446,7 +31465,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31454,7 +31473,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33724,7 +33743,7 @@
         "operationId": "people_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33732,7 +33751,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33880,7 +33899,7 @@
         "operationId": "people_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33888,7 +33907,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34452,7 +34471,7 @@
         "operationId": "crm_records_deleteNote",
         "parameters": [
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34460,7 +34479,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36987,7 +37006,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36995,7 +37014,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37108,7 +37127,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37116,7 +37135,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39522,6 +39541,9 @@
           }
         },
         "summary": "Selects a hook from ideated content and generates full content.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -40356,8 +40378,8 @@
                     "description": "Company ID"
                   },
                   "publishAccount": {
-                    "type": "object",
-                    "description": "Publishing account configuration: {integrationId: string, platform?: string (linkedin, twitter, etc.)}"
+                    "type": "string",
+                    "description": "ID of the connected account to publish to (an integration id from GET /api/v0/integrations/by-type/linkedin,meta,tiktok,x for social accounts, or by-type/blog for blogs)"
                   },
                   "imageId": {
                     "type": "string",
@@ -40656,8 +40678,8 @@
                     "description": "Image ID to use when publishing"
                   },
                   "publishAccount": {
-                    "type": "object",
-                    "description": "Account to publish to: {integrationId: string, platform?: string}"
+                    "type": "string",
+                    "description": "ID of the connected account to publish to (an integration id from GET /api/v0/integrations/by-type/linkedin,meta,tiktok,x for social accounts, or by-type/blog for blogs)"
                   },
                   "publishAsDraft": {
                     "type": "boolean",
@@ -40833,8 +40855,8 @@
                     "description": "List of content IDs to schedule"
                   },
                   "publishAccount": {
-                    "type": "object",
-                    "description": "Publishing account configuration: {integrationId: string, platform?: string (linkedin, twitter, etc.)}"
+                    "type": "string",
+                    "description": "ID of the connected account to publish to (an integration id from GET /api/v0/integrations/by-type/linkedin,meta,tiktok,x for social accounts, or by-type/blog for blogs)"
                   }
                 },
                 "required": [
@@ -41049,6 +41071,9 @@
         },
         "summary": "Generate and attach agent-designed canvases using a selected brand kit.",
         "description": "Designing takes a few minutes, so it runs as a background task: the response is 202 with a taskId. Poll\nGET /api/v0/lists/tasks/{taskId} until `status` is \"completed\" (`result.generated` is the number of canvas\nimages attached to the content) or \"failed\" (`errorMessage`).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -41085,7 +41110,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41093,7 +41118,7 @@
             }
           },
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41250,6 +41275,9 @@
         },
         "summary": "Make a new image for a post, in place of the one it has.",
         "description": "Made from the post's brand kit and text; `description` steers what it shows. The post keeps its image until the\nnew one is made. It runs as a background task: the response is 202 with a taskId. Poll\nGET /api/v0/lists/tasks/{taskId} until `status` is \"completed\" (`result.images` is the post's images) or\n\"failed\" (`errorMessage`).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -41632,6 +41660,9 @@
         },
         "summary": "Create (or replace) the video of a video post from its caption.",
         "description": "For a tiktok_video, or a facebook_post, instagram_post, linkedin_post, x_post or youtube_video whose `media` is\n\"video\". The video is a short vertical canvas video built from the caption, the post's image and the brand kit,\nsaved to the company's canvases (the content's `videoCanvasId`) where it can be edited. It is charged as a\ncanvas video. It runs as a background task: the response is 202 with a taskId. Poll\nGET /api/v0/lists/tasks/{taskId} until `status` is \"completed\" (`result.videoUrl`, `result.videoCanvasId`) or \"failed\" (`errorMessage`).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -42783,7 +42814,10 @@
             }
           }
         },
-        "summary": "List all content campaigns."
+        "summary": "List all content campaigns.",
+        "x-features": [
+          "chat"
+        ]
       },
       "post": {
         "tags": [
@@ -43895,6 +43929,9 @@
         },
         "summary": "Create or update a standard or SEO Autopilot content campaign.",
         "description": "Send campaign.id to update; omit it to create. A non-null targetKeywords (including [])\nselects Autopilot. Configure its blog through channels.blog_post.subSettings:\nwordpressIntegration, publishAsDraft (default true), autoPublish (true), generateImages.\nAutopilot creation prepares unapproved proposals asynchronously. Updates preserve the\nexisting content and do not start another plan. frequency=manual pauses automatic runs;\ndaily resumes selected UTC weekdays (Sunday=0). Existing planned dates are unchanged.\nUse top-level requestId for idempotent Autopilot creation retries. Read campaign records\nthrough the existing campaign list. Review and generate articles in the Content Engine.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -44972,6 +45009,87 @@
         }
       }
     },
+    "/api/v0/content/campaigns/{contentCampaignId}/progress": {
+      "get": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "content_getContentCampaignProgress",
+        "parameters": [
+          {
+            "name": "contentCampaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Progress for the first Autopilot plan, scoped to the user's company.",
+        "x-features": [
+          "chat"
+        ]
+      }
+    },
+    "/api/v0/content/campaigns/{contentCampaignId}/chat": {
+      "post": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "content_openSeoAutopilotChat",
+        "parameters": [
+          {
+            "name": "contentCampaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Open the current user's chat with the campaign's company SEO employee.",
+        "x-features": [
+          "chat"
+        ]
+      }
+    },
+    "/api/v0/content/campaigns/{contentCampaignId}/retry-plan": {
+      "post": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "content_retrySeoAutopilotPlan",
+        "parameters": [
+          {
+            "name": "contentCampaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Retry a failed initial plan after validating replacement keywords.",
+        "x-features": [
+          "chat"
+        ]
+      }
+    },
     "/api/v0/content/campaigns/{contentCampaignId}": {
       "delete": {
         "tags": [
@@ -45067,7 +45185,10 @@
             }
           }
         },
-        "summary": "Delete a content campaign."
+        "summary": "Delete a content campaign.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/campaigns/{contentCampaignId}/trigger": {
@@ -45136,6 +45257,9 @@
           }
         },
         "summary": "Trigger a content campaign to generate content.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -45157,6 +45281,33 @@
           },
           "description": "Trigger data"
         }
+      }
+    },
+    "/api/v0/content/campaigns/{contentCampaignId}/cancel": {
+      "post": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "content_cancelContentCampaignRun",
+        "parameters": [
+          {
+            "name": "contentCampaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Request cancellation of the campaign's active run.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/generate-from-idea": {
@@ -45215,6 +45366,9 @@
         },
         "summary": "Generate content from a content idea.",
         "description": "Writing takes up to a couple of minutes, so it runs as a background task: the response is 202 with a\ntaskId. Poll GET /api/v0/lists/tasks/{taskId} until `status` is \"completed\" (`result.content` is the new\ncontent) or \"failed\" (`errorMessage`).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -46109,6 +46263,9 @@
           }
         },
         "summary": "Start ICP generation in the background. Returns immediately.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -46579,6 +46736,9 @@
           }
         },
         "summary": "Generate a brand voice using AI based on input data.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -46683,6 +46843,9 @@
           }
         },
         "summary": "What the brand consultant says next in a Brand Voice kickoff conversation.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -46825,6 +46988,9 @@
         },
         "summary": "Generate a brand voice from a LinkedIn profile (person or company).",
         "description": "Either linkedin_url or link_id must be provided. The profile_type will be\nauto-detected from the URL if not specified.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -48566,7 +48732,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48574,7 +48740,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49170,7 +49336,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49178,7 +49344,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49278,7 +49444,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49286,7 +49452,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49428,6 +49594,9 @@
         },
         "summary": "Chat endpoint for the AI canvas builder.",
         "description": "Shares the app builder's agent loop and typed SSE protocol (text /\ntool_call / tool_result / files_changed / done / error). The thread is the\nsource of truth: history is loaded from the canvas's stored threads, the\nuser message is persisted immediately, and the assistant message (with its\ntool-call log) is persisted when the stream ends.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -49508,7 +49677,10 @@
             }
           }
         },
-        "summary": "List chat threads for a canvas ({threads, activeThreadId})."
+        "summary": "List chat threads for a canvas ({threads, activeThreadId}).",
+        "x-features": [
+          "chat"
+        ]
       },
       "post": {
         "tags": [
@@ -49558,6 +49730,9 @@
           }
         },
         "summary": "Create a new chat thread (becomes the active thread).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -49631,7 +49806,10 @@
             }
           }
         },
-        "summary": "Get one thread's messages."
+        "summary": "Get one thread's messages.",
+        "x-features": [
+          "chat"
+        ]
       },
       "patch": {
         "tags": [
@@ -49689,6 +49867,9 @@
           }
         },
         "summary": "Rename a thread (`title`) or make it active (`active: true`).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -49764,7 +49945,10 @@
             }
           }
         },
-        "summary": "Delete a thread; returns the refreshed thread view."
+        "summary": "Delete a thread; returns the refreshed thread view.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/canvases/{canvasId}/threads/{threadId}/stop": {
@@ -49824,7 +50008,10 @@
           }
         },
         "summary": "Ask the thread's in-flight agent run to wrap up (same signal a new",
-        "description": "message sends; the partial reply is already saved)."
+        "description": "message sends; the partial reply is already saved).",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/canvases/{canvasId}/upload": {
@@ -49875,7 +50062,10 @@
             }
           }
         },
-        "summary": "Upload an image to attach as a design reference in the AI chat."
+        "summary": "Upload an image to attach as a design reference in the AI chat.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/strategies": {
@@ -50456,6 +50646,9 @@
           }
         },
         "summary": "Generate a content strategy using AI based on input data.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -50602,7 +50795,10 @@
             }
           }
         },
-        "summary": "List prompts visible to the user (own private + shared in company)."
+        "summary": "List prompts visible to the user (own private + shared in company).",
+        "x-features": [
+          "chat"
+        ]
       },
       "post": {
         "tags": [
@@ -50674,6 +50870,9 @@
           }
         },
         "summary": "Create or update a prompt.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -50821,7 +51020,10 @@
             }
           }
         },
-        "summary": "List all public prompts from any company."
+        "summary": "List all public prompts from any company.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/prompts/{promptId}": {
@@ -50917,7 +51119,10 @@
             }
           }
         },
-        "summary": "Get a specific prompt by ID."
+        "summary": "Get a specific prompt by ID.",
+        "x-features": [
+          "chat"
+        ]
       },
       "delete": {
         "tags": [
@@ -50983,7 +51188,10 @@
             }
           }
         },
-        "summary": "Delete a prompt."
+        "summary": "Delete a prompt.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/prompts/{promptId}/clone": {
@@ -51056,6 +51264,9 @@
           }
         },
         "summary": "Clone a public prompt to the user's company.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -51131,6 +51342,9 @@
         },
         "summary": "Generate content using AI based on context and user instructions.",
         "description": "Supports email, sms, linkedin_message, and voice_message content types.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -51240,6 +51454,9 @@
         },
         "summary": "Convert text content to spintax format using AI.",
         "description": "Spintax allows for variation in messages using {{RANDOM | option1 | option2}} syntax.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -51333,6 +51550,9 @@
         },
         "summary": "Generate a short AI snippet based on a prompt with variable placeholders.",
         "description": "This endpoint is used at send time to generate small, personalized text snippets.\nThe AI has guardrails to keep responses short (1-2 sentences max).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -51570,6 +51790,9 @@
         },
         "summary": "Humanize AI-generated text so it reads naturally human-written.",
         "description": "Strips invisible/homoglyph characters, then runs the text through the\ncontent engine's AI-tell checks (AI-typical phrases, uniform sentence\nlength, em dashes, readability) and rewrites it against the returned\nguidance, preserving meaning, facts, formatting, and approximate length.\nArticles, blog posts and essays get several editing rounds by a\nworld-class writer of that form; other text gets a fast rewrite. Pass\nwritingType if you know the kind of text, or leave it to the editor.\nOptional instructions (e.g. \"keep it casual\") take precedence over the\ndefault rules. Billed against the content-engine model quota.\n\nA long text can take up to a minute, so it runs as a background task: the response is 202 with a taskId. Poll\nGET /api/v0/lists/tasks/{taskId} until `status` is \"completed\" (`result` holds humanizedText, rewritten,\ninitialIssues, remainingIssues, invisibleRemoved, writingType and editRounds) or \"failed\" (`errorMessage`, e.g. missing or\nover-length text, or an exceeded usage quota).",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -51661,7 +51884,10 @@
           }
         },
         "summary": "Suggest target keywords for a company's website.",
-        "description": "Research-backed topics ranked by buyer relevance and attainability.\nInteractive clients use the asynchronous research endpoints below."
+        "description": "Research-backed topics ranked by buyer relevance and attainability.\nInteractive clients use the asynchronous research endpoints below.",
+        "x-features": [
+          "chat"
+        ]
       }
     },
     "/api/v0/content/seo-autopilot/integrations": {
@@ -52638,6 +52864,9 @@
         },
         "summary": "Generate test images from a brand kit configuration",
         "description": "Runs the content-engine image pipeline (AI image or canvas agent, per the\nsupplied configuration) against sample text or an existing content piece\nand returns the generated image URLs without attaching them to any\ncontent. Charges the same credits as normal generation.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -52764,6 +52993,9 @@
         },
         "summary": "Build a full brand kit (name, description, style, logos) from a website or an uploaded image.",
         "description": "An agent screenshots and reads the source itself to assemble the whole brand\nkit. The work runs in the background: this creates a draft brand kit row\nwith buildStatus 'building' and returns its id. Poll GET\n/brand-kits/<id> \u2014 buildStatus flips to 'ready' (fields filled) or\n'failed' (buildError set). Provide exactly one of websiteUrl / imageDataUri.",
+        "x-features": [
+          "chat"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -56795,7 +57027,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56803,7 +57035,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56898,7 +57130,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56906,7 +57138,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63211,7 +63443,10 @@
           }
         },
         "summary": "List enabled CRM integrations, to discover a valid crmIntegrationId.",
-        "description": "Use the returned id when setting a sequence's crmIntegrationId (with\ncrmSyncEnabled=true). Pass companyId as a query parameter."
+        "description": "Use the returned id when setting a sequence's crmIntegrationId (with\ncrmSyncEnabled=true). Pass companyId as a query parameter.",
+        "x-features": [
+          "sequence"
+        ]
       }
     },
     "/api/v0/design-styles": {
@@ -65094,7 +65329,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65102,7 +65337,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65141,7 +65376,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65149,7 +65384,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65227,7 +65462,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65235,7 +65470,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65276,7 +65511,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -65284,7 +65519,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -88340,7 +88575,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88348,7 +88583,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88407,7 +88642,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88415,7 +88650,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88503,7 +88738,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88511,7 +88746,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88572,7 +88807,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88580,7 +88815,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88960,7 +89195,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88968,7 +89203,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89027,7 +89262,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89035,7 +89270,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89123,7 +89358,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89131,7 +89366,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89192,7 +89427,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89200,7 +89435,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91672,7 +91907,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91680,7 +91915,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91752,7 +91987,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91760,7 +91995,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91879,7 +92114,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91887,7 +92122,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92076,7 +92311,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92084,7 +92319,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -92175,7 +92410,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92183,7 +92418,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -93415,7 +93650,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93423,7 +93658,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
