@@ -190,6 +190,37 @@ Value: v=DMARC1; p=none; (or as provided)
 3. Write your response
 4. Click **Send**
 
+## Text Messages
+
+When a Twilio account is connected under **Settings → Integrations**, the Inbox also shows the texts sent and received on its phone numbers, including texts sent outside the app. Each conversation between one of your numbers and another number is one thread.
+
+- Pick **Phone numbers** in the Inbox filters to see only texts, or one number's texts.
+- Open a thread to read it, and write in the reply box to text back from the same number. Texts go out immediately.
+- Click refresh to read texts that just arrived.
+
+If someone replied STOP, Twilio won't deliver your texts to them, and the Inbox says so when you reply.
+
+### Giving an AI Employee a Phone Number
+
+An AI Employee can read and send texts from one of your numbers. In a chat, open **Settings → Tools → Phone** and pick the number. The employee only sends a text when you ask it to.
+
+### Text Messages via API & MCP
+
+Find the numbers you can text from, then read and send:
+
+| Step | API endpoint | Action |
+| ---- | ------------ | ------ |
+| 1. Find your Twilio connections | `GET /api/v0/integrations/by-type/sms` | `integrations_getIntegrationsByType` |
+| 2. List each connection's numbers | `GET /api/v0/integrations/twilio/{integration_id}/phone-numbers` | `integrations_getTwilioPhoneNumbers` |
+| 3. Read new texts from Twilio | `POST /api/v0/inboxes/unibox/sms/sync` | `inbox_syncUniboxSms` |
+| 4. List text threads | `GET /api/v0/inboxes/unibox?channel=sms` | `inbox_listUniboxThreads` |
+| 5. Read a thread | `GET /api/v0/inboxes/unibox/sms/{phoneNumber}/{contactNumber}` | `inbox_getUniboxSmsThread` |
+| 6. Send a text | `POST /api/v0/inboxes/unibox/sms/{phoneNumber}/{contactNumber}` | `inbox_sendUniboxSms` |
+
+`phoneNumber` is your number from step 2 and `contactNumber` is the other person's number, both with the country code (for example `+16505550123`). Pass `companyId` on every call. Sending to a new number starts a new thread.
+
+With the [MCP server](/integrations/mcp), run these with `platform_execute_action` and the action name from the table.
+
 ## Managing Multiple Inboxes
 
 You can connect multiple email accounts:
