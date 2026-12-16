@@ -210,14 +210,13 @@ Find the numbers you can text from, then read and send:
 
 | Step | API endpoint | Action |
 | ---- | ------------ | ------ |
-| 1. Find your Twilio connections | `GET /api/v0/integrations/by-type/sms` | `integrations_getIntegrationsByType` |
-| 2. List each connection's numbers | `GET /api/v0/integrations/twilio/{integration_id}/phone-numbers` | `integrations_getTwilioPhoneNumbers` |
-| 3. Read new texts from Twilio | `POST /api/v0/inboxes/unibox/sms/sync` | `inbox_syncUniboxSms` |
-| 4. List text threads | `GET /api/v0/inboxes/unibox?channel=sms` | `inbox_listUniboxThreads` |
-| 5. Read a thread | `GET /api/v0/inboxes/unibox/sms/{phoneNumber}/{contactNumber}` | `inbox_getUniboxSmsThread` |
-| 6. Send a text | `POST /api/v0/inboxes/unibox/sms/{phoneNumber}/{contactNumber}` | `inbox_sendUniboxSms` |
+| 1. List your phone numbers | `GET /api/v0/integrations/twilio/phone-numbers` | `integrations_getTwilioPhoneNumbers` |
+| 2. Read new texts from Twilio | `POST /api/v0/inboxes/unibox/sms/sync` | `inbox_syncUniboxSms` |
+| 3. List text threads | `GET /api/v0/inboxes/unibox?channel=sms` | `inbox_listUniboxThreads` |
+| 4. Read a thread | `GET /api/v0/inboxes/unibox/sms/{phoneNumber}/{contactNumber}` | `inbox_getUniboxSmsThread` |
+| 5. Send a text | `POST /api/v0/inboxes/unibox/sms/{phoneNumber}/{contactNumber}` | `inbox_sendUniboxSms` |
 
-`phoneNumber` is your number from step 2 and `contactNumber` is the other person's number, both with the country code (for example `+16505550123`). Pass `companyId` on every call. Sending to a new number starts a new thread.
+Step 1 lists the numbers on every connected Twilio account, each with the connection it belongs to; add `integrationId` to list one account's numbers. A number marked `personalAssistant` can't be used. `phoneNumber` is your number from step 1 and `contactNumber` is the other person's number, both with the country code (for example `+16505550123`). Pass `companyId` on every call. Sending to a new number starts a new thread.
 
 With the [MCP server](/integrations/mcp), run these with `platform_execute_action` and the action name from the table.
 
