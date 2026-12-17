@@ -4432,7 +4432,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -4440,7 +4440,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -9433,7 +9433,7 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
@@ -9551,7 +9551,7 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
@@ -14899,7 +14899,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -14907,7 +14907,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15034,7 +15034,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -15042,7 +15042,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -19529,7 +19529,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19537,7 +19537,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19599,7 +19599,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19607,7 +19607,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -20014,1016 +20014,6 @@
           }
         },
         "summary": "Put a dismissed suggested page back in the review queue."
-      }
-    },
-    "/api/v0/phone-numbers": {
-      "get": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_listBoughtPhoneNumbers",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID."
-            },
-            "description": "Company ID."
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "description": "Page (1-indexed)",
-              "default": 1
-            },
-            "description": "Page (1-indexed)"
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "description": "Numbers per page (max 100)",
-              "default": 25
-            },
-            "description": "Numbers per page (max 100)"
-          },
-          {
-            "name": "search",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Digits, city or state to search for"
-            },
-            "description": "Digits, city or state to search for"
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "companyId is required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Feature not available",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "The company's bought numbers",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string",
-                            "description": "Phone number ID"
-                          },
-                          "phoneNumber": {
-                            "type": "string",
-                            "description": "The number (E.164)"
-                          },
-                          "numberType": {
-                            "type": "string",
-                            "description": "local or toll_free"
-                          },
-                          "country": {
-                            "type": "string"
-                          },
-                          "locality": {
-                            "type": "string"
-                          },
-                          "region": {
-                            "type": "string"
-                          },
-                          "smsStatus": {
-                            "type": "string",
-                            "description": "Texting status: not_started, in_review, approved or rejected. Calls work in every status."
-                          },
-                          "smsError": {
-                            "type": "string",
-                            "description": "Why texting registration was rejected"
-                          },
-                          "integrationId": {
-                            "type": "string",
-                            "description": "Twilio connection ID to use for the number in sequences and texts"
-                          },
-                          "agentId": {
-                            "type": "string",
-                            "description": "Agent answering the number, or null"
-                          },
-                          "agentName": {
-                            "type": "string"
-                          },
-                          "createdAt": {
-                            "type": "string"
-                          }
-                        },
-                        "description": "A phone number the company bought"
-                      }
-                    },
-                    "total": {
-                      "type": "integer"
-                    },
-                    "registration": {
-                      "type": "object",
-                      "properties": {
-                        "status": {
-                          "type": "string",
-                          "description": "Texting registration for local numbers: not_started, in_review, approved or rejected"
-                        },
-                        "error": {
-                          "type": "string"
-                        },
-                        "business": {
-                          "type": "object",
-                          "description": "Business details last submitted"
-                        },
-                        "localTextingAvailable": {
-                          "type": "boolean",
-                          "description": "Whether local numbers can be registered for texting yet. When false, local numbers take calls only and toll-free numbers are the way to text."
-                        }
-                      }
-                    }
-                  },
-                  "description": "The company's bought numbers"
-                }
-              }
-            }
-          }
-        },
-        "summary": "List the phone numbers the company bought.",
-        "description": "Each number with its texting status and the agent answering it, plus the\ncompany's texting registration for local numbers. Calls work on every\nnumber; texts need smsStatus approved."
-      },
-      "post": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_buyPhoneNumber",
-        "parameters": [],
-        "responses": {
-          "400": {
-            "description": "Invalid request or refused by the carrier",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Agent not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Phone numbers unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "The bought number",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "Phone number ID"
-                    },
-                    "phoneNumber": {
-                      "type": "string",
-                      "description": "The number (E.164)"
-                    },
-                    "numberType": {
-                      "type": "string",
-                      "description": "local or toll_free"
-                    },
-                    "country": {
-                      "type": "string"
-                    },
-                    "locality": {
-                      "type": "string"
-                    },
-                    "region": {
-                      "type": "string"
-                    },
-                    "smsStatus": {
-                      "type": "string",
-                      "description": "Texting status: not_started, in_review, approved or rejected. Calls work in every status."
-                    },
-                    "smsError": {
-                      "type": "string",
-                      "description": "Why texting registration was rejected"
-                    },
-                    "integrationId": {
-                      "type": "string",
-                      "description": "Twilio connection ID to use for the number in sequences and texts"
-                    },
-                    "agentId": {
-                      "type": "string",
-                      "description": "Agent answering the number, or null"
-                    },
-                    "agentName": {
-                      "type": "string"
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    }
-                  },
-                  "description": "A phone number the company bought"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Buy a phone number for the company.",
-        "description": "The number is billed monthly in credits, with its calls and texts. Pass\nagentId to have an agent answer it right away. Calls work at once; to text\nfrom it, register it with agents_registerPhoneNumberTexting.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "companyId": {
-                    "type": "string",
-                    "description": "Company ID."
-                  },
-                  "phoneNumber": {
-                    "type": "string",
-                    "description": "The number (E.164), from agents_searchAvailablePhoneNumbers"
-                  },
-                  "numberType": {
-                    "type": "string",
-                    "description": "local or toll_free"
-                  },
-                  "country": {
-                    "type": "string",
-                    "description": "Country code (US)",
-                    "default": "US"
-                  },
-                  "agentId": {
-                    "type": "string",
-                    "description": "Agent to answer the number (optional)"
-                  },
-                  "locality": {
-                    "type": "string",
-                    "description": "City, from the search result (optional)"
-                  },
-                  "region": {
-                    "type": "string",
-                    "description": "State, from the search result (optional)"
-                  }
-                },
-                "required": [
-                  "companyId",
-                  "phoneNumber",
-                  "numberType"
-                ],
-                "description": "The number to buy"
-              }
-            }
-          },
-          "description": "The number to buy"
-        }
-      }
-    },
-    "/api/v0/phone-numbers/prices": {
-      "get": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_getPhoneNumberPrices",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID."
-            },
-            "description": "Company ID."
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Country code (US)",
-              "default": "US"
-            },
-            "description": "Country code (US)"
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "Invalid country",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Phone numbers unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Monthly price per number type",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "prices": {
-                      "type": "object"
-                    }
-                  },
-                  "description": "Monthly price of each kind of number"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Get the monthly price of a local and a toll-free number, in dollars and credits."
-      }
-    },
-    "/api/v0/phone-numbers/available": {
-      "get": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_searchAvailablePhoneNumbers",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID."
-            },
-            "description": "Company ID."
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Country code (US)",
-              "default": "US"
-            },
-            "description": "Country code (US)"
-          },
-          {
-            "name": "numberType",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "local or toll_free",
-              "default": "local"
-            },
-            "description": "local or toll_free"
-          },
-          {
-            "name": "areaCode",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Area code, e.g. 415 (toll-free: 800, 888, 877, ...)"
-            },
-            "description": "Area code, e.g. 415 (toll-free: 800, 888, 877, ...)"
-          },
-          {
-            "name": "contains",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Digits or letters the number should contain"
-            },
-            "description": "Digits or letters the number should contain"
-          },
-          {
-            "name": "region",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Two-letter state for local numbers, e.g. CA"
-            },
-            "description": "Two-letter state for local numbers, e.g. CA"
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "Invalid search",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Phone numbers unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Numbers available to buy",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "phoneNumber": {
-                            "type": "string",
-                            "description": "The number (E.164)"
-                          },
-                          "friendlyName": {
-                            "type": "string",
-                            "description": "The number, formatted"
-                          },
-                          "locality": {
-                            "type": "string",
-                            "description": "City"
-                          },
-                          "region": {
-                            "type": "string",
-                            "description": "State"
-                          },
-                          "postalCode": {
-                            "type": "string",
-                            "description": "ZIP code"
-                          },
-                          "numberType": {
-                            "type": "string",
-                            "description": "local or toll_free"
-                          }
-                        },
-                        "description": "A number that can be bought"
-                      }
-                    },
-                    "prices": {
-                      "type": "object",
-                      "description": "Monthly price per number type (local, toll_free)"
-                    }
-                  },
-                  "description": "Numbers available to buy, with the monthly price of each kind"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Search phone numbers available to buy.",
-        "description": "US local numbers by area code, state or digits, or toll-free numbers. Every\nresult can take calls and texts. Buy one with agents_buyPhoneNumber."
-      }
-    },
-    "/api/v0/phone-numbers/{numberId}/agent": {
-      "put": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_setBoughtPhoneNumberAgent",
-        "parameters": [
-          {
-            "name": "numberId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Number or agent not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "The number",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "Phone number ID"
-                    },
-                    "phoneNumber": {
-                      "type": "string",
-                      "description": "The number (E.164)"
-                    },
-                    "numberType": {
-                      "type": "string",
-                      "description": "local or toll_free"
-                    },
-                    "country": {
-                      "type": "string"
-                    },
-                    "locality": {
-                      "type": "string"
-                    },
-                    "region": {
-                      "type": "string"
-                    },
-                    "smsStatus": {
-                      "type": "string",
-                      "description": "Texting status: not_started, in_review, approved or rejected. Calls work in every status."
-                    },
-                    "smsError": {
-                      "type": "string",
-                      "description": "Why texting registration was rejected"
-                    },
-                    "integrationId": {
-                      "type": "string",
-                      "description": "Twilio connection ID to use for the number in sequences and texts"
-                    },
-                    "agentId": {
-                      "type": "string",
-                      "description": "Agent answering the number, or null"
-                    },
-                    "agentName": {
-                      "type": "string"
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    }
-                  },
-                  "description": "A phone number the company bought"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Choose the agent that answers a bought number's calls and texts (agentId null for none).",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "companyId": {
-                    "type": "string",
-                    "description": "Company ID."
-                  },
-                  "agentId": {
-                    "type": "string",
-                    "description": "Agent ID, or null for no agent"
-                  }
-                },
-                "required": [
-                  "companyId"
-                ],
-                "description": "The agent that answers the number"
-              }
-            }
-          },
-          "description": "The agent to answer the number"
-        }
-      }
-    },
-    "/api/v0/phone-numbers/{numberId}/registration": {
-      "post": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_registerPhoneNumberTexting",
-        "parameters": [
-          {
-            "name": "numberId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "Missing or invalid details",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Number not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Registration unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "The number, in review",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "Phone number ID"
-                    },
-                    "phoneNumber": {
-                      "type": "string",
-                      "description": "The number (E.164)"
-                    },
-                    "numberType": {
-                      "type": "string",
-                      "description": "local or toll_free"
-                    },
-                    "country": {
-                      "type": "string"
-                    },
-                    "locality": {
-                      "type": "string"
-                    },
-                    "region": {
-                      "type": "string"
-                    },
-                    "smsStatus": {
-                      "type": "string",
-                      "description": "Texting status: not_started, in_review, approved or rejected. Calls work in every status."
-                    },
-                    "smsError": {
-                      "type": "string",
-                      "description": "Why texting registration was rejected"
-                    },
-                    "integrationId": {
-                      "type": "string",
-                      "description": "Twilio connection ID to use for the number in sequences and texts"
-                    },
-                    "agentId": {
-                      "type": "string",
-                      "description": "Agent answering the number, or null"
-                    },
-                    "agentName": {
-                      "type": "string"
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    }
-                  },
-                  "description": "A phone number the company bought"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Register a bought number for texting.",
-        "description": "US carriers only deliver business texts from registered numbers. Local\nnumbers register the business once (A2P 10DLC, usually 1-3 weeks) and every\nlocal number joins it; toll-free numbers are verified one by one (usually\nabout 3 business days). smsStatus moves to in_review, then approved or\nrejected with smsError. A rejected registration can be submitted again.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "companyId": {
-                    "type": "string",
-                    "description": "Company ID."
-                  },
-                  "businessName": {
-                    "type": "string",
-                    "description": "Legal business name"
-                  },
-                  "businessType": {
-                    "type": "string",
-                    "description": "llc, corporation, partnership, non_profit or sole_proprietor"
-                  },
-                  "ein": {
-                    "type": "string",
-                    "description": "EIN (9 digits); not needed for sole proprietors"
-                  },
-                  "website": {
-                    "type": "string",
-                    "description": "Business website"
-                  },
-                  "industry": {
-                    "type": "string",
-                    "description": "Industry, e.g. TECHNOLOGY, HEALTHCARE, RETAIL"
-                  },
-                  "street": {
-                    "type": "string"
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "region": {
-                    "type": "string",
-                    "description": "Two-letter state"
-                  },
-                  "postalCode": {
-                    "type": "string"
-                  },
-                  "contactFirstName": {
-                    "type": "string"
-                  },
-                  "contactLastName": {
-                    "type": "string"
-                  },
-                  "contactEmail": {
-                    "type": "string"
-                  },
-                  "contactPhone": {
-                    "type": "string"
-                  },
-                  "contactPosition": {
-                    "type": "string",
-                    "description": "CEO, CFO, Director, GM, VP, General Counsel or Other"
-                  },
-                  "useCase": {
-                    "type": "string",
-                    "description": "customer_care, marketing, notifications or mixed"
-                  },
-                  "useCaseDescription": {
-                    "type": "string",
-                    "description": "What the texts are for"
-                  },
-                  "messageSamples": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "At least 2 example texts"
-                  },
-                  "optInType": {
-                    "type": "string",
-                    "description": "How people agree to texts: WEB_FORM, VERBAL, PAPER_FORM, VIA_TEXT or MOBILE_QR_CODE"
-                  },
-                  "optInDescription": {
-                    "type": "string",
-                    "description": "How people agree to get texts, in a sentence or two"
-                  },
-                  "optInUrl": {
-                    "type": "string",
-                    "description": "Page showing where people agree (default: website)"
-                  },
-                  "privacyPolicyUrl": {
-                    "type": "string"
-                  },
-                  "monthlyVolume": {
-                    "type": "string",
-                    "description": "Expected texts a month: 10, 100, 1,000, 10,000, 100,000, ..."
-                  }
-                },
-                "required": [
-                  "companyId",
-                  "businessName",
-                  "businessType",
-                  "website",
-                  "industry",
-                  "street",
-                  "city",
-                  "region",
-                  "postalCode",
-                  "contactFirstName",
-                  "contactLastName",
-                  "contactEmail",
-                  "contactPhone",
-                  "contactPosition",
-                  "useCase",
-                  "useCaseDescription",
-                  "messageSamples",
-                  "optInType",
-                  "optInDescription",
-                  "monthlyVolume"
-                ],
-                "description": "Business details for texting registration. Local numbers register the business once (A2P 10DLC, about 1-3 weeks); toll-free numbers are verified one by one (about 3 business days). Sole proprietors text from toll-free numbers."
-              }
-            }
-          },
-          "description": "Business details for texting registration"
-        }
-      }
-    },
-    "/api/v0/phone-numbers/{numberId}": {
-      "delete": {
-        "tags": [
-          "Agents"
-        ],
-        "operationId": "agents_releaseBoughtPhoneNumber",
-        "parameters": [
-          {
-            "name": "numberId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID."
-            },
-            "description": "Company ID."
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Country code (US)",
-              "default": "US"
-            },
-            "description": "Country code (US)"
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Number not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Release a bought number: it stops working and billing, and can't be got back."
       }
     },
     "/api/v0/lists": {
@@ -24118,7 +23108,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24126,7 +23116,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24224,7 +23214,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24232,7 +23222,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24352,7 +23342,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24360,7 +23350,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24689,7 +23679,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24697,7 +23687,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24909,7 +23899,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24917,7 +23907,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24983,7 +23973,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24991,7 +23981,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30931,7 +29921,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30939,7 +29929,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31038,7 +30028,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31046,7 +30036,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32985,7 +31975,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32993,7 +31983,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38646,7 +37636,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38654,7 +37644,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38767,7 +37757,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38775,7 +37765,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50372,7 +49362,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50380,7 +49370,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50976,7 +49966,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50984,7 +49974,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -51084,7 +50074,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -51092,7 +50082,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -58792,7 +57782,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -58800,7 +57790,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -58895,7 +57885,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -58903,7 +57893,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -68628,7 +67618,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -68636,7 +67626,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87848,7 +86838,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87856,7 +86846,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94879,7 +93869,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -94887,7 +93877,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94978,7 +93968,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -94986,7 +93976,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96218,7 +95208,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -96226,7 +95216,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
