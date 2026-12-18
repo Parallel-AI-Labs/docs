@@ -28,6 +28,10 @@
       "description": "Execute browser automation tasks with natural language; results are text only. To record a video walkthrough or tutorial of a website or the app, use canvas_recordWebWalkthrough instead, passing a browser_session integration id from listBrowserIntegrations to record in that saved login."
     },
     {
+      "name": "CRM",
+      "description": "The CRM: people (one resolved profile per person, merged across sequences, lists, conversations and campaigns, with their activity timeline), accounts, deals on pipelines, notes and tasks. Every CRM tool starts with crm_."
+    },
+    {
       "name": "Canvas",
       "description": "Render a standalone HTML canvas into shareable art \u2014 a still PNG or a looping MP4 \u2014 and return a permanent public URL. Also records real website or product walkthroughs and tutorials (recordWebWalkthrough) as studio-edited videos.",
       "x-relatedSkills": [
@@ -164,10 +168,6 @@
     {
       "name": "Payments",
       "description": "Get paid: invoices (one-time and recurring, reminders, late fees, payments recorded by hand), estimates the customer accepts or declines online (optionally signing), products and tax rates, payments received, and contracts sent for e-signature (Markdown templates with merge tags and fill-in fields on a fixed letterhead, several signers in order, audit trail, signed PDF). Each invoice is issued through Stripe or QuickBooks (the company's own connected account, paymentProvider) and the customer pays on that provider's invoice page; payments there are recorded automatically. payments_getSettings shows which providers are connected. Customer links: an invoice/estimate publicUrl, and each contract signer's signUrl."
-    },
-    {
-      "name": "People",
-      "description": "Saved contacts and relationships in Company Brain: search and browse one resolved profile per person (merged across sequences, lists, conversations and campaigns) with their activity timeline."
     },
     {
       "name": "Projects",
@@ -2131,7 +2131,7 @@
         "operationId": "documents_getDocumentContents",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2139,7 +2139,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2198,7 +2198,7 @@
         "operationId": "documents_getDocument",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2206,7 +2206,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4436,7 +4436,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -4444,7 +4444,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10279,7 +10279,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10287,7 +10287,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10385,7 +10385,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10393,7 +10393,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10521,7 +10521,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10529,7 +10529,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10580,7 +10580,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10588,7 +10588,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23112,7 +23112,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23120,7 +23120,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23218,7 +23218,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23226,7 +23226,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23346,7 +23346,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23354,7 +23354,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23683,7 +23683,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23691,7 +23691,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27605,7 +27605,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27613,7 +27613,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27893,7 +27893,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27901,7 +27901,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28643,7 +28643,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28651,7 +28651,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29049,7 +29049,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29057,7 +29057,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29125,7 +29125,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29133,7 +29133,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29925,7 +29925,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29933,7 +29933,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30032,7 +30032,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30040,7 +30040,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31821,7 +31821,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31829,7 +31829,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31893,7 +31893,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31901,7 +31901,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31979,7 +31979,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31987,7 +31987,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32675,12 +32675,493 @@
         "summary": "Remove an email from the unsubscribe list (resubscribe)."
       }
     },
+    "/api/v0/crm/pipelines": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_listPipelines",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "List deal pipelines with their ordered stages. A default pipeline is created on first use."
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_createPipeline",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a pipeline from a name and an ordered list of stages ({name, stageType})."
+      }
+    },
+    "/api/v0/crm/pipelines/{pipelineId}": {
+      "patch": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_updatePipeline",
+        "parameters": [
+          {
+            "name": "pipelineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Rename a pipeline or replace its ordered stages. Stages keep their id; omitted stages are removed."
+      },
+      "delete": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_deletePipeline",
+        "parameters": [
+          {
+            "name": "pipelineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete an empty pipeline."
+      }
+    },
+    "/api/v0/crm/pipelines/{pipelineId}/board": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_getDealBoard",
+        "parameters": [
+          {
+            "name": "pipelineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Every stage of a pipeline with its deal count, total value and first page of deals."
+      }
+    },
+    "/api/v0/crm/deals": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_listDeals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Paginated deals, filterable by pipeline, stage, owner, person, company and search."
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_createDeal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a deal. Without stageId it starts in the first open stage of the first pipeline."
+      }
+    },
+    "/api/v0/crm/deals/{dealId}": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_getDeal",
+        "parameters": [
+          {
+            "name": "dealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "One deal with its stage, person, company and owner."
+      },
+      "patch": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_updateDeal",
+        "parameters": [
+          {
+            "name": "dealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a deal or move it to another stage (stageId, optional board position)."
+      },
+      "delete": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_deleteDeal",
+        "parameters": [
+          {
+            "name": "dealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a deal."
+      }
+    },
+    "/api/v0/crm/tasks": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_listTasks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Paginated tasks. status=open|completed; due=overdue|today|upcoming in the caller's timeZone."
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_createTask",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a task, assigned to the caller unless assigneeUid is given."
+      }
+    },
+    "/api/v0/crm/tasks/{taskId}": {
+      "patch": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_updateTask",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a task or mark it complete (completed: true/false)."
+      },
+      "delete": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_deleteTask",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a task."
+      }
+    },
+    "/api/v0/crm/people": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_createPerson",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Add a person by hand. 409 with existingPersonId when their email, phone or LinkedIn is already known."
+      }
+    },
+    "/api/v0/crm/people/{personId}": {
+      "patch": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_updatePerson",
+        "parameters": [
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a person's details, owner (ownerUid) or company (accountId). Syncs never overwrite these edits."
+      },
+      "delete": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_deletePerson",
+        "parameters": [
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a person who was added by hand. People from connected data return with the next sync."
+      }
+    },
+    "/api/v0/crm/people/{personId}/notes": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_listNotes",
+        "parameters": [
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Paginated notes on a person, newest first."
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_createNote",
+        "parameters": [
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Add a note to a person."
+      }
+    },
+    "/api/v0/crm/people/{personId}/notes/{noteId}": {
+      "delete": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_deleteNote",
+        "parameters": [
+          {
+            "name": "noteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "personId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a note."
+      }
+    },
+    "/api/v0/crm/accounts": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_searchAccounts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Paginated companies, searchable by name or website."
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_createAccount",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Add a company by hand. Returns the existing company when the website is already known."
+      }
+    },
+    "/api/v0/crm/accounts/{accountId}": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_getAccount",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "One company's editable details and owner."
+      },
+      "patch": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "crm_updateAccount",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a company's details or owner (ownerUid)."
+      }
+    },
     "/api/v0/people/search": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_peopleSearch",
+        "operationId": "crm_peopleSearch",
         "parameters": [
           {
             "name": "query",
@@ -33043,9 +33524,9 @@
     "/api/v0/people/email-suggestions": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_peopleEmailSuggestions",
+        "operationId": "crm_peopleEmailSuggestions",
         "parameters": [
           {
             "name": "query",
@@ -33140,9 +33621,9 @@
     "/api/v0/people": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_getPeople",
+        "operationId": "crm_getPeople",
         "parameters": [
           {
             "name": "companyId",
@@ -33447,9 +33928,9 @@
     "/api/v0/people/stats": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_getPeopleStats",
+        "operationId": "crm_getPeopleStats",
         "parameters": [],
         "responses": {
           "400": {
@@ -33522,9 +34003,9 @@
     "/api/v0/people/sync": {
       "post": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_syncPeople",
+        "operationId": "crm_syncPeople",
         "parameters": [],
         "responses": {
           "400": {
@@ -33574,9 +34055,9 @@
     "/api/v0/people/graph": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_getCompanyGraph",
+        "operationId": "crm_getCompanyGraph",
         "parameters": [],
         "responses": {
           "400": {
@@ -33616,9 +34097,9 @@
     "/api/v0/people/{personId}/activity": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_getPersonActivity",
+        "operationId": "crm_getPersonActivity",
         "parameters": [
           {
             "name": "personId",
@@ -33868,9 +34349,9 @@
     "/api/v0/people/{personId}/activities": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_getPersonActivities",
+        "operationId": "crm_getPersonActivities",
         "parameters": [
           {
             "name": "personId",
@@ -33998,9 +34479,9 @@
       },
       "post": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_createPersonActivity",
+        "operationId": "crm_createPersonActivity",
         "parameters": [
           {
             "name": "personId",
@@ -34166,12 +34647,12 @@
     "/api/v0/people/{personId}/activities/{activityId}": {
       "patch": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_updatePersonActivity",
+        "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34179,7 +34660,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34322,12 +34803,12 @@
       },
       "delete": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_deletePersonActivity",
+        "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34335,7 +34816,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34391,9 +34872,9 @@
     "/api/v0/people/{personId}": {
       "get": {
         "tags": [
-          "People"
+          "CRM"
         ],
-        "operationId": "people_getPerson",
+        "operationId": "crm_getPerson",
         "parameters": [
           {
             "name": "personId",
@@ -34516,485 +34997,101 @@
         "description": "Touchpoints are grouped by source type and ordered newest first. This is the\nview that answers \"everywhere this human appears\" without checking each\nfeature by hand."
       }
     },
-    "/api/v0/crm/pipelines": {
+    "/api/v0/crm/integrations": {
       "get": {
         "tags": [
-          "People"
+          "Integrations"
         ],
-        "operationId": "crm_records_listPipelines",
+        "operationId": "crm_getCrmIntegrations",
         "parameters": [],
         "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "List deal pipelines with their ordered stages. A default pipeline is created on first use."
-      },
-      "post": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_createPipeline",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Create a pipeline from a name and an ordered list of stages ({name, stageType})."
-      }
-    },
-    "/api/v0/crm/pipelines/{pipelineId}": {
-      "patch": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_updatePipeline",
-        "parameters": [
-          {
-            "name": "pipelineId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Rename a pipeline or replace its ordered stages. Stages keep their id; omitted stages are removed."
-      },
-      "delete": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_deletePipeline",
-        "parameters": [
-          {
-            "name": "pipelineId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Delete an empty pipeline."
-      }
-    },
-    "/api/v0/crm/pipelines/{pipelineId}/board": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_getDealBoard",
-        "parameters": [
-          {
-            "name": "pipelineId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Every stage of a pipeline with its deal count, total value and first page of deals."
-      }
-    },
-    "/api/v0/crm/deals": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_listDeals",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Paginated deals, filterable by pipeline, stage, owner, person, company and search."
-      },
-      "post": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_createDeal",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Create a deal. Without stageId it starts in the first open stage of the first pipeline."
-      }
-    },
-    "/api/v0/crm/deals/{dealId}": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_getDeal",
-        "parameters": [
-          {
-            "name": "dealId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "One deal with its stage, person, company and owner."
-      },
-      "patch": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_updateDeal",
-        "parameters": [
-          {
-            "name": "dealId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Edit a deal or move it to another stage (stageId, optional board position)."
-      },
-      "delete": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_deleteDeal",
-        "parameters": [
-          {
-            "name": "dealId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Delete a deal."
-      }
-    },
-    "/api/v0/crm/tasks": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_listTasks",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Paginated tasks. status=open|completed; due=overdue|today|upcoming in the caller's timeZone."
-      },
-      "post": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_createTask",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Create a task, assigned to the caller unless assigneeUid is given."
-      }
-    },
-    "/api/v0/crm/tasks/{taskId}": {
-      "patch": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_updateTask",
-        "parameters": [
-          {
-            "name": "taskId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Edit a task or mark it complete (completed: true/false)."
-      },
-      "delete": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_deleteTask",
-        "parameters": [
-          {
-            "name": "taskId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Delete a task."
-      }
-    },
-    "/api/v0/crm/people": {
-      "post": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_createPerson",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Add a person by hand. 409 with existingPersonId when their email, phone or LinkedIn is already known."
-      }
-    },
-    "/api/v0/crm/people/{personId}": {
-      "patch": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_updatePerson",
-        "parameters": [
-          {
-            "name": "personId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Edit a person's details, owner (ownerUid) or company (accountId). Syncs never overwrite these edits."
-      },
-      "delete": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_deletePerson",
-        "parameters": [
-          {
-            "name": "personId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Delete a person who was added by hand. People from connected data return with the next sync."
-      }
-    },
-    "/api/v0/crm/people/{personId}/notes": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_listNotes",
-        "parameters": [
-          {
-            "name": "personId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Paginated notes on a person, newest first."
-      },
-      "post": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_createNote",
-        "parameters": [
-          {
-            "name": "personId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Add a note to a person."
-      }
-    },
-    "/api/v0/crm/people/{personId}/notes/{noteId}": {
-      "delete": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_deleteNote",
-        "parameters": [
-          {
-            "name": "noteId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
+          "400": {
+            "description": "companyId is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
             }
           },
-          {
-            "name": "personId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Enabled CRM integrations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "integrations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "CRM integration ID \u2014 the value to put in a sequence crmIntegrationId."
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "CRM type (hubspot, gohighlevel, salesforce)."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Display name."
+                          },
+                          "instanceName": {
+                            "type": "string",
+                            "description": "Account/instance name."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Connection status."
+                          },
+                          "lastSync": {
+                            "type": "string",
+                            "description": "Last sync timestamp."
+                          },
+                          "created_date": {
+                            "type": "string",
+                            "description": "Creation timestamp."
+                          }
+                        },
+                        "description": "CRM integration summary item"
+                      },
+                      "description": "Enabled CRM integrations."
+                    }
+                  },
+                  "description": "List of enabled CRM integrations for a company"
+                }
+              }
             }
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
         },
-        "summary": "Delete a note."
-      }
-    },
-    "/api/v0/crm/accounts": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_searchAccounts",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Paginated companies, searchable by name or website."
-      },
-      "post": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_createAccount",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Add a company by hand. Returns the existing company when the website is already known."
-      }
-    },
-    "/api/v0/crm/accounts/{accountId}": {
-      "get": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_getAccount",
-        "parameters": [
-          {
-            "name": "accountId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "One company's editable details and owner."
-      },
-      "patch": {
-        "tags": [
-          "People"
-        ],
-        "operationId": "crm_records_updateAccount",
-        "parameters": [
-          {
-            "name": "accountId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response"
-          }
-        },
-        "summary": "Edit a company's details or owner (ownerUid)."
+        "summary": "List enabled CRM integrations, to discover a valid crmIntegrationId.",
+        "description": "Use the returned id when setting a sequence's crmIntegrationId (with\ncrmSyncEnabled=true). Pass companyId as a query parameter.",
+        "x-features": [
+          "sequence"
+        ]
       }
     },
     "/api/v0/payments/settings": {
@@ -39036,7 +39133,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -39044,7 +39141,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -39104,7 +39201,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -39112,7 +39209,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -40421,7 +40518,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40429,7 +40526,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40542,7 +40639,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40550,7 +40647,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -44525,7 +44622,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -44533,7 +44630,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52147,7 +52244,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52155,7 +52252,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52751,7 +52848,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52759,7 +52856,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52859,7 +52956,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52867,7 +52964,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53183,7 +53280,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53191,7 +53288,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53233,7 +53330,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53241,7 +53338,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53322,7 +53419,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53330,7 +53427,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53374,7 +53471,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53382,7 +53479,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -60567,7 +60664,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -60575,7 +60672,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -60670,7 +60767,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -60678,7 +60775,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66892,103 +66989,6 @@
         }
       }
     },
-    "/api/v0/crm/integrations": {
-      "get": {
-        "tags": [
-          "Integrations"
-        ],
-        "operationId": "crm_getCrmIntegrations",
-        "parameters": [],
-        "responses": {
-          "400": {
-            "description": "companyId is required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Enabled CRM integrations",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "integrations": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string",
-                            "description": "CRM integration ID \u2014 the value to put in a sequence crmIntegrationId."
-                          },
-                          "type": {
-                            "type": "string",
-                            "description": "CRM type (hubspot, gohighlevel, salesforce)."
-                          },
-                          "name": {
-                            "type": "string",
-                            "description": "Display name."
-                          },
-                          "instanceName": {
-                            "type": "string",
-                            "description": "Account/instance name."
-                          },
-                          "status": {
-                            "type": "string",
-                            "description": "Connection status."
-                          },
-                          "lastSync": {
-                            "type": "string",
-                            "description": "Last sync timestamp."
-                          },
-                          "created_date": {
-                            "type": "string",
-                            "description": "Creation timestamp."
-                          }
-                        },
-                        "description": "CRM integration summary item"
-                      },
-                      "description": "Enabled CRM integrations."
-                    }
-                  },
-                  "description": "List of enabled CRM integrations for a company"
-                }
-              }
-            }
-          }
-        },
-        "summary": "List enabled CRM integrations, to discover a valid crmIntegrationId.",
-        "description": "Use the returned id when setting a sequence's crmIntegrationId (with\ncrmSyncEnabled=true). Pass companyId as a query parameter.",
-        "x-features": [
-          "sequence"
-        ]
-      }
-    },
     "/api/v0/design-styles": {
       "get": {
         "tags": [
@@ -70403,7 +70403,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -70411,7 +70411,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87276,7 +87276,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87284,7 +87284,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87434,7 +87434,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87442,7 +87442,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93031,7 +93031,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93039,7 +93039,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93098,7 +93098,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93106,7 +93106,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93194,7 +93194,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93202,7 +93202,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93263,7 +93263,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93271,7 +93271,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96250,7 +96250,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96258,7 +96258,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96330,7 +96330,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96338,7 +96338,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96457,7 +96457,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96465,7 +96465,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96654,7 +96654,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -96662,7 +96662,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96753,7 +96753,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -96761,7 +96761,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97993,7 +97993,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -98001,7 +98001,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
