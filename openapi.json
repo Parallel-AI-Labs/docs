@@ -39,6 +39,10 @@
       ]
     },
     {
+      "name": "Channels",
+      "description": "Shared rooms where people and AI employees post messages to each other and work on a project together. Create a channel with the employees that belong in it, post a message, and the employees it addresses reply and bring in their teammates. Read the messages to follow the conversation."
+    },
+    {
       "name": "Chat",
       "description": "OpenAI-compatible chat completions API."
     },
@@ -2131,7 +2135,7 @@
         "operationId": "documents_getDocumentContents",
         "parameters": [
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2139,7 +2143,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2198,7 +2202,7 @@
         "operationId": "documents_getDocument",
         "parameters": [
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2206,7 +2210,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4163,6 +4167,432 @@
         "description": "Updates the document content. Optionally update name and tags.\nCompanyId is derived from the API key."
       }
     },
+    "/api/v0/documents/{documentId}/versions": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "operationId": "documents_listDocumentVersions",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number, starting at 1",
+              "default": 1
+            },
+            "description": "Page number, starting at 1"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Versions per page (max 100)",
+              "default": 25
+            },
+            "description": "Versions per page (max 100)"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Document not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The document's history, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Version ID"
+                          },
+                          "versionNumber": {
+                            "type": "integer",
+                            "description": "Position in the history, starting at 1"
+                          },
+                          "changeType": {
+                            "type": "string",
+                            "description": "created, edited, moved, deleted, restored, or baseline (the document before history began)"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Document name after the change"
+                          },
+                          "path": {
+                            "type": "string",
+                            "description": "Folder path after the change"
+                          },
+                          "renamedFrom": {
+                            "type": "string",
+                            "description": "Previous name, when this change renamed it"
+                          },
+                          "movedFrom": {
+                            "type": "string",
+                            "description": "Previous folder, when this change moved it"
+                          },
+                          "hasText": {
+                            "type": "boolean",
+                            "description": "Whether this version holds the document text (and so a diff)"
+                          },
+                          "linesAdded": {
+                            "type": "integer",
+                            "description": "Lines added compared with the version before"
+                          },
+                          "linesRemoved": {
+                            "type": "integer",
+                            "description": "Lines removed compared with the version before"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "description": "ISO time the change started"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "description": "ISO time of the last save in this version"
+                          },
+                          "user": {
+                            "type": "object",
+                            "properties": {
+                              "uid": {
+                                "type": "string"
+                              },
+                              "displayName": {
+                                "type": "string"
+                              },
+                              "email": {
+                                "type": "string"
+                              },
+                              "photoURL": {
+                                "type": "string"
+                              }
+                            },
+                            "description": "Who made the change"
+                          },
+                          "client": {
+                            "type": "string",
+                            "description": "What made the change: web (the app), mcp (a connected AI assistant, named in clientName), api (an API key, named in clientName), employee (an AI employee in a chat), scheduled_task, assistant, or system"
+                          },
+                          "clientName": {
+                            "type": "string",
+                            "description": "Name of the AI assistant or API key"
+                          },
+                          "chatId": {
+                            "type": "string",
+                            "description": "Chat the change was made in"
+                          },
+                          "employee": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "scheduledTask": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Scheduled task ID"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "Scheduled task name"
+                              },
+                              "executionId": {
+                                "type": "string",
+                                "description": "The run that made the change"
+                              }
+                            }
+                          }
+                        },
+                        "description": "One version in a document's history"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "pageSize": {
+                      "type": "integer"
+                    }
+                  },
+                  "description": "A document's history"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List a document's history: every change, who made it and what they made it with.",
+        "description": "Each version says who made the change and where it came from: the app, a\nconnected AI assistant such as Claude or ChatGPT, an API key, an AI\nemployee, or a scheduled task (with the task and the run). Use\ngetDocumentVersion to see exactly what a version changed."
+      }
+    },
+    "/api/v0/documents/{documentId}/versions/{versionId}": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "operationId": "documents_getDocumentVersion",
+        "parameters": [
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Document or version not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The version and its diff",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Version ID"
+                    },
+                    "versionNumber": {
+                      "type": "integer",
+                      "description": "Position in the history, starting at 1"
+                    },
+                    "changeType": {
+                      "type": "string",
+                      "description": "created, edited, moved, deleted, restored, or baseline (the document before history began)"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Document name after the change"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "Folder path after the change"
+                    },
+                    "renamedFrom": {
+                      "type": "string",
+                      "description": "Previous name, when this change renamed it"
+                    },
+                    "movedFrom": {
+                      "type": "string",
+                      "description": "Previous folder, when this change moved it"
+                    },
+                    "hasText": {
+                      "type": "boolean",
+                      "description": "Whether this version holds the document text (and so a diff)"
+                    },
+                    "linesAdded": {
+                      "type": "integer",
+                      "description": "Lines added compared with the version before"
+                    },
+                    "linesRemoved": {
+                      "type": "integer",
+                      "description": "Lines removed compared with the version before"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "ISO time the change started"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "description": "ISO time of the last save in this version"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "uid": {
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "photoURL": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Who made the change"
+                    },
+                    "client": {
+                      "type": "string",
+                      "description": "What made the change: web (the app), mcp (a connected AI assistant, named in clientName), api (an API key, named in clientName), employee (an AI employee in a chat), scheduled_task, assistant, or system"
+                    },
+                    "clientName": {
+                      "type": "string",
+                      "description": "Name of the AI assistant or API key"
+                    },
+                    "chatId": {
+                      "type": "string",
+                      "description": "Chat the change was made in"
+                    },
+                    "employee": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "scheduledTask": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Scheduled task ID"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Scheduled task name"
+                        },
+                        "executionId": {
+                          "type": "string",
+                          "description": "The run that made the change"
+                        }
+                      }
+                    },
+                    "content": {
+                      "type": "string",
+                      "description": "The document text at this version"
+                    },
+                    "diff": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "added, removed, context, or hunk (a \"@@ -a,b +c,d @@\" header)"
+                          },
+                          "oldLine": {
+                            "type": "integer",
+                            "description": "Line number before the change"
+                          },
+                          "newLine": {
+                            "type": "integer",
+                            "description": "Line number after the change"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "description": "What changed from the version before, as unified diff lines"
+                    },
+                    "diffTooLarge": {
+                      "type": "boolean",
+                      "description": "The text is too long to compare line by line"
+                    },
+                    "comparedToVersionNumber": {
+                      "type": "integer",
+                      "description": "The version the diff is against"
+                    }
+                  },
+                  "description": "One version with its diff"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get one version of a document with its diff against the version before it.",
+        "description": "The diff is line by line, like git: added lines, removed lines and a few\nlines of context around each change. The response also has the document's\nfull text at that version."
+      }
+    },
     "/api/v0/api_keys": {
       "get": {
         "tags": [
@@ -4436,7 +4866,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4444,7 +4874,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -8221,7 +8651,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8229,7 +8659,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8364,7 +8794,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8372,7 +8802,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8537,7 +8967,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8545,7 +8975,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9437,14 +9867,14 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9452,7 +9882,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9555,14 +9985,14 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9570,7 +10000,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9682,7 +10112,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9690,7 +10120,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9837,7 +10267,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9845,7 +10275,7 @@
             }
           },
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10279,7 +10709,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10287,7 +10717,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10385,7 +10815,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10393,7 +10823,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10521,7 +10951,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10529,7 +10959,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10580,7 +11010,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10588,7 +11018,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -14903,7 +15333,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -14911,7 +15341,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15038,7 +15468,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -15046,7 +15476,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -19533,7 +19963,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19541,7 +19971,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19603,7 +20033,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19611,7 +20041,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23112,7 +23542,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23120,7 +23550,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23218,7 +23648,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23226,7 +23656,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23346,7 +23776,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23354,7 +23784,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27605,7 +28035,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27613,7 +28043,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27893,7 +28323,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27901,7 +28331,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28643,7 +29073,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28651,7 +29081,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29049,7 +29479,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29057,7 +29487,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29125,7 +29555,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29133,7 +29563,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29925,7 +30355,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29933,7 +30363,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30032,7 +30462,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30040,7 +30470,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31821,7 +32251,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31829,7 +32259,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31893,7 +32323,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31901,7 +32331,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31979,7 +32409,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31987,7 +32417,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39133,7 +39563,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -39141,7 +39571,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -39201,7 +39631,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -39209,7 +39639,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -52244,7 +52674,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52252,7 +52682,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53280,7 +53710,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53288,7 +53718,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53330,7 +53760,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53338,7 +53768,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53419,7 +53849,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53427,7 +53857,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53471,7 +53901,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53479,7 +53909,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -70892,7 +71322,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -70900,7 +71330,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -71128,6 +71558,951 @@
           }
         },
         "summary": "Download every response as CSV."
+      }
+    },
+    "/api/v0/channels": {
+      "get": {
+        "tags": [
+          "Channels"
+        ],
+        "operationId": "channels_listChannels",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Match on channel name"
+            },
+            "description": "Match on channel name"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Page of channels, most recently active first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Channel ID"
+                          },
+                          "companyId": {
+                            "type": "string",
+                            "description": "Company ID"
+                          },
+                          "uid": {
+                            "type": "string",
+                            "description": "User who created the channel"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "employeeIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "AI employees in the channel"
+                          },
+                          "projectId": {
+                            "type": "string"
+                          },
+                          "unreadCount": {
+                            "type": "integer",
+                            "description": "Messages by others since the caller last read the channel"
+                          },
+                          "lastMessage": {
+                            "type": "object",
+                            "properties": {
+                              "authorName": {
+                                "type": "string"
+                              },
+                              "text": {
+                                "type": "string",
+                                "description": "Start of the message"
+                              },
+                              "status": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "lastMessageDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          },
+                          "createdDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          },
+                          "updatedDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          }
+                        },
+                        "description": "Channel"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total matching channels"
+                    }
+                  },
+                  "description": "Page of channels, most recently active first"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the company's channels, each with its unread count and the start of its latest message."
+      },
+      "post": {
+        "tags": [
+          "Channels"
+        ],
+        "operationId": "channels_createChannel",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The created channel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Channel ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "uid": {
+                      "type": "string",
+                      "description": "User who created the channel"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "employeeIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "AI employees in the channel"
+                    },
+                    "projectId": {
+                      "type": "string"
+                    },
+                    "unreadCount": {
+                      "type": "integer",
+                      "description": "Messages by others since the caller last read the channel"
+                    },
+                    "lastMessage": {
+                      "type": "object",
+                      "properties": {
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "Start of the message"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "lastMessageDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    }
+                  },
+                  "description": "Channel"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a channel: a shared room where people and AI employees post messages and work on a project together.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Channel name (max 80 characters)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "What the channel is for. Employees read it before replying."
+                  },
+                  "employeeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "IDs of the AI employees in the channel (employees_listEmployeesApi), in the order they take turns. Max 12."
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "Project whose files the channel's employees share (projects_getProjects). Optional."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "name"
+                ],
+                "description": "Request body for creating a channel"
+              }
+            }
+          },
+          "description": "Channel name, what it is for, and the employees in it"
+        }
+      }
+    },
+    "/api/v0/channels/{channelId}": {
+      "get": {
+        "tags": [
+          "Channels"
+        ],
+        "operationId": "channels_getChannel",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The channel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Channel ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "uid": {
+                      "type": "string",
+                      "description": "User who created the channel"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "employeeIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "AI employees in the channel"
+                    },
+                    "projectId": {
+                      "type": "string"
+                    },
+                    "unreadCount": {
+                      "type": "integer",
+                      "description": "Messages by others since the caller last read the channel"
+                    },
+                    "lastMessage": {
+                      "type": "object",
+                      "properties": {
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "Start of the message"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "lastMessageDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    }
+                  },
+                  "description": "Channel"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get one channel."
+      },
+      "put": {
+        "tags": [
+          "Channels"
+        ],
+        "operationId": "channels_updateChannel",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The channel after the change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Channel ID"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "uid": {
+                      "type": "string",
+                      "description": "User who created the channel"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "employeeIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "AI employees in the channel"
+                    },
+                    "projectId": {
+                      "type": "string"
+                    },
+                    "unreadCount": {
+                      "type": "integer",
+                      "description": "Messages by others since the caller last read the channel"
+                    },
+                    "lastMessage": {
+                      "type": "object",
+                      "properties": {
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "Start of the message"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "lastMessageDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    }
+                  },
+                  "description": "Channel"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change a channel's name, description, employees or project.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Channel name"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "What the channel is for"
+                  },
+                  "employeeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Full list of employee IDs in the channel"
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "Project ID, or null to remove it"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Request body for updating a channel (each key sent replaces the stored value)"
+              }
+            }
+          },
+          "description": "The values to change"
+        }
+      }
+    },
+    "/api/v0/channels/{channelId}/messages": {
+      "get": {
+        "tags": [
+          "Channels"
+        ],
+        "operationId": "channels_listChannelMessages",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number; page 1 holds the newest messages"
+            },
+            "description": "Page number; page 1 holds the newest messages"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Messages per page (default 50, max 100)"
+            },
+            "description": "Messages per page (default 50, max 100)"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Page of messages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Message ID"
+                          },
+                          "channelId": {
+                            "type": "string"
+                          },
+                          "authorType": {
+                            "type": "string",
+                            "description": "user or employee"
+                          },
+                          "authorId": {
+                            "type": "string",
+                            "description": "User ID or employee ID of the author"
+                          },
+                          "authorName": {
+                            "type": "string"
+                          },
+                          "authorPicture": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "mentions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Employee IDs the message is addressed to"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "sent; working while an employee is still writing it; error if the reply failed"
+                          },
+                          "createdDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          },
+                          "updatedDate": {
+                            "type": "string",
+                            "description": "ISO timestamp"
+                          }
+                        },
+                        "description": "Channel message"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total messages in the channel"
+                    }
+                  },
+                  "description": "Page of messages, oldest to newest within the page"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read a channel's messages. Page 1 holds the newest; within a page they run oldest to newest.",
+        "description": "A message with status `working` is an employee's reply that is still being written: read again shortly."
+      },
+      "post": {
+        "tags": [
+          "Channels"
+        ],
+        "operationId": "channels_postChannelMessage",
+        "parameters": [
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The posted message",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Message ID"
+                    },
+                    "channelId": {
+                      "type": "string"
+                    },
+                    "authorType": {
+                      "type": "string",
+                      "description": "user or employee"
+                    },
+                    "authorId": {
+                      "type": "string",
+                      "description": "User ID or employee ID of the author"
+                    },
+                    "authorName": {
+                      "type": "string"
+                    },
+                    "authorPicture": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "mentions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Employee IDs the message is addressed to"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "sent; working while an employee is still writing it; error if the reply failed"
+                    },
+                    "createdDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    },
+                    "updatedDate": {
+                      "type": "string",
+                      "description": "ISO timestamp"
+                    }
+                  },
+                  "description": "Channel message"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Post a message in a channel.",
+        "description": "The employees it addresses (with @Name in the text or `mentionEmployeeIds`) reply in the channel; with nobody\naddressed, every employee in the channel gets a turn and those with nothing to add stay quiet. Employees can\nbring in teammates by mentioning them. Replies are written in the background and use credits like any\nemployee chat: read the channel's messages to see them arrive.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "The message. Write @ and an employee's name to address them."
+                  },
+                  "mentionEmployeeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Employees to address by ID, besides any named with @ in the text. Each must be in the channel."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "text"
+                ],
+                "description": "Request body for posting a message"
+              }
+            }
+          },
+          "description": "The message"
+        }
       }
     },
     "/api/v0/scheduled-tasks": {
@@ -87765,7 +89140,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87773,7 +89148,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87923,7 +89298,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87931,7 +89306,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90112,7 +91487,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90120,7 +91495,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92325,7 +93700,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92333,7 +93708,7 @@
             }
           },
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92900,7 +94275,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92908,7 +94283,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92967,7 +94342,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92975,7 +94350,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93063,7 +94438,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93071,7 +94446,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93132,7 +94507,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93140,7 +94515,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93520,7 +94895,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93528,7 +94903,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93587,7 +94962,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93595,7 +94970,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93683,7 +95058,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93691,7 +95066,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93752,7 +95127,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93760,7 +95135,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
