@@ -116,7 +116,7 @@
     },
     {
       "name": "Leads",
-      "description": "Prospect acquisition: search the professional people database by role and company filters, import or export the results, enrich known people (emails and phones separately), and review \"Find Leads at Company\" matches. Read the lead-generation skill (skills_getSkill) for the end-to-end workflow. Search is free and requires available data-credit window capacity or at least 1 lead data credit. Email enrichment and imports cost one data credit per record; phone enrichment costs two per returned number.",
+      "description": "Prospect acquisition: search the professional people database by role and company filters, import or export the results, enrich known people (emails and phones separately), find target companies, open roles and company headcount or hiring trends, and review \"Find Leads at Company\" matches. Read the lead-generation skill (skills_getSkill) for the end-to-end workflow. Search is free and requires available data-credit window capacity or at least 1 lead data credit. Email enrichment and imports cost one data credit per record; phone enrichment costs two per returned number. Target-company and open-role searches cost one data credit per page with results; a company trend costs one when the company has data.",
       "x-relatedSkills": [
         "lead-generation"
       ]
@@ -8221,7 +8221,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8229,7 +8229,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8364,7 +8364,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8372,7 +8372,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8537,7 +8537,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8545,7 +8545,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9444,7 +9444,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9452,7 +9452,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9562,7 +9562,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9570,7 +9570,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9682,7 +9682,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9690,7 +9690,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9837,7 +9837,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9845,7 +9845,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -14903,7 +14903,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -14911,7 +14911,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -15038,7 +15038,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15046,7 +15046,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23112,7 +23112,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23120,7 +23120,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23218,7 +23218,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23226,7 +23226,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23346,7 +23346,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23354,7 +23354,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23903,7 +23903,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23911,7 +23911,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23977,7 +23977,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23985,7 +23985,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34652,7 +34652,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34660,7 +34660,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34808,7 +34808,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34816,7 +34816,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39285,7 +39285,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -39293,7 +39293,7 @@
             }
           },
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52244,7 +52244,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52252,7 +52252,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53280,7 +53280,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53288,7 +53288,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53330,7 +53330,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53338,7 +53338,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53419,7 +53419,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53427,7 +53427,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53471,7 +53471,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53479,7 +53479,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -60871,6 +60871,495 @@
                 "required": [
                   "companyId",
                   "headerId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/leads/target-companies": {
+      "post": {
+        "tags": [
+          "Leads"
+        ],
+        "operationId": "leads_findTargetCompanies",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid filters, pagination or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient data credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Company search unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "A page of matching companies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Matching companies: companyName, companyLinkedinUrl, companyWebsite, companyDomain, companyIndustry, companyType, companyEmployeeRange, companyRevenueRange, companyEmployeesOnLinkedin, companyNumberOfFollowers, companyFoundedOn, companyHeadquarters, companyCountry, companyDescription and companyKeywords, where known. With peopleFilters, each also has matchingPeople."
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total matching companies; null when not counted (searches with peopleFilters)"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "pageSize": {
+                      "type": "integer"
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "description": "Continuation cursor; null means the end of the results"
+                    },
+                    "filters": {
+                      "type": "object",
+                      "description": "The normalized company filters that were searched"
+                    },
+                    "peopleFilters": {
+                      "type": "object",
+                      "description": "The normalized people filters that were searched"
+                    },
+                    "creditCost": {
+                      "type": "integer",
+                      "description": "Data credits charged: 1 for a page with results, 0 for an empty page"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find target companies by industry, size, revenue, funding, location and other firmographics.",
+        "description": "Returns full company records (name, website, domain, LinkedIn URL,\nindustry, size, revenue range, headquarters, description). Add\n`peopleFilters` to keep only companies that currently employ matching\npeople, such as companies with a Head of Sales; each then carries\n`matchingPeople`. To get the people themselves, pass up to 50\ncompanyLinkedinUrl values as a filter to leads_searchPeopleDatabase.\nTo page, send the same body with page+1 and the previous nextCursor.\nCosts 1 data credit per page of up to 50 companies; an empty page is free.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID for access and any applicable data-credit charges"
+                  },
+                  "filters": {
+                    "type": "object",
+                    "description": "Company filters, using the people-search field names from leads_listFieldOptions groups company, funding and location (headquarters fields start with hq), e.g. {\"industry\": [\"Software Development\"], \"employeeRange\": [\"51-200\"], \"hqCountry\": [\"US\"], \"fundingType\": [\"Series A\"]}. Company LinkedIn URL and domain filters do not apply here. Text and enum fields take a list (any value matches); different fields must all match; number fields take one number."
+                  },
+                  "peopleFilters": {
+                    "type": "object",
+                    "description": "Optional. Only return companies that currently employ people matching these person filters (leads_listFieldOptions group person, plus the person location fields city, country, continent and salesRegion), e.g. {\"title\": [\"Head of Sales\"], \"seniority\": [\"Director\", \"VP\"]}. Each company then carries matchingPeople. Past-job filters do not apply."
+                  },
+                  "minMatchingPeople": {
+                    "type": "integer",
+                    "description": "With peopleFilters: only companies with at least this many matching people (1-25)."
+                  },
+                  "page": {
+                    "type": "integer",
+                    "description": "1-based page number. Page 1 needs no cursor; later pages need the previous response's nextCursor.",
+                    "default": 1
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "description": "Results per page: 5, 10, 25, 50. Default: 25.",
+                    "default": 25
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "description": "nextCursor from the previous response. Required for page > 1; send every other field unchanged."
+                  }
+                },
+                "required": [
+                  "companyId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/leads/open-roles": {
+      "post": {
+        "tags": [
+          "Leads"
+        ],
+        "operationId": "leads_searchOpenRoles",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid filters, pagination or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient data credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No company found for companyDomain",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Open-role search unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "A page of open roles, or of companies hiring",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Open roles: title, url, postedAt, summary, city, country, companyName and companyLinkedinUrl. With groupByCompany, companies instead (Matching companies: companyName, companyLinkedinUrl, companyWebsite, companyDomain, companyIndustry, companyType, companyEmployeeRange, companyRevenueRange, companyEmployeesOnLinkedin, companyNumberOfFollowers, companyFoundedOn, companyHeadquarters, companyCountry, companyDescription and companyKeywords, where known.) each with openRoles."
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total matching roles; null when not counted (groupByCompany)"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "pageSize": {
+                      "type": "integer"
+                    },
+                    "nextCursor": {
+                      "type": "string",
+                      "description": "Continuation cursor; null means the end of the results"
+                    },
+                    "filters": {
+                      "type": "object",
+                      "description": "The normalized filters that were searched"
+                    },
+                    "postedWithinDays": {
+                      "type": "integer",
+                      "description": "The posting window that was searched"
+                    },
+                    "companyLinkedinUrl": {
+                      "type": "string",
+                      "description": "The company searched, when one company was requested"
+                    },
+                    "creditCost": {
+                      "type": "integer",
+                      "description": "Data credits charged: 1 for a page with results, 0 for an empty page"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find open job postings, a buying signal: companies hiring for a role often need what helps that team.",
+        "description": "Search roles across companies (for example SDR roles posted in the last\n30 days at US software companies), or one company's roles with\ncompanyLinkedinUrl or companyDomain. With groupByCompany, returns the\ncompanies posting matching roles, each with its openRoles count, ready to\ntarget. To page, send the same body with page+1 and the previous\nnextCursor. Costs 1 data credit per page of up to 50 results; an empty\npage is free.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID for access and any applicable data-credit charges"
+                  },
+                  "filters": {
+                    "type": "object",
+                    "description": "Role filters: title, excludeTitle, descriptionKeywords, excludeDescriptionKeywords, topics, excludeTopics (themes anywhere in the posting), discipline, excludeDiscipline (professional field, such as Sales), experienceYears (0-2, 2-5, 5-10, 10+), employmentType (FULL_TIME, PART_TIME, CONTRACTOR, TEMPORARY, INTERN, VOLUNTEER, PER_DIEM, OTHER), workArrangement (On-site, Hybrid, Remote OK, Remote Solely), roleCity, excludeRoleCity, roleCountry, excludeRoleCountry (two-letter codes). Company filters, with the same values as people search: industry, excludeIndustry, employeeRange, employeeCountMin, employeeCountMax, companyKeywords, excludeCompanyKeywords, hqCity, hqExcludeCity, hqState, hqExcludeState, hqCountry, mailProvider, excludeMailProvider, and excludeRecruitingAgencies (true leaves out staffing agencies). Each list field takes a list. At least one positive filter is required unless companyLinkedinUrl or companyDomain is sent; with one company only role filters apply."
+                  },
+                  "postedWithinDays": {
+                    "type": "integer",
+                    "description": "Only roles posted in the last N days (1-3650). Default 30."
+                  },
+                  "companyLinkedinUrl": {
+                    "type": "string",
+                    "description": "Optional. Only this company's roles (a LinkedIn company URL)."
+                  },
+                  "companyDomain": {
+                    "type": "string",
+                    "description": "Optional. Only this company's roles, by website domain, such as acme.com."
+                  },
+                  "groupByCompany": {
+                    "type": "boolean",
+                    "description": "Return the companies posting matching roles, each with its openRoles count, instead of the roles. Default false."
+                  },
+                  "minOpenRoles": {
+                    "type": "integer",
+                    "description": "With groupByCompany: only companies with at least this many matching roles (1-25)."
+                  },
+                  "page": {
+                    "type": "integer",
+                    "description": "1-based page number. Page 1 needs no cursor; later pages need the previous response's nextCursor.",
+                    "default": 1
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "description": "Results per page: 5, 10, 25, 50. Default: 25.",
+                    "default": 25
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "description": "nextCursor from the previous response. Required for page > 1; send every other field unchanged."
+                  }
+                },
+                "required": [
+                  "companyId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/leads/company-trends": {
+      "post": {
+        "tags": [
+          "Leads"
+        ],
+        "operationId": "leads_getCompanyTrends",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid metric, company, titles, countries or department",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient data credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No company found for companyDomain",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Company trends unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Twelve months of the company's headcount or hiring",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "companyLinkedinUrl": {
+                      "type": "string",
+                      "description": "The company looked up"
+                    },
+                    "metric": {
+                      "type": "string"
+                    },
+                    "jobTitles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "countries": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Countries counted; empty means worldwide"
+                    },
+                    "department": {
+                      "type": "string"
+                    },
+                    "months": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "month": {
+                            "type": "string",
+                            "description": "YYYY-MM"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "description": "People employed, or postings that month"
+                          }
+                        }
+                      },
+                      "description": "Twelve months, oldest first. Headcount ends about two months ago; hiring runs to the current month so far."
+                    },
+                    "change": {
+                      "type": "object",
+                      "description": "Change between the first and last full months: fromMonth, toMonth, from, to, absolute and percent (percent null when the first month is 0). The current, partial month is left out."
+                    },
+                    "hasData": {
+                      "type": "boolean",
+                      "description": "False when every month is zero or the company has no data"
+                    },
+                    "creditCost": {
+                      "type": "integer",
+                      "description": "Data credits charged: 1 when hasData, else 0"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Show whether a company is growing: twelve months of headcount or of new job postings.",
+        "description": "metric \"headcount\" counts people employed each month; \"hiring\" counts new\njob postings each month. Narrow either to jobTitles (such as \"account\nexecutive\") or countries, or headcount to one department. The response\nincludes the change from the first to the last month. Useful to qualify\nan account or personalize outreach (\"your sales team grew 40% this\nyear\"). Costs 1 data credit when the company has data; no data is free.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID for access and any applicable data-credit charges"
+                  },
+                  "metric": {
+                    "type": "string",
+                    "description": "\"headcount\" (people employed, month by month) or \"hiring\" (new job postings per month)."
+                  },
+                  "companyLinkedinUrl": {
+                    "type": "string",
+                    "description": "The company, as a LinkedIn company URL. Send this or companyDomain."
+                  },
+                  "companyDomain": {
+                    "type": "string",
+                    "description": "The company, as a website domain such as acme.com. Send this or companyLinkedinUrl."
+                  },
+                  "jobTitles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional. Count only people or postings with these titles (up to 50), e.g. [\"account executive\", \"SDR\"]."
+                  },
+                  "countries": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional two-letter country codes. Default: worldwide. More than one needs jobTitles."
+                  },
+                  "department": {
+                    "type": "string",
+                    "description": "Optional, headcount without jobTitles only: one department (leads_listFieldOptions field=department), e.g. \"Sales & Business Development\"."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "metric"
                 ]
               }
             }
@@ -70403,7 +70892,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -70411,7 +70900,7 @@
             }
           },
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87276,7 +87765,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87284,7 +87773,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87434,7 +87923,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -87442,7 +87931,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96250,7 +96739,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96258,7 +96747,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96330,7 +96819,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96338,7 +96827,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96457,7 +96946,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96465,7 +96954,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96654,7 +97143,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96662,7 +97151,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -96753,7 +97242,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96761,7 +97250,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -97993,7 +98482,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98001,7 +98490,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {

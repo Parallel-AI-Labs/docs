@@ -23,6 +23,9 @@ Over MCP, every step below is one `platform_execute_action` call with the operat
 | Contacts already in a Smart List that need emails or phones | The **Enrichment Waterfall** table action |
 | A list of companies, and you want people at each | The **Find Leads at Company** table action |
 | A Sales Navigator search | `lists_searchSalesNavigator`, then `lists_importLeadSearch` |
+| A description of the companies to target: industry, size, funding, location | `leads_findTargetCompanies` |
+| Companies hiring for a role, such as SDRs | `leads_searchOpenRoles` with `groupByCompany: true` |
+| One company, and you want to know whether it is growing or hiring | `leads_getCompanyTrends` |
 
 Enrichment always needs a person identifier. A company on its own is rejected with a `400` error. To find people at a company, run a people search instead, which is free.
 
@@ -35,6 +38,8 @@ Enrichment always needs a person identifier. A company on its own is rejected wi
 | `leads_enrichPhone`, `leads_enrichXProfile` with `includePhone`, or import/export with `includePhone` | 2 per phone number found |
 | **Find Leads at Company** table action | 1 per company that returns people |
 | `lists_searchSalesNavigator` | 1 per lead the search returns |
+| `leads_findTargetCompanies`, `leads_searchOpenRoles` | 1 per page of up to 50 results |
+| `leads_getCompanyTrends` | 1 per company with data |
 
 Lookups that find nothing are free. If your balance is too low, the call returns `402`; see [Credits](/find-enrich/lead-data/lead-credits) to top up.
 
@@ -151,6 +156,21 @@ Every match stays on the row's cell. To choose matches yourself, set `enrichRow:
 <Warning>
   Don't call `lists_searchSalesNavigator` again while a search is pending. Every call starts and charges a new search.
 </Warning>
+
+## Target Companies, Open Roles and Company Trends
+
+**Find target companies.** Call `leads_findTargetCompanies` with `filters`. It takes the same field names as people search, from the company, funding and location groups; headquarters fields start with `hq`. Each company comes back with its website, domain, LinkedIn URL, industry, size, revenue range and headquarters. To keep only companies that employ certain people, add `peopleFilters`, such as `{"title": ["Head of Sales"]}`. Each company then shows `matchingPeople`.
+
+```json
+{"filters": {"industry": ["Software Development"], "employeeRange": ["51-200"], "hqCountry": ["US"]},
+ "peopleFilters": {"seniority": ["VP"], "department": ["Sales & Business Development"]}}
+```
+
+**Find open roles.** Call `leads_searchOpenRoles` with role `filters`, such as `title`, `discipline`, `roleCountry` and `workArrangement`, plus `postedWithinDays` (default 30). With `groupByCompany: true` you get the companies hiring for those roles, each with its `openRoles` count. With `companyDomain` you get one company's open roles.
+
+**Check a company's trend.** Call `leads_getCompanyTrends` with `metric` (`headcount` or `hiring`) and `companyDomain` or `companyLinkedinUrl`. It returns 12 months of counts and the change between the first and last full months. Narrow it with `jobTitles`, `countries` or, for headcount, a `department`.
+
+Page these searches the same way as people search. To reach the people at the companies you found, run `leads_searchPeopleDatabase` with up to 50 of their `companyLinkedinUrl` values as a filter.
 
 ## Next Steps
 
