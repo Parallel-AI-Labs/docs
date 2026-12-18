@@ -162,6 +162,10 @@
       "description": "List the organizations the authenticated user belongs to \u2014 the top-level grouping above companies."
     },
     {
+      "name": "Payments",
+      "description": "Get paid: invoices (one-time and recurring, reminders, late fees, payments recorded by hand), estimates the customer accepts or declines online (optionally signing), products and tax rates, payments received, and contracts sent for e-signature (Markdown templates with merge tags and fill-in fields on a fixed letterhead, several signers in order, audit trail, signed PDF). Each invoice is issued through Stripe or QuickBooks (the company's own connected account, paymentProvider) and the customer pays on that provider's invoice page; payments there are recorded automatically. payments_getSettings shows which providers are connected. Customer links: an invoice/estimate publicUrl, and each contract signer's signUrl."
+    },
+    {
       "name": "People",
       "description": "Saved contacts and relationships in Company Brain: search and browse one resolved profile per person (merged across sequences, lists, conversations and campaigns) with their activity timeline."
     },
@@ -2127,7 +2131,7 @@
         "operationId": "documents_getDocumentContents",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2135,7 +2139,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2194,7 +2198,7 @@
         "operationId": "documents_getDocument",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2202,7 +2206,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4432,7 +4436,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -4440,7 +4444,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -8217,7 +8221,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8225,7 +8229,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8360,7 +8364,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8368,7 +8372,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8533,7 +8537,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8541,7 +8545,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9440,7 +9444,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9448,7 +9452,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9558,7 +9562,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9566,7 +9570,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9678,7 +9682,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9686,7 +9690,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9833,7 +9837,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9841,7 +9845,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10275,7 +10279,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10283,7 +10287,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10381,7 +10385,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10389,7 +10393,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10517,7 +10521,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10525,7 +10529,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10576,7 +10580,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10584,7 +10588,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19529,7 +19533,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19537,7 +19541,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19599,7 +19603,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -19607,7 +19611,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23899,7 +23903,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23907,7 +23911,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23973,7 +23977,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -23981,7 +23985,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27601,7 +27605,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27609,7 +27613,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27889,7 +27893,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27897,7 +27901,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28639,7 +28643,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28647,7 +28651,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29045,7 +29049,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29053,7 +29057,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29121,7 +29125,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29129,7 +29133,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29921,7 +29925,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29929,7 +29933,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30028,7 +30032,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30036,7 +30040,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31817,7 +31821,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31825,7 +31829,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31889,7 +31893,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31897,7 +31901,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34993,6 +34997,2843 @@
         "summary": "Edit a company's details or owner (ownerUid)."
       }
     },
+    "/api/v0/payments/settings": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getSettings",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Business details shown on documents, numbering, reminders, late fee, and the Stripe / QuickBooks",
+        "description": "connections (connections.stripe.connected, connections.quickbooks.connected)."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Change Payments settings. Only the keys sent change.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "businessName": {
+                    "type": "string"
+                  },
+                  "businessEmail": {
+                    "type": "string"
+                  },
+                  "businessPhone": {
+                    "type": "string"
+                  },
+                  "businessAddress": {
+                    "type": "string"
+                  },
+                  "businessTaxId": {
+                    "type": "string"
+                  },
+                  "logoUrl": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "invoicePrefix": {
+                    "type": "string"
+                  },
+                  "nextInvoiceNumber": {
+                    "type": "integer"
+                  },
+                  "estimatePrefix": {
+                    "type": "string"
+                  },
+                  "nextEstimateNumber": {
+                    "type": "integer"
+                  },
+                  "defaultDueDays": {
+                    "type": "integer"
+                  },
+                  "defaultNotes": {
+                    "type": "string"
+                  },
+                  "defaultTerms": {
+                    "type": "string"
+                  },
+                  "remindersEnabled": {
+                    "type": "boolean"
+                  },
+                  "reminderOffsets": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Days from the due date (-3 = 3 days before)"
+                  },
+                  "lateFee": {
+                    "type": "object",
+                    "description": "{type: percent|fixed, amount, graceDays} or null"
+                  },
+                  "defaultPaymentProvider": {
+                    "type": "string",
+                    "description": "Provider new invoices use: stripe, quickbooks or empty"
+                  },
+                  "stripeIntegrationId": {
+                    "type": "string",
+                    "description": "Which connected Stripe account issues invoices"
+                  },
+                  "quickbooksIntegrationId": {
+                    "type": "string",
+                    "description": "Which connected QuickBooks company issues invoices"
+                  },
+                  "senderProfileId": {
+                    "type": "string",
+                    "description": "Sequence sender that emails documents"
+                  },
+                  "smsFromNumber": {
+                    "type": "string",
+                    "description": "Company Twilio number that texts documents"
+                  },
+                  "timeZone": {
+                    "type": "string",
+                    "description": "The business's time zone (IANA, e.g. America/New_York) for issue dates, due dates, overdue and reminders. Default UTC."
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Payments settings; only the keys sent change"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/summary": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getSummary",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Outstanding and overdue invoice totals, money collected in the last `days` (default 30) and draft count."
+      }
+    },
+    "/api/v0/payments/tax-rates": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listTaxRates",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "The company's tax rates, by name."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createTaxRate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Add a tax rate ({name, rate (percent), isDefault?}).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "e.g. \"Sales tax\" or \"VAT\""
+                  },
+                  "rate": {
+                    "type": "string",
+                    "description": "Percent, e.g. 8.25"
+                  },
+                  "isDefault": {
+                    "type": "boolean",
+                    "description": "Pre-select on new line items"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Tax rate fields"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/tax-rates/{taxRateId}": {
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateTaxRate",
+        "parameters": [
+          {
+            "name": "taxRateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Rename a tax rate, change its percent or make it the default. Existing documents keep their rate.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "e.g. \"Sales tax\" or \"VAT\""
+                  },
+                  "rate": {
+                    "type": "string",
+                    "description": "Percent, e.g. 8.25"
+                  },
+                  "isDefault": {
+                    "type": "boolean",
+                    "description": "Pre-select on new line items"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Tax rate fields"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteTaxRate",
+        "parameters": [
+          {
+            "name": "taxRateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a tax rate. Documents that used it keep it; products drop it."
+      }
+    },
+    "/api/v0/payments/products": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listProducts",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Products and services with their prices, searchable by name."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createProduct",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Add a product or service ({name, unitPrice, description?, currency?, taxRateId?}).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name shown on documents"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Optional description"
+                  },
+                  "unitPrice": {
+                    "type": "string",
+                    "description": "Price per unit"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO code, default from settings"
+                  },
+                  "taxRateId": {
+                    "type": "string",
+                    "description": "Default tax rate for this product"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Product or service fields"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/products/{productId}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getProduct",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "One product."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateProduct",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a product. Documents already made keep the old price.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name shown on documents"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Optional description"
+                  },
+                  "unitPrice": {
+                    "type": "string",
+                    "description": "Price per unit"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO code, default from settings"
+                  },
+                  "taxRateId": {
+                    "type": "string",
+                    "description": "Default tax rate for this product"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Product or service fields"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteProduct",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a product. Documents that list it are unchanged."
+      }
+    },
+    "/api/v0/payments/invoices": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listInvoices",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "draft, sent, viewed, partially_paid, paid, void, accepted, declined, invoiced, or the filters open / overdue"
+            },
+            "description": "draft, sent, viewed, partially_paid, paid, void, accepted, declined, invoiced, or the filters open / overdue"
+          },
+          {
+            "name": "personId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this CRM person"
+            },
+            "description": "Only this CRM person"
+          },
+          {
+            "name": "dealId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this CRM deal"
+            },
+            "description": "Only this CRM deal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Invoices, newest first. Filter by status (open, overdue, paid, draft, ...), customer search, person or deal."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createInvoice",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a draft invoice. paymentProvider (stripe or quickbooks, default from settings) is where the",
+        "description": "customer pays it. Send it with payments_sendInvoice.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "customer": {
+                    "type": "object",
+                    "description": "Customer: {personId?, accountId?, dealId?, name?, email?, phone?, company?, address?}. With personId the name, email, phone and company fill in from the CRM person; given values win."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Optional heading shown above the items"
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "Document number; omit to take the next number from settings"
+                  },
+                  "issueDate": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, default today"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "description": "Invoices: due date. Estimates: valid until. Default from settings (invoices) or 30 days (estimates)."
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO code, default from settings"
+                  },
+                  "lineItems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Line items: [{name, description?, quantity, unitPrice, taxRateId?, productId?}]. Amounts are decimal strings or numbers. Totals are computed by the server. Pick products with payments_listProducts and tax rates with payments_listTaxRates."
+                  },
+                  "discountType": {
+                    "type": "string",
+                    "description": "percent or fixed"
+                  },
+                  "discountValue": {
+                    "type": "string",
+                    "description": "Discount amount or percent"
+                  },
+                  "paymentProvider": {
+                    "type": "string",
+                    "description": "Invoices: stripe or quickbooks (the customer pays on that provider's invoice page), or empty to record payments by hand. Default from settings."
+                  },
+                  "requireSignature": {
+                    "type": "boolean",
+                    "description": "Estimates: the customer signs to accept"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Shown to the customer"
+                  },
+                  "terms": {
+                    "type": "string",
+                    "description": "Terms and conditions shown to the customer"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Invoice or estimate fields. On update, only the keys sent change."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/estimates": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listEstimates",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "draft, sent, viewed, partially_paid, paid, void, accepted, declined, invoiced, or the filters open / overdue"
+            },
+            "description": "draft, sent, viewed, partially_paid, paid, void, accepted, declined, invoiced, or the filters open / overdue"
+          },
+          {
+            "name": "personId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this CRM person"
+            },
+            "description": "Only this CRM person"
+          },
+          {
+            "name": "dealId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this CRM deal"
+            },
+            "description": "Only this CRM deal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Estimates (quotes), newest first. Filter by status (sent, accepted, declined, ...), search, person or deal."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createEstimate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a draft estimate. Once sent the customer can accept (optionally signing) or decline it online.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "customer": {
+                    "type": "object",
+                    "description": "Customer: {personId?, accountId?, dealId?, name?, email?, phone?, company?, address?}. With personId the name, email, phone and company fill in from the CRM person; given values win."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Optional heading shown above the items"
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "Document number; omit to take the next number from settings"
+                  },
+                  "issueDate": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, default today"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "description": "Invoices: due date. Estimates: valid until. Default from settings (invoices) or 30 days (estimates)."
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO code, default from settings"
+                  },
+                  "lineItems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Line items: [{name, description?, quantity, unitPrice, taxRateId?, productId?}]. Amounts are decimal strings or numbers. Totals are computed by the server. Pick products with payments_listProducts and tax rates with payments_listTaxRates."
+                  },
+                  "discountType": {
+                    "type": "string",
+                    "description": "percent or fixed"
+                  },
+                  "discountValue": {
+                    "type": "string",
+                    "description": "Discount amount or percent"
+                  },
+                  "paymentProvider": {
+                    "type": "string",
+                    "description": "Invoices: stripe or quickbooks (the customer pays on that provider's invoice page), or empty to record payments by hand. Default from settings."
+                  },
+                  "requireSignature": {
+                    "type": "boolean",
+                    "description": "Estimates: the customer signs to accept"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Shown to the customer"
+                  },
+                  "terms": {
+                    "type": "string",
+                    "description": "Terms and conditions shown to the customer"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Invoice or estimate fields. On update, only the keys sent change."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Get one invoice with its line items, totals, taxes, payments and customer link (publicUrl)."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit invoice fields. Items and customer change only on drafts and unpaid invoices.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "customer": {
+                    "type": "object",
+                    "description": "Customer: {personId?, accountId?, dealId?, name?, email?, phone?, company?, address?}. With personId the name, email, phone and company fill in from the CRM person; given values win."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Optional heading shown above the items"
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "Document number; omit to take the next number from settings"
+                  },
+                  "issueDate": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, default today"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "description": "Invoices: due date. Estimates: valid until. Default from settings (invoices) or 30 days (estimates)."
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO code, default from settings"
+                  },
+                  "lineItems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Line items: [{name, description?, quantity, unitPrice, taxRateId?, productId?}]. Amounts are decimal strings or numbers. Totals are computed by the server. Pick products with payments_listProducts and tax rates with payments_listTaxRates."
+                  },
+                  "discountType": {
+                    "type": "string",
+                    "description": "percent or fixed"
+                  },
+                  "discountValue": {
+                    "type": "string",
+                    "description": "Discount amount or percent"
+                  },
+                  "paymentProvider": {
+                    "type": "string",
+                    "description": "Invoices: stripe or quickbooks (the customer pays on that provider's invoice page), or empty to record payments by hand. Default from settings."
+                  },
+                  "requireSignature": {
+                    "type": "boolean",
+                    "description": "Estimates: the customer signs to accept"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Shown to the customer"
+                  },
+                  "terms": {
+                    "type": "string",
+                    "description": "Terms and conditions shown to the customer"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Invoice or estimate fields. On update, only the keys sent change."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a draft invoice. Sent ones are voided instead."
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/send": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_sendInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Email and/or text the customer a link to the invoice and mark it sent.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "viaEmail": {
+                    "type": "boolean",
+                    "description": "Email the link (default true)"
+                  },
+                  "viaText": {
+                    "type": "boolean",
+                    "description": "Text the link from the number in settings"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Override the customer email"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Override the customer phone (E.164)"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Personal note added to the email"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Deliver an invoice or estimate link to the customer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/mark-sent": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_markSentInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Mark the invoice sent without delivering it (you shared the link yourself).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/void": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_voidInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Void the invoice. Its link stops taking payment.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/duplicate": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_duplicateInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Copy the invoice into a new draft with the next number.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/pdf": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_downloadInvoicePdf",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Download the invoice as a PDF."
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Get one estimate with its line items, totals, taxes, payments and customer link (publicUrl)."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit estimate fields. Items and customer change only on drafts and unpaid invoices.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "customer": {
+                    "type": "object",
+                    "description": "Customer: {personId?, accountId?, dealId?, name?, email?, phone?, company?, address?}. With personId the name, email, phone and company fill in from the CRM person; given values win."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Optional heading shown above the items"
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "Document number; omit to take the next number from settings"
+                  },
+                  "issueDate": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, default today"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "description": "Invoices: due date. Estimates: valid until. Default from settings (invoices) or 30 days (estimates)."
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "ISO code, default from settings"
+                  },
+                  "lineItems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Line items: [{name, description?, quantity, unitPrice, taxRateId?, productId?}]. Amounts are decimal strings or numbers. Totals are computed by the server. Pick products with payments_listProducts and tax rates with payments_listTaxRates."
+                  },
+                  "discountType": {
+                    "type": "string",
+                    "description": "percent or fixed"
+                  },
+                  "discountValue": {
+                    "type": "string",
+                    "description": "Discount amount or percent"
+                  },
+                  "paymentProvider": {
+                    "type": "string",
+                    "description": "Invoices: stripe or quickbooks (the customer pays on that provider's invoice page), or empty to record payments by hand. Default from settings."
+                  },
+                  "requireSignature": {
+                    "type": "boolean",
+                    "description": "Estimates: the customer signs to accept"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Shown to the customer"
+                  },
+                  "terms": {
+                    "type": "string",
+                    "description": "Terms and conditions shown to the customer"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Invoice or estimate fields. On update, only the keys sent change."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a draft estimate. Sent ones are voided instead."
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}/send": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_sendEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Email and/or text the customer a link to the estimate and mark it sent.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "viaEmail": {
+                    "type": "boolean",
+                    "description": "Email the link (default true)"
+                  },
+                  "viaText": {
+                    "type": "boolean",
+                    "description": "Text the link from the number in settings"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Override the customer email"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Override the customer phone (E.164)"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Personal note added to the email"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Deliver an invoice or estimate link to the customer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}/mark-sent": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_markSentEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Mark the estimate sent without delivering it (you shared the link yourself).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}/void": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_voidEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Void the estimate. Its link stops taking payment.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}/duplicate": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_duplicateEstimate",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Copy the estimate into a new draft with the next number.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}/pdf": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_downloadEstimatePdf",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Download the estimate as a PDF."
+      }
+    },
+    "/api/v0/payments/estimates/{documentId}/convert": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_convertEstimateToInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Turn an estimate into a draft invoice with the same customer and items. Returns the invoice."
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/payments": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_recordPayment",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Record money received outside Stripe (cash, check, bank transfer). Partial amounts are allowed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "amount": {
+                    "type": "string",
+                    "description": "Amount received; default the full amount due"
+                  },
+                  "method": {
+                    "type": "string",
+                    "description": "cash, check, bank_transfer or other"
+                  },
+                  "paidDate": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, default today"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "description": "Check number or transfer reference"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Private note"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "A payment received outside Stripe"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/issue": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_issueInvoice",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Issue the invoice through its payment provider (Stripe or QuickBooks) now, or retry after a refusal.",
+        "description": "Returns the invoice with providerInvoiceUrl, the provider's page where the customer pays. Sending an\ninvoice issues it too.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/invoices/{documentId}/check-payment": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_checkInvoicePayment",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Ask Stripe or QuickBooks whether the invoice was paid there and record it (paymentRecorded). This also",
+        "description": "runs on its own every 15 minutes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Company scope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/transactions": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listTransactions",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "stripe, quickbooks, cash, check, bank_transfer or other"
+            },
+            "description": "stripe, quickbooks, cash, check, bank_transfer or other"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Payments received, newest first, with the invoice each paid. Filter by method or search."
+      }
+    },
+    "/api/v0/payments/transactions/{transactionId}": {
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteTransaction",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Remove a payment recorded by mistake (cash, check, transfer). Returns the invoice with its new balance."
+      }
+    },
+    "/api/v0/payments/recurring": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listRecurringInvoices",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Recurring invoice schedules with their next date, count so far and amount."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createRecurringInvoice",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Bill a customer on a schedule: every N weeks, months or years, from startDate until endDate or a count.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "interval": {
+                    "type": "string",
+                    "description": "week, month or year"
+                  },
+                  "intervalCount": {
+                    "type": "integer",
+                    "description": "Every N intervals (default 1)"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "First invoice date, YYYY-MM-DD"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "description": "Stop after this date"
+                  },
+                  "maxOccurrences": {
+                    "type": "integer",
+                    "description": "Stop after this many invoices"
+                  },
+                  "autoSend": {
+                    "type": "boolean",
+                    "description": "Email each invoice as it is made (default true)"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "active or paused (update only)"
+                  },
+                  "template": {
+                    "type": "object",
+                    "description": "The invoice each run copies: {customer, title, currency, lineItems, discountType, discountValue, notes, terms, paymentProvider, dueDays}"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Recurring invoice fields"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/recurring/{scheduleId}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getRecurringInvoice",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "One recurring invoice schedule."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateRecurringInvoice",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Change a schedule, or pause / resume it with status.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "interval": {
+                    "type": "string",
+                    "description": "week, month or year"
+                  },
+                  "intervalCount": {
+                    "type": "integer",
+                    "description": "Every N intervals (default 1)"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "description": "First invoice date, YYYY-MM-DD"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "description": "Stop after this date"
+                  },
+                  "maxOccurrences": {
+                    "type": "integer",
+                    "description": "Stop after this many invoices"
+                  },
+                  "autoSend": {
+                    "type": "boolean",
+                    "description": "Email each invoice as it is made (default true)"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "active or paused (update only)"
+                  },
+                  "template": {
+                    "type": "object",
+                    "description": "The invoice each run copies: {customer, title, currency, lineItems, discountType, discountValue, notes, terms, paymentProvider, dueDays}"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Recurring invoice fields"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteRecurringInvoice",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Stop and delete a schedule. Invoices it already made stay."
+      }
+    },
+    "/api/v0/payments/contract-templates": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listContractTemplates",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Reusable contract templates, most recently edited first."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createContractTemplate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Save a reusable contract with merge tags, fill-in fields and signer roles.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "The contract text in Markdown (headings, bold, lists, numbered clauses, tables). Raw HTML is shown as text. The letterhead (logo, business details) is added automatically from Payments settings; do not write one. Merge tags: {{customer.name}}, {{customer.firstName}}, {{customer.email}}, {{customer.phone}}, {{customer.company}}, {{business.name}}, {{business.email}}, {{business.phone}}, {{business.address}}, {{date.today}}. Fill-in fields for signer N (1 = first signer): {{signature:N}}, {{initials:N}}, {{date_signed:N}}, {{text:N:Label}}, {{text:N:Label:optional}}, {{checkbox:N:Label}}. A signer with no signature field gets a signature line at the end."
+                  },
+                  "signerRoles": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "[{role}] in signing order, e.g. Client, Company"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Contract template fields"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/contract-templates/{templateId}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getContractTemplate",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "One contract template with its body."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateContractTemplate",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a template. Contracts already made from it are unchanged.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "The contract text in Markdown (headings, bold, lists, numbered clauses, tables). Raw HTML is shown as text. The letterhead (logo, business details) is added automatically from Payments settings; do not write one. Merge tags: {{customer.name}}, {{customer.firstName}}, {{customer.email}}, {{customer.phone}}, {{customer.company}}, {{business.name}}, {{business.email}}, {{business.phone}}, {{business.address}}, {{date.today}}. Fill-in fields for signer N (1 = first signer): {{signature:N}}, {{initials:N}}, {{date_signed:N}}, {{text:N:Label}}, {{text:N:Label:optional}}, {{checkbox:N:Label}}. A signer with no signature field gets a signature line at the end."
+                  },
+                  "signerRoles": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "[{role}] in signing order, e.g. Client, Company"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Contract template fields"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteContractTemplate",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a template."
+      }
+    },
+    "/api/v0/payments/contracts": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_listContracts",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text to match"
+            },
+            "description": "Text to match"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "draft, sent, viewed, partially_signed, completed, declined, void, or open (waiting for signatures)"
+            },
+            "description": "draft, sent, viewed, partially_signed, completed, declined, void, or open (waiting for signatures)"
+          },
+          {
+            "name": "personId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only contracts for this CRM person"
+            },
+            "description": "Only contracts for this CRM person"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Contracts and documents sent for signature, newest first, with how many signers have signed."
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_createContract",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a draft contract, from a template (templateId) or from Markdown body, with its signers.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "templateId": {
+                    "type": "string",
+                    "description": "Create only: start from this template"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Markdown, same format as a template body"
+                  },
+                  "signers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Signers in order: [{name, email?, phone?, role?, personId?}]. Each gets a private signing link."
+                  },
+                  "sequentialSigning": {
+                    "type": "boolean",
+                    "description": "Signers sign one after another"
+                  },
+                  "expiryDate": {
+                    "type": "string",
+                    "description": "Last day to sign, YYYY-MM-DD"
+                  },
+                  "personId": {
+                    "type": "string"
+                  },
+                  "accountId": {
+                    "type": "string"
+                  },
+                  "dealId": {
+                    "type": "string"
+                  },
+                  "invoiceId": {
+                    "type": "string",
+                    "description": "Invoice the last signer is offered to pay after signing"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Contract fields. Text and signers change only while it is a draft."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_getContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "One contract: body, fields, signers (with their signing links once sent) and the audit trail."
+      },
+      "patch": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_updateContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Edit a draft contract (text, signers, order, expiry, invoice). Sent contracts only change name and links.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "templateId": {
+                    "type": "string",
+                    "description": "Create only: start from this template"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Markdown, same format as a template body"
+                  },
+                  "signers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Signers in order: [{name, email?, phone?, role?, personId?}]. Each gets a private signing link."
+                  },
+                  "sequentialSigning": {
+                    "type": "boolean",
+                    "description": "Signers sign one after another"
+                  },
+                  "expiryDate": {
+                    "type": "string",
+                    "description": "Last day to sign, YYYY-MM-DD"
+                  },
+                  "personId": {
+                    "type": "string"
+                  },
+                  "accountId": {
+                    "type": "string"
+                  },
+                  "dealId": {
+                    "type": "string"
+                  },
+                  "invoiceId": {
+                    "type": "string",
+                    "description": "Invoice the last signer is offered to pay after signing"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Contract fields. Text and signers change only while it is a draft."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_deleteContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a draft, declined or void contract."
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}/send": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_sendContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Send for signature: fills merge tags, locks the text, and emails (or texts) each signer their own link.",
+        "description": "With sequentialSigning only the first signer is asked; the next is asked when the previous one signs.\nOptional body: {message}."
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}/remind": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_remindContractSigners",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Email the signers who still need to sign their link again."
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}/void": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_voidContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Cancel a contract that is out for signature. Its links stop working. Optional body: {reason}."
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}/duplicate": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_duplicateContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Copy a contract into a new draft with the same signers."
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}/save-template": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_saveContractAsTemplate",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Save a contract's text and signer roles as a template. Optional body: {name}."
+      }
+    },
+    "/api/v0/payments/contracts/{contractId}/pdf": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "payments_downloadContractPdf",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "The contract as a PDF: signed fields filled in, plus a signing certificate with the audit trail."
+      }
+    },
     "/api/v0/inboxes": {
       "post": {
         "tags": [
@@ -36403,7 +39244,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36411,7 +39252,7 @@
             }
           },
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -37636,7 +40477,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37644,7 +40485,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37757,7 +40598,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37765,7 +40606,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41740,7 +44581,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41748,7 +44589,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49362,7 +52203,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49370,7 +52211,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49966,7 +52807,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49974,7 +52815,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50074,7 +52915,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50082,7 +52923,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50398,7 +53239,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50406,7 +53247,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50448,7 +53289,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50456,7 +53297,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50537,7 +53378,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50545,7 +53386,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50589,7 +53430,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50597,7 +53438,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -67618,7 +70459,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -67626,7 +70467,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86838,7 +89679,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -86846,7 +89687,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89626,7 +92467,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89634,7 +92475,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89693,7 +92534,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89701,7 +92542,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89789,7 +92630,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89797,7 +92638,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89858,7 +92699,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89866,7 +92707,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92593,7 +95434,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92601,7 +95442,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93465,7 +96306,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93473,7 +96314,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93545,7 +96386,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93553,7 +96394,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93672,7 +96513,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93680,7 +96521,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
