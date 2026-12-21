@@ -1939,117 +1939,12 @@
         ]
       }
     },
-    "/api/v0/documents/upload": {
-      "post": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_uploadDocuments",
-        "parameters": [],
-        "responses": {
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Document uploaded successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "msg": {
-                      "type": "string",
-                      "description": "Success message"
-                    }
-                  },
-                  "description": "Success response"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Upload a document file to the knowledge base.",
-        "description": "PDF, DOCX, TXT and other text formats become searchable text; images,\nSVG, video and other files are stored as-is. Premium PDF processing is\navailable for better text extraction.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "companyId": {
-                    "type": "string",
-                    "description": "Company ID"
-                  },
-                  "premiumPdf": {
-                    "type": "boolean",
-                    "description": "Use premium PDF processing",
-                    "default": false
-                  },
-                  "path": {
-                    "type": "string",
-                    "description": "Path to store document (default: /)",
-                    "default": "/"
-                  },
-                  "tags": {
-                    "type": "string",
-                    "description": "Comma-separated tags"
-                  }
-                },
-                "required": [
-                  "companyId"
-                ],
-                "description": "Multipart form data for document upload"
-              }
-            }
-          },
-          "description": "Document upload (multipart form)"
-        }
-      }
-    },
     "/api/v0/documents/{documentId}": {
       "delete": {
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_deleteDocument",
+        "operationId": "documents_deleteFile",
         "parameters": [
           {
             "name": "documentId",
@@ -2119,485 +2014,11 @@
             }
           }
         },
-        "summary": "Delete a document from the knowledge base.",
-        "description": "Moves it to recently deleted, where documents_restoreDocument can bring it back."
-      }
-    },
-    "/api/v0/documents/{companyId}/{documentId}": {
-      "get": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_getDocumentContents",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "documentId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Company ID"
-            },
-            "description": "Company ID"
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "description": "First line to return, from 1. Use with limit to read a long document in parts (default: the whole document)"
-            },
-            "description": "First line to return, from 1. Use with limit to read a long document in parts (default: the whole document)"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "description": "How many lines to return from offset"
-            },
-            "description": "How many lines to return from offset"
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Document text content",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "content": {
-                      "type": "string",
-                      "description": "Document text, or the requested lines of it"
-                    },
-                    "updated": {
-                      "type": "number",
-                      "description": "When the document last changed; send it back as baseUpdated when editing so a newer save is not overwritten"
-                    },
-                    "startLine": {
-                      "type": "integer",
-                      "description": "First line returned, from 1 (only when lines were requested)"
-                    },
-                    "endLine": {
-                      "type": "integer",
-                      "description": "Last line returned (only when lines were requested)"
-                    },
-                    "totalLines": {
-                      "type": "integer",
-                      "description": "Lines in the whole document (only when lines were requested)"
-                    },
-                    "fileKind": {
-                      "type": "string",
-                      "description": "\"file\" for an image, video or other file: it has no text, and url downloads it"
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "File name (files only)"
-                    },
-                    "mimeType": {
-                      "type": "string",
-                      "description": "File type, e.g. image/png (files only)"
-                    },
-                    "size": {
-                      "type": "integer",
-                      "description": "File size in bytes (files only)"
-                    },
-                    "url": {
-                      "type": "string",
-                      "description": "Signed download link (files only)"
-                    },
-                    "urlExpiresIn": {
-                      "type": "integer",
-                      "description": "Seconds the download link works (files only)"
-                    }
-                  },
-                  "description": "Document content response"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Get the text content of a document.",
-        "description": "Returns the full text, or with offset and limit just those lines, with the\ndocument's line count."
-      }
-    },
-    "/api/v0/documents/{companyId}/document/{documentId}": {
-      "get": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_getDocument",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "documentId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Document not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Document metadata",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "Document ID"
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "Document name"
-                    },
-                    "type": {
-                      "type": "string",
-                      "description": "Document type: file, folder"
-                    },
-                    "path": {
-                      "type": "string",
-                      "description": "Document path"
-                    },
-                    "tags": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Document tags"
-                    },
-                    "folderTags": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Auto-apply tags from folder"
-                    },
-                    "childTags": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Tags from child documents"
-                    },
-                    "sharing": {
-                      "type": "string",
-                      "description": "Sharing status: Private, Shared, External"
-                    },
-                    "shareVisibility": {
-                      "type": "string",
-                      "description": "Share visibility level"
-                    },
-                    "isExternal": {
-                      "type": "boolean",
-                      "description": "Whether document is from external share"
-                    },
-                    "created": {
-                      "type": "string",
-                      "description": "Creation timestamp"
-                    },
-                    "updated": {
-                      "type": "string",
-                      "description": "Last update timestamp"
-                    }
-                  },
-                  "description": "Document object"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Get document metadata by ID.",
-        "description": "Returns document details including name, path, type, and tags."
-      }
-    },
-    "/api/v0/documents": {
-      "post": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_saveDocumentText",
-        "parameters": [],
-        "responses": {
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Document saved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "ID of the saved document"
-                    }
-                  },
-                  "description": "Document save response"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create or update a document.",
-        "description": "Send ``id`` to update that document; omit it to create a new one. The\nresponse returns the document ID either way.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "description": "ID of the document to update. Omit it to create a new document; the response returns the generated ID.",
-                    "default": null
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "Document name"
-                  },
-                  "content": {
-                    "type": "string",
-                    "description": "Document content"
-                  },
-                  "type": {
-                    "type": "string",
-                    "description": "File type (e.g., .txt)"
-                  },
-                  "companyId": {
-                    "type": "string",
-                    "description": "Company ID"
-                  },
-                  "path": {
-                    "type": "string",
-                    "description": "Document path",
-                    "default": "/"
-                  },
-                  "tags": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "description": "Array of tag strings"
-                  }
-                },
-                "required": [
-                  "name",
-                  "content",
-                  "type",
-                  "companyId"
-                ],
-                "description": "Request body for updating a document"
-              }
-            }
-          },
-          "description": "Document data"
-        }
-      },
-      "get": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_getDocuments",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Company ID"
-            },
-            "description": "Company ID"
-          },
-          {
-            "name": "path",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Path to get documents from (default: /)",
-              "default": "/"
-            },
-            "description": "Path to get documents from (default: /)"
-          },
-          {
-            "name": "includeTags",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "description": "Include tag information",
-              "default": false
-            },
-            "description": "Include tag information"
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "description": "Page number, from 1. With page or pageSize the response is {items, total, page, pageSize} instead of a plain list"
-            },
-            "description": "Page number, from 1. With page or pageSize the response is {items, total, page, pageSize} instead of a plain list"
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "description": "Items per page (default 50, max 200)"
-            },
-            "description": "Items per page (default 50, max 200)"
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "List of documents and folders at the specified path"
-          }
-        },
-        "summary": "List documents and folders at a path.",
-        "description": "Returns all documents and folders at the specified path,\nsorted with folders first, then files alphabetically."
+        "summary": "Delete a file.",
+        "description": "It goes to recently deleted, where restoreFile brings it back.",
+        "x-replaces": [
+          "documents_deleteDocument"
+        ]
       }
     },
     "/api/v0/documents/folders": {
@@ -2605,7 +2026,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_getFolders",
+        "operationId": "documents_listFolders",
         "parameters": [
           {
             "name": "companyId",
@@ -2697,8 +2118,10 @@
             }
           }
         },
-        "summary": "Get all folders in the knowledge base.",
-        "description": "Returns the folder structure with optional tag information."
+        "summary": "List every folder in the knowledge base.",
+        "x-replaces": [
+          "documents_getFolders"
+        ]
       },
       "post": {
         "tags": [
@@ -2775,8 +2198,7 @@
             }
           }
         },
-        "summary": "Create a new folder in the knowledge base.",
-        "description": "Creates a folder at the specified path.",
+        "summary": "Create a folder.",
         "requestBody": {
           "required": true,
           "content": {
@@ -2815,7 +2237,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_moveFile",
+        "operationId": "documents_moveFiles",
         "parameters": [],
         "responses": {
           "400": {
@@ -2866,8 +2288,11 @@
             }
           }
         },
-        "summary": "Move one or more documents to a different folder.",
-        "description": "Accepts either a single documentId or a documentIds list and moves\neach document to the specified target folder.",
+        "summary": "Move files to another folder.",
+        "description": "Send documentId or a documentIds list and the target folder path.",
+        "x-replaces": [
+          "documents_moveFile"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -2967,8 +2392,7 @@
             }
           }
         },
-        "summary": "Copy a document to a different folder.",
-        "description": "Creates a copy of the document in the specified target folder.",
+        "summary": "Copy a file to another folder.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3002,24 +2426,67 @@
         }
       }
     },
-    "/api/v0/documents/convert": {
-      "post": {
+    "/api/v0/documents": {
+      "get": {
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_convertDocuments",
-        "parameters": [],
-        "responses": {
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+        "operationId": "documents_listFiles",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
           },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Path to get documents from (default: /)",
+              "default": "/"
+            },
+            "description": "Path to get documents from (default: /)"
+          },
+          {
+            "name": "includeTags",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include tag information",
+              "default": false
+            },
+            "description": "Include tag information"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number, from 1. With page or pageSize the response is {items, total, page, pageSize} instead of a plain list"
+            },
+            "description": "Page number, from 1. With page or pageSize the response is {items, total, page, pageSize} instead of a plain list"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (default 50, max 200)"
+            },
+            "description": "Items per page (default 50, max 200)"
+          }
+        ],
+        "responses": {
           "401": {
             "description": "Invalid credentials",
             "content": {
@@ -3041,78 +2508,14 @@
             }
           },
           "200": {
-            "description": "Converted documents",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "documents": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "name": {
-                            "type": "string",
-                            "description": "Document name"
-                          },
-                          "content": {
-                            "type": "string",
-                            "description": "Extracted text content"
-                          },
-                          "tokens": {
-                            "type": "integer",
-                            "description": "Token count"
-                          },
-                          "type": {
-                            "type": "string",
-                            "description": "File type"
-                          }
-                        },
-                        "description": "Converted document object"
-                      },
-                      "description": "List of converted documents"
-                    }
-                  },
-                  "description": "Document conversion response"
-                }
-              }
-            }
+            "description": "List of documents and folders at the specified path"
           }
         },
-        "summary": "Convert uploaded files to text format.",
-        "description": "Extracts text content from uploaded files without saving them to the knowledge base.\nOptionally generates summaries for large documents.\n\nWith keepOriginal, the original file is stored too (originalFileId) so the chat\ncan copy it into the conversation's project, and a spreadsheet too large to\ninline comes back as a preview of its columns and first rows.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "companyId": {
-                    "type": "string",
-                    "description": "Company ID"
-                  },
-                  "generateSummary": {
-                    "type": "boolean",
-                    "description": "Generate summary for large documents",
-                    "default": false
-                  },
-                  "keepOriginal": {
-                    "type": "boolean",
-                    "description": "Store the original file so it can be saved to a chat project",
-                    "default": false
-                  }
-                },
-                "required": [
-                  "companyId"
-                ],
-                "description": "Multipart form data for document conversion"
-              }
-            }
-          },
-          "description": "Convert files (multipart form)"
-        }
+        "summary": "List the files and folders in a folder.",
+        "description": "Pages, tables and files (images, video, others) at path, folders first.\nSend page and pageSize to read a big folder a page at a time.",
+        "x-replaces": [
+          "documents_getDocuments"
+        ]
       }
     },
     "/api/v0/documents/folders/{folderId}": {
@@ -3204,8 +2607,8 @@
             }
           }
         },
-        "summary": "Delete a folder from the knowledge base.",
-        "description": "If delete=true, also deletes all documents inside the folder.\nOtherwise, documents are moved to the root folder."
+        "summary": "Delete a folder.",
+        "description": "With delete=true the files inside are deleted too; otherwise they move\nto the top level."
       }
     },
     "/api/v0/documents/folders/{folderId}/tags": {
@@ -3283,8 +2686,7 @@
             }
           }
         },
-        "summary": "Update tags for a folder.",
-        "description": "Sets the auto-apply tags for documents created in this folder.",
+        "summary": "Set a folder's tags; files created in it get them.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3320,7 +2722,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_searchDocuments",
+        "operationId": "documents_searchFiles",
         "parameters": [
           {
             "name": "companyId",
@@ -3352,6 +2754,17 @@
               "default": 20
             },
             "description": "Maximum results (default: 20)"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only search this folder and the folders in it (default: everywhere)",
+              "default": "/"
+            },
+            "description": "Only search this folder and the folders in it (default: everywhere)"
           },
           {
             "name": "minScore",
@@ -3440,116 +2853,12 @@
             }
           }
         },
-        "summary": "Search documents by name, content (vector search), and tags.",
-        "description": "Performs semantic search across the knowledge base."
-      },
-      "post": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_searchDocumentsPost",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID."
-            },
-            "description": "Company ID."
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "Query required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Matching passages",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "results": {
-                      "type": "string",
-                      "description": "Matching passages, each with its source document, section and text"
-                    },
-                    "found": {
-                      "type": "boolean",
-                      "description": "Whether any passage matched"
-                    }
-                  },
-                  "description": "Matching passages"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Search documents by meaning.",
-        "description": "Performs semantic search across the knowledge base.\nCompanyId is derived from the API key.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "query": {
-                    "type": "string",
-                    "description": "What to search for"
-                  },
-                  "documentScope": {
-                    "type": "string",
-                    "description": "Folder path to search in, e.g. /Sales (default: the whole knowledge base)"
-                  },
-                  "minScore": {
-                    "type": "number",
-                    "description": "Minimum similarity, 0 to 1 (default: 0.3)",
-                    "default": 0.3
-                  },
-                  "topK": {
-                    "type": "integer",
-                    "description": "Maximum passages to return (default: 10)",
-                    "default": 10
-                  }
-                },
-                "required": [
-                  "query"
-                ],
-                "description": "Request body for searching document passages"
-              }
-            }
-          },
-          "description": "Search query and optional folder scope"
-        }
+        "summary": "Search files by name, tags and meaning.",
+        "description": "Each result has the file's id, path and an excerpt of where it matched,\nwhich often answers the question without opening the file. Images,\nvideo and other stored files match by name and tags. path limits the\nsearch to one folder.",
+        "x-replaces": [
+          "documents_searchDocuments",
+          "documents_searchDocumentsPost"
+        ]
       }
     },
     "/api/v0/documents/recently-deleted": {
@@ -3557,7 +2866,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_getRecentlyDeleted",
+        "operationId": "documents_listDeletedFiles",
         "parameters": [
           {
             "name": "companyId",
@@ -3606,8 +2915,10 @@
             "description": "List of recently deleted documents"
           }
         },
-        "summary": "Get recently deleted documents.",
-        "description": "Returns documents deleted within the specified number of days."
+        "summary": "List files deleted in the last few days.",
+        "x-replaces": [
+          "documents_getRecentlyDeleted"
+        ]
       }
     },
     "/api/v0/documents/{documentId}/restore": {
@@ -3615,7 +2926,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_restoreDocument",
+        "operationId": "documents_restoreFile",
         "parameters": [
           {
             "name": "documentId",
@@ -3695,8 +3006,10 @@
             }
           }
         },
-        "summary": "Restore a deleted document.",
-        "description": "Restores a previously deleted document from the recycle bin."
+        "summary": "Restore a deleted file.",
+        "x-replaces": [
+          "documents_restoreDocument"
+        ]
       }
     },
     "/api/v0/documents/folders/{folderId}/rename": {
@@ -3772,8 +3085,7 @@
             }
           }
         },
-        "summary": "Rename a folder and update all related documents, embeddings, and shares.",
-        "description": "Updates the folder name and propagates the change to all child documents.",
+        "summary": "Rename a folder; everything in it moves with it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3807,7 +3119,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_moveFolderRoute",
+        "operationId": "documents_moveFolder",
         "parameters": [
           {
             "name": "folderId",
@@ -3875,8 +3187,10 @@
             }
           }
         },
-        "summary": "Move a folder to a different parent folder.",
-        "description": "Updates the folder location and propagates the change to all child documents.",
+        "summary": "Move a folder, with everything in it, into another folder.",
+        "x-replaces": [
+          "documents_moveFolderRoute"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3905,144 +3219,12 @@
         }
       }
     },
-    "/api/v0/documents/{documentId}/details": {
-      "get": {
-        "tags": [
-          "Documents"
-        ],
-        "operationId": "documents_getDocumentDetails",
-        "parameters": [
-          {
-            "name": "documentId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID."
-            },
-            "description": "Company ID."
-          }
-        ],
-        "responses": {
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Document not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "Document metadata",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "description": "Document ID"
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "Document name"
-                    },
-                    "type": {
-                      "type": "string",
-                      "description": "Document type: file, folder"
-                    },
-                    "path": {
-                      "type": "string",
-                      "description": "Document path"
-                    },
-                    "tags": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Document tags"
-                    },
-                    "folderTags": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Auto-apply tags from folder"
-                    },
-                    "childTags": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "description": "Tags from child documents"
-                    },
-                    "sharing": {
-                      "type": "string",
-                      "description": "Sharing status: Private, Shared, External"
-                    },
-                    "shareVisibility": {
-                      "type": "string",
-                      "description": "Share visibility level"
-                    },
-                    "isExternal": {
-                      "type": "boolean",
-                      "description": "Whether document is from external share"
-                    },
-                    "created": {
-                      "type": "string",
-                      "description": "Creation timestamp"
-                    },
-                    "updated": {
-                      "type": "string",
-                      "description": "Last update timestamp"
-                    }
-                  },
-                  "description": "Document object"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Get document metadata by ID.",
-        "description": "Returns document details including name, path, type, and tags.\nCompanyId is derived from the API key."
-      }
-    },
     "/api/v0/documents/{documentId}/content": {
       "get": {
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_getDocumentContent",
+        "operationId": "documents_readFile",
         "parameters": [
           {
             "name": "documentId",
@@ -4147,7 +3329,18 @@
                     },
                     "name": {
                       "type": "string",
-                      "description": "File name (files only)"
+                      "description": "File name"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "Folder the file is in"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Tags"
                     },
                     "mimeType": {
                       "type": "string",
@@ -4172,8 +3365,14 @@
             }
           }
         },
-        "summary": "Get document content by ID.",
-        "description": "Returns the full text, or with offset and limit just those lines, with the\ndocument's line count. An image, video or other file returns its type,\nsize and a signed download url instead. CompanyId is derived from the API key."
+        "summary": "Read a file.",
+        "description": "Returns its name, path, tags and text, or with offset and limit just\nthose lines and the line count. Keep updated for updateFile. An image,\nvideo or other stored file returns its type, size and a signed download\nurl instead of text. CompanyId is derived from the API key.",
+        "x-replaces": [
+          "documents_getDocumentContent",
+          "documents_getDocumentContents",
+          "documents_getDocument",
+          "documents_getDocumentDetails"
+        ]
       }
     },
     "/api/v0/documents/create": {
@@ -4181,7 +3380,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_createDocument",
+        "operationId": "documents_createFile",
         "parameters": [
           {
             "name": "companyId",
@@ -4247,8 +3446,12 @@
             }
           }
         },
-        "summary": "Create a document or upload a file.",
-        "description": "JSON: { name, content, type, path, tags } for text, or { name, sourceUrl }\n/ { name, contentBase64 } for a file. Multipart: file, path, tags. Images,\nSVG, video and other files are kept as-is in the folder (not searchable\ntext); PDFs, Word and text files become text. Returns the new ID.\nCompanyId is derived from the API key.",
+        "summary": "Create a file: write a page, or upload an image, video or other file.",
+        "description": "Text: { name, content, path }. A file: { name, sourceUrl } or { name,\ncontentBase64 }, or a multipart upload. Images, SVG, video and other\nfiles are kept as-is (found by name and tags, not text); PDFs, Word and\ntext files become searchable text. Returns the new id.\nCompanyId is derived from the API key.",
+        "x-replaces": [
+          "documents_createDocument",
+          "documents_uploadDocuments"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4278,8 +3481,8 @@
                   },
                   "type": {
                     "type": "string",
-                    "description": "File type, e.g. .md or .txt (default: .txt)",
-                    "default": ".txt"
+                    "description": "Text type, e.g. .md (default: from the name, else .txt)",
+                    "default": null
                   },
                   "path": {
                     "type": "string",
@@ -4307,7 +3510,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_updateDocument",
+        "operationId": "documents_updateFile",
         "parameters": [
           {
             "name": "documentId",
@@ -4391,8 +3594,11 @@
             }
           }
         },
-        "summary": "Update an existing document.",
-        "description": "For a small change send edits (find and replace) instead of the whole text.\nSend baseUpdated from your read so a newer save by someone else is never\noverwritten. Optionally update name and tags. CompanyId is derived from the API key.",
+        "summary": "Change a file: edit its text, rename or retag it.",
+        "description": "Send edits (find and replace) for a change instead of the whole text,\nand baseUpdated from your read so a newer save by someone else is never\noverwritten. A stored file (image, video) can only be renamed or\nretagged. CompanyId is derived from the API key.",
+        "x-replaces": [
+          "documents_updateDocument"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4460,7 +3666,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_listDocumentChanges",
+        "operationId": "documents_listChanges",
         "parameters": [
           {
             "name": "companyId",
@@ -4574,7 +3780,10 @@
           }
         },
         "summary": "List recent changes across the knowledge base, newest first.",
-        "description": "What teammates, AI assistants, AI employees and scheduled tasks changed, in\nthe documents you can open. Pass since (the time you last looked) to catch\nup, and path to watch one folder. Use getDocumentVersion for a full diff."
+        "description": "What teammates, AI assistants, AI employees and scheduled tasks changed\nin the files you can open. Pass since (when you last looked) to catch\nup, and path to watch one folder. getFileVersion shows a full diff.",
+        "x-replaces": [
+          "documents_listDocumentChanges"
+        ]
       }
     },
     "/api/v0/documents/{documentId}/versions": {
@@ -4582,7 +3791,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_listDocumentVersions",
+        "operationId": "documents_listFileVersions",
         "parameters": [
           {
             "name": "documentId",
@@ -4833,8 +4042,11 @@
             }
           }
         },
-        "summary": "List a document's history: every change, who made it and what they made it with.",
-        "description": "Each version says who made the change and where it came from: the app, a\nconnected AI assistant such as Claude or ChatGPT, an API key, an AI\nemployee, or a scheduled task (with the task and the run). Use\ngetDocumentVersion to see exactly what a version changed."
+        "summary": "List a file's history: every change, who made it and where from.",
+        "description": "Where from: the app, an AI assistant such as Claude or ChatGPT, an API\nkey, an AI employee or a scheduled task. getFileVersion shows what a\nversion changed.",
+        "x-replaces": [
+          "documents_listDocumentVersions"
+        ]
       }
     },
     "/api/v0/documents/{documentId}/versions/{versionId}": {
@@ -4842,7 +4054,7 @@
         "tags": [
           "Documents"
         ],
-        "operationId": "documents_getDocumentVersion",
+        "operationId": "documents_getFileVersion",
         "parameters": [
           {
             "name": "documentId",
@@ -5069,8 +4281,11 @@
             }
           }
         },
-        "summary": "Get one version of a document with its diff against the version before it.",
-        "description": "The diff is line by line, like git: added lines, removed lines and a few\nlines of context around each change. The response also has the document's\nfull text at that version."
+        "summary": "Get one version of a file with its diff against the version before.",
+        "description": "The diff is line by line with a few lines of context; the response\nalso has the file's full text at that version.",
+        "x-replaces": [
+          "documents_getDocumentVersion"
+        ]
       }
     },
     "/api/v0/api_keys": {
@@ -5346,7 +4561,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -5354,7 +4569,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -20882,7 +20097,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -20890,7 +20105,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -20952,7 +20167,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -20960,7 +20175,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25032,7 +24247,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25040,7 +24255,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29992,7 +29207,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30000,7 +29215,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30398,7 +29613,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30406,7 +29621,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30474,7 +29689,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30482,7 +29697,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40482,7 +39697,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -40490,7 +39705,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -40550,7 +39765,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -40558,7 +39773,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -53593,7 +52808,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53601,7 +52816,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54197,7 +53412,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54205,7 +53420,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54305,7 +53520,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54313,7 +53528,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54629,7 +53844,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54637,7 +53852,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54679,7 +53894,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54687,7 +53902,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54768,7 +53983,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54776,7 +53991,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54820,7 +54035,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54828,7 +54043,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -62296,7 +61511,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -62304,7 +61519,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -62399,7 +61614,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -62407,7 +61622,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -70990,7 +70205,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70998,7 +70213,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -71037,7 +70252,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -71045,7 +70260,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -71123,7 +70338,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -71131,7 +70346,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -71172,7 +70387,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -71180,7 +70395,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72524,7 +71739,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -72532,7 +71747,7 @@
             }
           },
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89397,7 +88612,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89405,7 +88620,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89555,7 +88770,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -89563,7 +88778,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95152,7 +94367,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95160,7 +94375,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95219,7 +94434,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95227,7 +94442,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95315,7 +94530,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95323,7 +94538,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95384,7 +94599,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95392,7 +94607,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97499,7 +96714,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97507,7 +96722,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98371,7 +97586,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98379,7 +97594,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98451,7 +97666,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98459,7 +97674,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98578,7 +97793,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98586,7 +97801,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98775,7 +97990,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -98783,7 +97998,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98874,7 +98089,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -98882,7 +98097,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100114,7 +99329,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -100122,7 +99337,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
