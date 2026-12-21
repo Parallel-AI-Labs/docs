@@ -2289,7 +2289,7 @@
           }
         },
         "summary": "Move files to another folder.",
-        "description": "Send documentId or a documentIds list and the target folder path.",
+        "description": "Send documentId or a documentIds list, and path: the target folder\n(\"/\" is the top level).",
         "x-replaces": [
           "documents_moveFile"
         ],
@@ -2302,7 +2302,7 @@
                 "properties": {
                   "companyId": {
                     "type": "string",
-                    "description": "Company ID"
+                    "description": "Company ID (default: from the API key)"
                   },
                   "documentId": {
                     "type": "string",
@@ -2315,15 +2315,15 @@
                     },
                     "description": "IDs of documents to move (bulk move); provide this or documentId"
                   },
+                  "path": {
+                    "type": "string",
+                    "description": "Target folder path, e.g. /Brand/Logos (/ is the top level)"
+                  },
                   "folder": {
                     "type": "object",
-                    "description": "Target folder: {name: string, path: string}"
+                    "description": "Older form of the target: {name, path}. Send path instead"
                   }
                 },
-                "required": [
-                  "companyId",
-                  "folder"
-                ],
                 "description": "Request body for moving one or more documents"
               }
             }
@@ -2392,7 +2392,7 @@
             }
           }
         },
-        "summary": "Copy a file to another folder.",
+        "summary": "Copy a file to another folder (path; \"/\" is the top level).",
         "requestBody": {
           "required": true,
           "content": {
@@ -2402,21 +2402,23 @@
                 "properties": {
                   "companyId": {
                     "type": "string",
-                    "description": "Company ID"
+                    "description": "Company ID (default: from the API key)"
                   },
                   "documentId": {
                     "type": "string",
                     "description": "ID of document to copy"
                   },
+                  "path": {
+                    "type": "string",
+                    "description": "Target folder path, e.g. /Brand/Logos (/ is the top level)"
+                  },
                   "folder": {
                     "type": "object",
-                    "description": "Target folder: {name: string, path: string}"
+                    "description": "Older form of the target: {name, path}. Send path instead"
                   }
                 },
                 "required": [
-                  "companyId",
-                  "documentId",
-                  "folder"
+                  "documentId"
                 ],
                 "description": "Request body for copying a document"
               }
@@ -2823,23 +2825,42 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "description": "Document ID"
+                            "description": "File ID"
                           },
                           "name": {
                             "type": "string",
-                            "description": "Document name"
+                            "description": "File name"
                           },
                           "path": {
                             "type": "string",
-                            "description": "Document path"
+                            "description": "Folder the file is in"
                           },
-                          "snippet": {
+                          "type": {
                             "type": "string",
-                            "description": "Matching content snippet"
+                            "description": "Extension, or folder"
+                          },
+                          "fileKind": {
+                            "type": "string",
+                            "description": "\"table\" or \"file\" (image, video, other); none for a page"
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Tags"
+                          },
+                          "matchType": {
+                            "type": "string",
+                            "description": "What matched: name, folder, tags or content"
                           },
                           "score": {
                             "type": "number",
-                            "description": "Relevance score"
+                            "description": "Relevance, higher is better"
+                          },
+                          "snippet": {
+                            "type": "string",
+                            "description": "Excerpt of where the text matched"
                           }
                         },
                         "description": "Search result item"
@@ -3187,7 +3208,7 @@
             }
           }
         },
-        "summary": "Move a folder, with everything in it, into another folder.",
+        "summary": "Move a folder, with everything in it, into another folder (path; \"/\" is the top level).",
         "x-replaces": [
           "documents_moveFolderRoute"
         ],
@@ -3200,17 +3221,17 @@
                 "properties": {
                   "companyId": {
                     "type": "string",
-                    "description": "Company ID"
+                    "description": "Company ID (default: from the API key)"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "Target folder path, e.g. /Brand/Logos (/ is the top level)"
                   },
                   "folder": {
                     "type": "object",
-                    "description": "Target folder: {name: string, path: string}"
+                    "description": "Older form of the target: {name, path}. Send path instead"
                   }
                 },
-                "required": [
-                  "companyId",
-                  "folder"
-                ],
                 "description": "Request body for moving a folder"
               }
             }
@@ -3355,7 +3376,7 @@
                     },
                     "fileKind": {
                       "type": "string",
-                      "description": "\"file\" for an image, video or other file: it has no text, and url downloads it"
+                      "description": "\"table\", or \"file\" for an image, video or other file (no text); none for a page"
                     },
                     "name": {
                       "type": "string",
@@ -10896,7 +10917,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10904,7 +10925,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11002,7 +11023,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11010,7 +11031,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11138,7 +11159,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11146,7 +11167,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11197,7 +11218,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11205,7 +11226,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -15520,7 +15541,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15528,7 +15549,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -15655,7 +15676,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15663,7 +15684,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28222,7 +28243,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28230,7 +28251,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28510,7 +28531,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28518,7 +28539,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30542,7 +30563,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30550,7 +30571,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30649,7 +30670,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30657,7 +30678,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32438,7 +32459,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32446,7 +32467,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32510,7 +32531,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32518,7 +32539,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32596,7 +32617,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32604,7 +32625,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33675,7 +33696,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33683,7 +33704,7 @@
             }
           },
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35269,7 +35290,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35277,7 +35298,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35425,7 +35446,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35433,7 +35454,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52861,7 +52882,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -52869,7 +52890,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53897,7 +53918,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53905,7 +53926,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53947,7 +53968,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -53955,7 +53976,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54036,7 +54057,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54044,7 +54065,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54088,7 +54109,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54096,7 +54117,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -58485,7 +58506,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -58581,7 +58602,7 @@
           }
         }
       },
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -71792,7 +71813,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -71800,7 +71821,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88665,7 +88686,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88673,7 +88694,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88823,7 +88844,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88831,7 +88852,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91012,7 +91033,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91020,7 +91041,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93225,7 +93246,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93233,7 +93254,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94420,7 +94441,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94428,7 +94449,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94487,7 +94508,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94495,7 +94516,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94583,7 +94604,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94591,7 +94612,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94652,7 +94673,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94660,7 +94681,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97639,7 +97660,7 @@
         "operationId": "site_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97647,7 +97668,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97719,7 +97740,7 @@
         "operationId": "site_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97727,7 +97748,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97846,7 +97867,7 @@
         "operationId": "site_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97854,7 +97875,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
