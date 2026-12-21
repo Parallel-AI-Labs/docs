@@ -20,6 +20,10 @@
       "description": "Generate text-to-speech audio using ElevenLabs."
     },
     {
+      "name": "Billing",
+      "description": "Buy for the account: a paid plan or a plan change, credit packs, data credit packs, add-ons (seats, companies and more) and cold-email domains with mailboxes. A purchase returns a Stripe checkout link the person pays on; nothing is charged until they do. After they pay, the purchase's confirm action, given the link's checkoutId, completes it. Changing a paid plan charges the card on file. Confirm what is bought and its price with the person first."
+    },
+    {
       "name": "Brand Kit",
       "description": "One brand kit per company drives both content-engine visuals and landing-page/website rendering: logos and reusable images, an AI image style prompt, canvas config and PNG templates, plus favicon/logo, injected CSS/head scripts and brand guidelines. Build a full kit automatically from a website or an uploaded image."
     },
@@ -4633,7 +4637,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4641,7 +4645,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -11330,6 +11334,1008 @@
         "summary": "Toggle a memory's active status."
       }
     },
+    "/api/v0/billing/plan/checkout": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_createSubscription",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Plan not sold here, or invalid promotion code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The account already has a paid plan: change it instead",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Stripe checkout link that starts the plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkoutUrl": {
+                      "type": "string",
+                      "description": "Stripe's payment page. Send it to the person; nothing is charged until they pay"
+                    },
+                    "checkoutId": {
+                      "type": "string",
+                      "description": "Pass to the confirm action after the person has paid"
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "description": "Unix time the link stops working"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start a paid plan for an account on the free plan: returns a Stripe checkout link, or pays with the card on file.",
+        "description": "Read the plan list and price the plan first, and confirm the plan and price\nwith the person. A plan with a free trial starts its trial (the card is\nsaved, and charged when the trial ends). After the person pays on the link,\ncall the plan checkout confirm action with checkoutId to apply the plan.\nWith useCardOnFile the plan starts on the saved card in this call. An\naccount already on a paid plan changes plans with the plan change action.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productPlan": {
+                    "type": "string",
+                    "description": "Plan id from the plan list"
+                  },
+                  "billingPeriod": {
+                    "type": "string",
+                    "description": "monthly or annual"
+                  },
+                  "seats": {
+                    "type": "integer",
+                    "description": "Team seats, for plans that sell seats"
+                  },
+                  "companies": {
+                    "type": "integer",
+                    "description": "Companies, for plans that sell them"
+                  },
+                  "creditPackages": {
+                    "type": "integer",
+                    "description": "Extra monthly credit packages, for plans that sell them"
+                  },
+                  "creditLevel": {
+                    "type": "string",
+                    "description": "Credit level, for plans that offer levels"
+                  },
+                  "promoCode": {
+                    "type": "string",
+                    "description": "Promotion code, if the person has one"
+                  },
+                  "useCardOnFile": {
+                    "type": "boolean",
+                    "description": "true to charge the card saved on the account now and complete the purchase in this one call, after the person approved paying with it. Without a saved card, or if the bank needs the person to approve, nothing is charged and a checkout link is returned instead."
+                  }
+                },
+                "required": [
+                  "productPlan",
+                  "billingPeriod"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/plan/confirm": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_confirmSubscription",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The checkout link has not been paid yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Checkout not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Apply a plan the person paid for on its checkout link (or whose free trial they started).",
+        "description": "Calling it again for the same checkout changes nothing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "checkoutId": {
+                    "type": "string",
+                    "description": "checkoutId returned with the checkout link, after the person has paid on it"
+                  }
+                },
+                "required": [
+                  "checkoutId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/plan/price": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_calculatePricingEndpoint",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Plan not sold here",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Price a plan with its options, in USD, without buying anything.",
+        "description": "totalAmount is charged each billing period; monthlyPrice is its monthly equivalent.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productPlan": {
+                    "type": "string",
+                    "description": "Plan id from the plan list"
+                  },
+                  "billingPeriod": {
+                    "type": "string",
+                    "description": "monthly or annual"
+                  },
+                  "seats": {
+                    "type": "integer",
+                    "description": "Team seats, for plans that sell seats"
+                  },
+                  "companies": {
+                    "type": "integer",
+                    "description": "Companies, for plans that sell them"
+                  },
+                  "creditPackages": {
+                    "type": "integer",
+                    "description": "Extra monthly credit packages, for plans that sell them"
+                  },
+                  "creditLevel": {
+                    "type": "string",
+                    "description": "Credit level, for plans that offer levels"
+                  },
+                  "promoCode": {
+                    "type": "string",
+                    "description": "Promotion code, if the person has one"
+                  }
+                },
+                "required": [
+                  "productPlan",
+                  "billingPeriod"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/plans": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_getSubscriptionTiers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "List the plans for sale: each plan's id, prices, limits, features and the options it sells."
+      }
+    },
+    "/api/v0/billing/plan": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_updateSubscription",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Plan not sold here, card declined, or no paid plan to change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change an account's paid plan or its options (seats, companies, credit packages, billing period).",
+        "description": "This charges the card on file at once, prorated: price the new plan first\nand confirm the change and its price with the person. If the card is\ndeclined nothing changes; send the person the billing page link to update\ntheir card. An account on the free plan starts a plan with plan checkout.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productPlan": {
+                    "type": "string",
+                    "description": "Plan id from the plan list"
+                  },
+                  "billingPeriod": {
+                    "type": "string",
+                    "description": "monthly or annual"
+                  },
+                  "seats": {
+                    "type": "integer",
+                    "description": "Team seats, for plans that sell seats"
+                  },
+                  "companies": {
+                    "type": "integer",
+                    "description": "Companies, for plans that sell them"
+                  },
+                  "creditPackages": {
+                    "type": "integer",
+                    "description": "Extra monthly credit packages, for plans that sell them"
+                  },
+                  "creditLevel": {
+                    "type": "string",
+                    "description": "Credit level, for plans that offer levels"
+                  },
+                  "promoCode": {
+                    "type": "string",
+                    "description": "Promotion code, if the person has one"
+                  }
+                },
+                "required": [
+                  "productPlan",
+                  "billingPeriod"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/credit-packs": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_getTopupPackages",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Company the purchase is for; its organization holds the plan and credits"
+            },
+            "description": "Company the purchase is for; its organization holds the plan and credits"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the credit packs for sale, with prices in USD.",
+        "description": "Credits from a pack never expire and are used after the plan's monthly\ncredits run out. customTopup gives the rate for buying a custom dollar amount."
+      }
+    },
+    "/api/v0/billing/credit-packs/checkout": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_createTopupPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Unknown pack or invalid amount",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Stripe checkout link for the pack",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkoutUrl": {
+                      "type": "string",
+                      "description": "Stripe's payment page. Send it to the person; nothing is charged until they pay"
+                    },
+                    "checkoutId": {
+                      "type": "string",
+                      "description": "Pass to the confirm action after the person has paid"
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "description": "Unix time the link stops working"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Buy a credit pack: returns a Stripe checkout link for the person to pay, or pays with the card on file.",
+        "description": "Confirm the pack and its price with the person first. After they pay on the\nlink, call the credit pack confirm action with checkoutId to add the\ncredits. With useCardOnFile the card is charged and the credits are added\nin this call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the purchase is for; its organization holds the plan and credits"
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "description": "Pack id from the pack list"
+                  },
+                  "customAmount": {
+                    "type": "integer",
+                    "description": "Whole dollars to spend instead of a pack"
+                  },
+                  "useCardOnFile": {
+                    "type": "boolean",
+                    "description": "true to charge the card saved on the account now and complete the purchase in this one call, after the person approved paying with it. Without a saved card, or if the bank needs the person to approve, nothing is charged and a checkout link is returned instead."
+                  }
+                },
+                "description": "Pass packageId from the pack list, or customAmount in whole dollars (minimum and increment are in the pack list)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/credit-packs/confirm": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_confirmTopupPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Payment did not succeed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The checkout link has not been paid yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a paid credit pack's credits: call after the person paid its checkout link.",
+        "description": "Calling it again for the same checkout adds nothing more.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "checkoutId": {
+                    "type": "string",
+                    "description": "checkoutId returned with the checkout link, after the person has paid on it"
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the purchase is for; its organization holds the plan and credits"
+                  }
+                },
+                "required": [
+                  "checkoutId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/data-credit-packs": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_getDataCreditPackages",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the data credit packs for sale, with prices in USD, and the current data credit balance.",
+        "description": "Data credits pay for contact enrichment and lead data only, and never expire."
+      }
+    },
+    "/api/v0/billing/data-credit-packs/checkout": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_createDataCreditPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Unknown pack or invalid amount",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Stripe checkout link for the pack",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkoutUrl": {
+                      "type": "string",
+                      "description": "Stripe's payment page. Send it to the person; nothing is charged until they pay"
+                    },
+                    "checkoutId": {
+                      "type": "string",
+                      "description": "Pass to the confirm action after the person has paid"
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "description": "Unix time the link stops working"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Buy a data credit pack: returns a Stripe checkout link for the person to pay, or pays with the card on file.",
+        "description": "Confirm the pack and its price with the person first. After they pay on the\nlink, call the data credit pack confirm action with checkoutId to add the\ncredits. With useCardOnFile the card is charged and the credits are added\nin this call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the purchase is for; its organization holds the plan and credits"
+                  },
+                  "packageId": {
+                    "type": "string",
+                    "description": "Pack id from the pack list"
+                  },
+                  "customAmount": {
+                    "type": "integer",
+                    "description": "Whole dollars to spend instead of a pack"
+                  },
+                  "useCardOnFile": {
+                    "type": "boolean",
+                    "description": "true to charge the card saved on the account now and complete the purchase in this one call, after the person approved paying with it. Without a saved card, or if the bank needs the person to approve, nothing is charged and a checkout link is returned instead."
+                  }
+                },
+                "description": "Pass packageId from the pack list, or customAmount in whole dollars (minimum and increment are in the pack list)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/data-credit-packs/confirm": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_confirmDataCreditPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Payment did not succeed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The checkout link has not been paid yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a paid data credit pack's credits: call after the person paid its checkout link.",
+        "description": "Calling it again for the same checkout adds nothing more.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "checkoutId": {
+                    "type": "string",
+                    "description": "checkoutId returned with the checkout link, after the person has paid on it"
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the purchase is for; its organization holds the plan and credits"
+                  }
+                },
+                "required": [
+                  "checkoutId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/card": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_getCardOnFile",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Whether a card is saved, and which",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hasCard": {
+                      "type": "boolean",
+                      "description": "Whether a card is saved; without one, purchases are paid by link"
+                    },
+                    "card": {
+                      "type": "object",
+                      "description": "The saved card purchases with useCardOnFile are charged to: brand, last4, expMonth, expYear"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "The card saved on the account that purchases with useCardOnFile are charged to.",
+        "description": "Name it to the person (brand and last four digits) when asking whether to pay with it."
+      }
+    },
+    "/api/v0/billing/portal": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_createBillingPortalSession",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No billing account yet: nothing has been bought",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Link to Stripe's billing page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Stripe's billing page: card on file, invoices, and cancelling the plan"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a link to Stripe's billing page, where the person updates their card, sees invoices or cancels their plan.",
+        "description": "The Billing Portal provides a secure, Stripe-hosted page where customers can:\n- Update their payment method\n- View billing history\n- Download invoices\n\nRequest body:\nreturn_url (optional): URL to redirect to after portal session ends\n\nReturns:\nurl: The URL to redirect the user to for the billing portal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "return_url": {
+                    "type": "string",
+                    "description": "Page to return to when the person leaves the billing page"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/add-ons": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_listServicePackages",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only add-ons of this packageType"
+            },
+            "description": "Only add-ons of this packageType"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "List the add-ons for sale (extra seats, companies, LinkedIn accounts, services and more), with prices in USD."
+      }
+    },
+    "/api/v0/billing/add-ons/checkout": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_createAddonsPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Unknown or unavailable add-on",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Stripe link where the person saves the card the add-ons are charged to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkoutUrl": {
+                      "type": "string",
+                      "description": "Stripe's payment page. Send it to the person; nothing is charged until they pay"
+                    },
+                    "checkoutId": {
+                      "type": "string",
+                      "description": "Pass to the confirm action after the person has paid"
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "description": "Unix time the link stops working"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Buy add-ons: returns a Stripe link where the person saves the card to pay with, or pays with the card on file.",
+        "description": "Confirm the add-ons and their prices (from the add-on list) with the person\nfirst. After they save the card, call the add-on confirm action with\ncheckoutId: that charges the card and grants the add-ons. With\nuseCardOnFile the add-ons are charged and granted in this call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "packageIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Add-on ids from the add-on list"
+                  },
+                  "packageQuantities": {
+                    "type": "object",
+                    "description": "Units per add-on id, for add-ons sold in units; 1 otherwise"
+                  },
+                  "useCardOnFile": {
+                    "type": "boolean",
+                    "description": "true to charge the card saved on the account now and complete the purchase in this one call, after the person approved paying with it. Without a saved card, or if the bank needs the person to approve, nothing is charged and a checkout link is returned instead."
+                  }
+                },
+                "required": [
+                  "packageIds"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/billing/add-ons/confirm": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "subscriptions_confirmAddonsPurchase",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Card could not be charged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The person has not saved a card on the link yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Checkout not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Charge and grant add-ons: call after the person saved their card on the add-on checkout link.",
+        "description": "Calling it again for the same checkout charges nothing more.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "checkoutId": {
+                    "type": "string",
+                    "description": "checkoutId returned with the checkout link, after the person has paid on it; it charges the add-ons and units the link was created for"
+                  }
+                },
+                "required": [
+                  "checkoutId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v0/companies": {
       "get": {
         "tags": [
@@ -15553,7 +16559,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15561,7 +16567,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -15688,7 +16694,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -15696,7 +16702,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24553,7 +25559,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24561,7 +25567,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24627,7 +25633,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24635,7 +25641,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28255,7 +29261,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28263,7 +29269,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28543,7 +29549,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -28551,7 +29557,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30575,7 +31581,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30583,7 +31589,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30682,7 +31688,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30690,7 +31696,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32471,7 +33477,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32479,7 +33485,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32543,7 +33549,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32551,7 +33557,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32629,7 +33635,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32637,7 +33643,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33708,7 +34714,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33716,7 +34722,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35302,7 +36308,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35310,7 +36316,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35458,7 +36464,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35466,7 +36472,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39935,7 +40941,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39943,7 +40949,7 @@
             }
           },
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -41168,7 +42174,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41176,7 +42182,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41289,7 +42295,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41297,7 +42303,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42509,6 +43515,109 @@
         "description": "customerPrice is the first payment, covering the registration term;\nrenewalPrice is then billed yearly until cancelled. Both apply the same\nrequest-scoped whitelabel add-on multiplier as mailbox orders. Neither is\nthe $5/month branded-domain connection add-on price. Use it before asking\nthe user to approve a purchase."
       }
     },
+    "/api/v0/domains/checkout": {
+      "post": {
+        "tags": [
+          "Domains"
+        ],
+        "operationId": "inbox_createDomainPurchasePayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid domain, missing registrant details, or domain unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Stripe checkout link for the domain's first term",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkoutUrl": {
+                      "type": "string",
+                      "description": "Stripe's payment page. Send it to the person; nothing is charged until they pay"
+                    },
+                    "checkoutId": {
+                      "type": "string",
+                      "description": "Pass to the confirm action after the person has paid"
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "description": "Unix time the link stops working"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pay for a root-domain registration: returns a Stripe checkout link, or pays with the card on file.",
+        "description": "The link pays the first term; renewals then bill yearly to the same card.\nConfirm the domain and its price with the person first. After they pay,\ncall the domain purchase with checkoutId and the same domain and\nregistrant details to register it. With useCardOnFile the domain is paid\nfor and registered in this call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company that will own the registered domain"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Available root domain to purchase, e.g. example.com"
+                  },
+                  "contactDetails": {
+                    "type": "object",
+                    "description": "Registrant data, as the purchase takes it; the checkout checks it is complete before the person pays."
+                  },
+                  "useCardOnFile": {
+                    "type": "boolean",
+                    "description": "true to charge the card saved on the account now and complete the purchase in this one call, after the person approved paying with it. Without a saved card, or if the bank needs the person to approve, nothing is charged and a checkout link is returned instead. Paid with the card, the domain is registered in this call."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "domain",
+                  "contactDetails"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v0/domains/purchase": {
       "post": {
         "tags": [
@@ -42583,7 +43692,7 @@
           }
         },
         "summary": "Purchase a root-domain registration.",
-        "description": "This is a financial action and requires a successful Stripe PaymentIntent\ncreated for the same user, company, and domain. The purchase starts a yearly\nrenewal subscription on the same card. The domain is not connected for SSL\nrouting; create a domain-connection for a hostname under it when needed.\nNever blindly retry a provider timeout; check the domain list first.",
+        "description": "This is a financial action and requires the domain checkout link, created\nfor the same company and domain, to have been paid. The purchase starts a yearly\nrenewal subscription on the same card. The domain is not connected for SSL\nrouting; create a domain-connection for a hostname under it when needed.\nNever blindly retry a provider timeout; check the domain list first.",
         "requestBody": {
           "required": true,
           "content": {
@@ -42603,9 +43712,13 @@
                     "type": "object",
                     "description": "Registrant data: firstName, lastName, email, phone, address1, city, province, postalCode, and country; organization is optional. The registrant email is reused for DMARC reports. Domain forwarding is not configured by this purchase path."
                   },
+                  "checkoutId": {
+                    "type": "string",
+                    "description": "checkoutId returned with the domain checkout link, after the person has paid on it"
+                  },
                   "paymentIntentId": {
                     "type": "string",
-                    "description": "Successful Stripe PaymentIntent created for this exact company and domain."
+                    "description": "Successful Stripe PaymentIntent created in the app for this exact company and domain; API callers pass checkoutId instead."
                   },
                   "connectedAccount": {
                     "type": "string",
@@ -42615,8 +43728,7 @@
                 "required": [
                   "companyId",
                   "domain",
-                  "contactDetails",
-                  "paymentIntentId"
+                  "contactDetails"
                 ],
                 "description": "Root-domain registration for a website or email sending, renewed yearly. This is separate from the $5/month branded-domain connection add-on for SSL termination and routing."
               }
@@ -42825,6 +43937,451 @@
             }
           },
           "description": "Confirmed DNS update"
+        }
+      }
+    },
+    "/api/v0/mailbox-orders/pricing": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_getMailboxOrderPricing",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Price cold-email mailboxes: per new domain (paid yearly) and per mailbox (billed monthly), in USD.",
+        "description": "Prices include the whitelabel's add-on markup, matching what the payment\nendpoints charge; whitelabel owners and the main platform get the base."
+      }
+    },
+    "/api/v0/mailbox-orders/suggest-domains": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_suggestDomains",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Domain is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find available .com domain suggestions based on the user's current domain.",
+        "description": "First tries deterministic suggestions, then uses AI to find more if needed.\nOnly returns domains that are confirmed available.\n\nRequest body:\n{\n\"domain\": \"acme.com\",\n\"exclude\": [\"getacme.com\", ...]  // optional, domains already shown\n}\n\nReturns:\n{\n\"suggestions\": [\"getacme.com\", \"acmehq.com\", ...],  // only available domains\n\"pricing\": {...}\n}",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the mailboxes are for"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "The company's own domain, e.g. acme.com"
+                  },
+                  "exclude": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Domains already suggested, to get new ones"
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "domain"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/mailbox-orders/check-domain": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_checkDomainAvailability",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Domain is required, or is a subdomain",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Check if a single domain is available.",
+        "description": "Request body:\n{\n\"domain\": \"example.com\"\n}\n\nReturns:\n{\n\"domain\": \"example.com\",\n\"available\": true/false\n}",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "description": "A .com root domain to check, e.g. getacme.com"
+                  }
+                },
+                "required": [
+                  "domain"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/mailbox-orders": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_listMailboxOrders",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company whose mailbox orders to list"
+            },
+            "description": "Company whose mailbox orders to list"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Company ID is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List a company's mailbox orders and their status."
+      }
+    },
+    "/api/v0/mailbox-orders/{orderId}": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_getMailboxOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Order not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get one mailbox order: its domains, mailboxes and status."
+      }
+    },
+    "/api/v0/mailbox-orders/checkout": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_createMailboxOrderPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid domains, mailboxes or registrant details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Stripe checkout link for the domains",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "checkoutUrl": {
+                      "type": "string",
+                      "description": "Stripe's payment page. Send it to the person; nothing is charged until they pay"
+                    },
+                    "checkoutId": {
+                      "type": "string",
+                      "description": "Pass to the confirm action after the person has paid"
+                    },
+                    "expiresAt": {
+                      "type": "integer",
+                      "description": "Unix time the link stops working"
+                    },
+                    "nextStep": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Order cold-email domains and mailboxes: returns a Stripe checkout link, or pays with the card on file.",
+        "description": "The link pays the domains' first year; the mailboxes are then billed monthly\nto the same card. Pick available domains with the domain suggestions, price\nthe order, and confirm it with the person first. After they pay, call the\nmailbox order confirm action with checkoutId and the same order details to\nplace the order. With useCardOnFile the order is paid and placed in this call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the mailboxes are for"
+                  },
+                  "referenceDomain": {
+                    "type": "string",
+                    "description": "The company's own domain"
+                  },
+                  "contactEmail": {
+                    "type": "string",
+                    "description": "Who to contact about the order"
+                  },
+                  "contactName": {
+                    "type": "string"
+                  },
+                  "orderDetails": {
+                    "type": "object",
+                    "description": "{\"domains\": [{\"domain\": \"getacme.com\", \"mailboxes\": [{\"firstName\", \"lastName\", \"email\", \"employeeId\" (optional)}]}]}: new .com root domains (from the domain suggestions), each with its mailboxes; the mailbox count per domain is limited as the pricing says"
+                  },
+                  "registrantInfo": {
+                    "type": "object",
+                    "description": "Domain registrant: email, organizationName, firstName, lastName, phone, jobTitle, address1, city, state, postalCode, country"
+                  },
+                  "useCardOnFile": {
+                    "type": "boolean",
+                    "description": "true to charge the card saved on the account now and complete the purchase in this one call, after the person approved paying with it. Without a saved card, or if the bank needs the person to approve, nothing is charged and a checkout link is returned instead."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "orderDetails",
+                  "registrantInfo"
+                ],
+                "description": "Domains are paid yearly on the checkout link; mailboxes are then billed monthly to the same card. Orders are set up within 24-48 hours."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/mailbox-orders/confirm": {
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "operationId": "inbox_confirmMailboxOrderPayment",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Payment did not succeed, or the order differs from the one paid for",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The checkout link has not been paid yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Place a mailbox order the person paid for on its checkout link, and start the mailboxes' monthly billing.",
+        "description": "Pass the same order details the checkout was created with. Calling it again\nfor the same checkout returns the order already placed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company the mailboxes are for"
+                  },
+                  "referenceDomain": {
+                    "type": "string",
+                    "description": "The company's own domain"
+                  },
+                  "contactEmail": {
+                    "type": "string",
+                    "description": "Who to contact about the order"
+                  },
+                  "contactName": {
+                    "type": "string"
+                  },
+                  "orderDetails": {
+                    "type": "object",
+                    "description": "{\"domains\": [{\"domain\": \"getacme.com\", \"mailboxes\": [{\"firstName\", \"lastName\", \"email\", \"employeeId\" (optional)}]}]}: new .com root domains (from the domain suggestions), each with its mailboxes; the mailbox count per domain is limited as the pricing says"
+                  },
+                  "registrantInfo": {
+                    "type": "object",
+                    "description": "Domain registrant: email, organizationName, firstName, lastName, phone, jobTitle, address1, city, state, postalCode, country"
+                  },
+                  "checkoutId": {
+                    "type": "string",
+                    "description": "checkoutId returned with the checkout link, after the person has paid on it"
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "orderDetails",
+                  "registrantInfo",
+                  "checkoutId"
+                ],
+                "description": "Domains are paid yearly on the checkout link; mailboxes are then billed monthly to the same card. Orders are set up within 24-48 hours."
+              }
+            }
+          }
         }
       }
     },
@@ -45272,7 +46829,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45280,7 +46837,7 @@
             }
           },
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -58518,7 +60075,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -58614,7 +60171,7 @@
           }
         }
       },
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -70291,7 +71848,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70299,7 +71856,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70338,7 +71895,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70346,7 +71903,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70424,7 +71981,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70432,7 +71989,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70473,7 +72030,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -70481,7 +72038,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -88698,7 +90255,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88706,7 +90263,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88856,7 +90413,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -88864,7 +90421,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91045,7 +92602,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91053,7 +92610,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93833,7 +95390,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93841,7 +95398,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93900,7 +95457,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93908,7 +95465,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93996,7 +95553,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94004,7 +95561,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94065,7 +95622,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94073,7 +95630,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94453,7 +96010,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94461,7 +96018,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94520,7 +96077,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94528,7 +96085,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94616,7 +96173,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94624,7 +96181,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94685,7 +96242,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94693,7 +96250,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98076,7 +99633,7 @@
         "operationId": "site_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98084,7 +99641,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -98175,7 +99732,7 @@
         "operationId": "site_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98183,7 +99740,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -99415,7 +100972,7 @@
         "operationId": "site_builder_apiWebsiteBranchDiff",
         "parameters": [
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99423,7 +100980,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -99954,6 +101511,88 @@
       }
     },
     "/api/v0/websites/entries/{entryId}": {
+      "get": {
+        "tags": [
+          "Websites"
+        ],
+        "operationId": "site_builder_apiGetWebsiteEntry",
+        "parameters": [
+          {
+            "name": "entryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the website"
+            },
+            "description": "Company ID that owns the website"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "companyId missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Entry not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The entry, with its body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "The entry: id, collectionId, slug, title, body, status and SEO fields"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read a CMS entry",
+        "description": "Returns one entry with its markdown body. Read it before an update that\nchanges the body, since an update replaces the whole body."
+      },
       "patch": {
         "tags": [
           "Websites"
