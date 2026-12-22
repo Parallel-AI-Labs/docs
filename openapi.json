@@ -16,6 +16,13 @@
       "description": "Create, manage, and interact with AI agents that handle customer interactions across multiple channels including website chat, email, SMS, and voice."
     },
     {
+      "name": "App Builder",
+      "description": "Build web apps yourself: booking pages, client portals, CRMs, dashboards and internal tools. Create an app, write its React files, add data tables, run it to see a screenshot and its errors, undo changes, and publish it to a public link. Read the app-builder-editing skill (skills_getSkill) before writing the first file. For a marketing site made of pages use Websites.",
+      "x-relatedSkills": [
+        "app-builder-editing"
+      ]
+    },
+    {
       "name": "Audio",
       "description": "Generate text-to-speech audio using ElevenLabs."
     },
@@ -224,7 +231,7 @@
     },
     {
       "name": "Websites",
-      "description": "Read, audit and edit the company's multi-page Jinja/HTML websites, staging edits on a review branch for the owner to approve.",
+      "description": "Website Builder: read, audit and edit the company's multi-page Jinja/HTML websites, staging edits on a review branch for the owner to approve. For web apps with data, sign-in or a backend use App Builder.",
       "x-relatedSkills": [
         "website-editing"
       ]
@@ -4133,7 +4140,7 @@
         "operationId": "documents_getFileVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4141,7 +4148,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10933,7 +10940,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10941,7 +10948,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11039,7 +11046,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11047,7 +11054,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11175,7 +11182,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11183,7 +11190,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11234,7 +11241,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11242,7 +11249,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16559,7 +16566,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16567,7 +16574,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -16694,7 +16701,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16702,7 +16709,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -21189,7 +21196,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21197,7 +21204,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21259,7 +21266,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21267,7 +21274,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29414,7 +29421,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29422,7 +29429,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29702,7 +29709,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29710,7 +29717,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31734,7 +31741,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31742,7 +31749,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31841,7 +31848,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31849,7 +31856,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33630,7 +33637,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33638,7 +33645,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33702,7 +33709,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33710,7 +33717,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33788,7 +33795,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33796,7 +33803,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36462,7 +36469,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36470,7 +36477,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36618,7 +36625,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36626,7 +36633,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -40935,7 +40942,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -40943,7 +40950,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41003,7 +41010,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41011,7 +41018,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41087,7 +41094,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41095,7 +41102,7 @@
             }
           },
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -42398,7 +42405,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42406,7 +42413,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42519,7 +42526,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42527,7 +42534,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -44260,7 +44267,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Domain is required, or is a subdomain",
+            "description": "Domain is required, is malformed, or is a subdomain",
             "content": {
               "application/json": {
                 "schema": {
@@ -60299,7 +60306,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -60395,7 +60402,7 @@
           }
         }
       },
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -72072,7 +72079,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72080,7 +72087,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72119,7 +72126,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72127,7 +72134,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72205,7 +72212,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72213,7 +72220,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72254,7 +72261,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72262,7 +72269,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -92826,7 +92833,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92834,7 +92841,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95039,7 +95046,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95047,7 +95054,7 @@
             }
           },
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96234,7 +96241,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96242,7 +96249,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96301,7 +96308,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96309,7 +96316,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96397,7 +96404,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96405,7 +96412,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96466,7 +96473,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96474,7 +96481,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98581,7 +98588,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98589,7 +98596,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98763,10 +98770,757 @@
         "description": "The restore is itself saved as a new version, so it can always be undone."
       }
     },
+    "/api/v0/apps": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_listApps",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only apps whose name contains this"
+            },
+            "description": "Only apps whose name contains this"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Default 24, max 100"
+            },
+            "description": "Default 24, max 100"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Default 0"
+            },
+            "description": "Default 0"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The company's apps",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "appType": {
+                            "type": "string",
+                            "description": "internal or external"
+                          },
+                          "sharing": {
+                            "type": "string",
+                            "description": "Private, Shared (the company) or Public"
+                          },
+                          "publishedBuildId": {
+                            "type": "string",
+                            "description": "null until it is published"
+                          },
+                          "editorUrl": {
+                            "type": "string",
+                            "description": "Where the owner watches and edits the app. Give them this link."
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List the company's apps",
+        "description": "Apps you own and apps shared with the company. Websites are listed separately.",
+        "x-listed-name": "builder_listApps",
+        "x-replaces": [
+          "builder_listApps"
+        ]
+      },
+      "post": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_createApp",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The new app, with starter files",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "appType": {
+                      "type": "string",
+                      "description": "internal or external"
+                    },
+                    "sharing": {
+                      "type": "string",
+                      "description": "Private, Shared (the company) or Public"
+                    },
+                    "publishedBuildId": {
+                      "type": "string",
+                      "description": "null until it is published"
+                    },
+                    "editorUrl": {
+                      "type": "string",
+                      "description": "Where the owner watches and edits the app. Give them this link."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create an app",
+        "description": "Creates a running starter app and returns its id and editorUrl. Give the\nowner the editorUrl: they can watch it change there as you write files.",
+        "x-listed-name": "builder_createApp",
+        "x-replaces": [
+          "builder_createApp"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name the owner and visitors see"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "One sentence on what it does"
+                  },
+                  "appType": {
+                    "type": "string",
+                    "description": "external: for customers, at a public link, React with Tailwind and Radix, optional sign-in, can have its own backend. internal: for the team, runs inside the platform with their existing login, React with MUI."
+                  },
+                  "sharing": {
+                    "type": "string",
+                    "description": "Private (default) or Shared, so the team can open it"
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "name",
+                  "appType"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/apps/{appId}": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_getApp",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The app",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "appType": {
+                      "type": "string",
+                      "description": "internal or external"
+                    },
+                    "sharing": {
+                      "type": "string",
+                      "description": "Private, Shared (the company) or Public"
+                    },
+                    "publishedBuildId": {
+                      "type": "string",
+                      "description": "null until it is published"
+                    },
+                    "editorUrl": {
+                      "type": "string",
+                      "description": "Where the owner watches and edits the app. Give them this link."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get an app",
+        "x-listed-name": "builder_getApp",
+        "x-replaces": [
+          "builder_getApp"
+        ]
+      },
+      "patch": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_updateApp",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The app after the change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "appType": {
+                      "type": "string",
+                      "description": "internal or external"
+                    },
+                    "sharing": {
+                      "type": "string",
+                      "description": "Private, Shared (the company) or Public"
+                    },
+                    "publishedBuildId": {
+                      "type": "string",
+                      "description": "null until it is published"
+                    },
+                    "editorUrl": {
+                      "type": "string",
+                      "description": "Where the owner watches and edits the app. Give them this link."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rename an app, or change its description or who can open it",
+        "x-listed-name": "builder_updateApp",
+        "x-replaces": [
+          "builder_updateApp"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "sharing": {
+                    "type": "string",
+                    "description": "Private, Shared or Public"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/apps/{appId}/revisions": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_listAppRevisions",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only changes to this file"
+            },
+            "description": "Only changes to this file"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Default 50, max 200"
+            },
+            "description": "Default 50, max 200"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Changes, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "revisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "id, path, operation, actor, summary and createdAt, newest first"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List recent changes to an app's files",
+        "description": "Newest first, without the contents. Use a change's id to undo it.",
+        "x-listed-name": "builder_listAppRevisions",
+        "x-replaces": [
+          "builder_listAppRevisions"
+        ]
+      }
+    },
+    "/api/v0/apps/{appId}/revisions/{revisionId}/revert": {
+      "post": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_revertAppRevision",
+        "parameters": [
+          {
+            "name": "revisionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The file as it was before the change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "restored or deleted"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Undo one change to an app's file",
+        "description": "Restores the file touched by this revision to its pre-change content.\nThe revert goes through writeFile/deleteFile, so it creates a new\nrevision and is itself undoable.",
+        "x-listed-name": "builder_revertAppRevision",
+        "x-replaces": [
+          "builder_revertAppRevision"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v0/apps/{appId}/publish": {
       "post": {
         "tags": [
-          "Websites"
+          "Websites",
+          "App Builder"
         ],
         "operationId": "builder_publishApp",
         "parameters": [
@@ -98828,6 +99582,10 @@
         },
         "summary": "Publish a website or external app",
         "description": "Builds the live (main) version and deploys it to its public URL and custom\ndomain. Review branches are NOT included. Publishing runs in the\nbackground \u2014 poll publish-status until publishStatus is idle or failed.",
+        "x-replaces": [
+          "website_builder_publishApp",
+          "app_builder_publishApp"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -98853,7 +99611,8 @@
     "/api/v0/apps/{appId}/publish-status": {
       "get": {
         "tags": [
-          "Websites"
+          "Websites",
+          "App Builder"
         ],
         "operationId": "builder_getPublishStatus",
         "parameters": [
@@ -98933,6 +99692,10 @@
                     "publishedUrl": {
                       "type": "string",
                       "description": "The site's public URL (its custom domain when one is attached)"
+                    },
+                    "hasUnpublishedChanges": {
+                      "type": "boolean",
+                      "description": "True when files changed after the live build was started"
                     }
                   }
                 }
@@ -98941,7 +99704,1457 @@
           }
         },
         "summary": "Get a website's publish status",
-        "description": "Reports whether a publish is queued, building, finished (idle) or failed,\nwhich build is live, when it went live, and the public URL."
+        "description": "Reports whether a publish is queued, building, finished (idle) or failed,\nwhich build is live, when it went live, and the public URL.",
+        "x-replaces": [
+          "website_builder_getPublishStatus",
+          "app_builder_getPublishStatus"
+        ]
+      }
+    },
+    "/api/v0/apps/{appId}/files": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_listAppFiles",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The app's files",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "size": {
+                            "type": "integer"
+                          },
+                          "managed": {
+                            "type": "boolean",
+                            "description": "Kept up to date by the platform; read-only"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List an app's files",
+        "description": "managed files are kept up to date by the platform: read them to learn their\nexports, but they cannot be changed.",
+        "x-listed-name": "builder_apiListAppFiles",
+        "x-replaces": [
+          "builder_apiListAppFiles"
+        ]
+      },
+      "put": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_writeAppFiles",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The files written",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "written": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create or replace an app's files",
+        "description": "Send every file a change needs in one call: they are checked first, and\nnothing is written if one is refused. The app in the editor updates at once;\nthe live version changes only when it is published. Read the\napp-builder-editing skill before writing the first file, and run\napp_builder_checkApp when done.",
+        "x-listed-name": "builder_apiWriteAppFiles",
+        "x-replaces": [
+          "builder_apiWriteAppFiles"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "description": "Starts with /, for example /components/BookingForm.tsx"
+                        },
+                        "content": {
+                          "type": "string",
+                          "description": "The whole file"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "content"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/apps/{appId}/file": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_readAppFile",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "For example /pages/Home.tsx"
+            },
+            "description": "For example /pages/Home.tsx"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App or file not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read one of an app's files",
+        "x-listed-name": "builder_apiReadAppFile",
+        "x-replaces": [
+          "builder_apiReadAppFile"
+        ]
+      },
+      "patch": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_editAppFile",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App or file not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The file after the edits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change part of a file by find and replace",
+        "description": "Edits are applied in order and saved together, or not at all. Cheaper and\nsafer than sending a long file again.",
+        "x-listed-name": "builder_apiEditAppFile",
+        "x-replaces": [
+          "builder_apiEditAppFile"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "edits": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "oldText": {
+                          "type": "string",
+                          "description": "Exact text in the file. Must be unique unless replaceAll"
+                        },
+                        "newText": {
+                          "type": "string"
+                        },
+                        "replaceAll": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "oldText",
+                        "newText"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "path",
+                  "edits"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_deleteAppFile",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "For example /pages/Home.tsx"
+            },
+            "description": "For example /pages/Home.tsx"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App or file not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The file is deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "written": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete one of an app's files",
+        "x-listed-name": "builder_apiDeleteAppFile",
+        "x-replaces": [
+          "builder_apiDeleteAppFile"
+        ]
+      }
+    },
+    "/api/v0/apps/{appId}/search": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_searchAppFiles",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "pattern",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Text or regular expression"
+            },
+            "description": "Text or regular expression"
+          },
+          {
+            "name": "glob",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these files, for example *.tsx"
+            },
+            "description": "Only these files, for example *.tsx"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Matching lines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "matches": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Search an app's files for text or a regular expression",
+        "x-listed-name": "builder_apiSearchAppFiles",
+        "x-replaces": [
+          "builder_apiSearchAppFiles"
+        ]
+      }
+    },
+    "/api/v0/apps/{appId}/guide": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_getAppGuide",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "tables, ai or data; for external apps also external-app (sign-in and routing), server (the app's own backend) and public-api"
+            },
+            "description": "tables, ai or data; for external apps also external-app (sign-in and routing), server (the app's own backend) and public-api"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The guide, with code samples",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "topic": {
+                      "type": "string"
+                    },
+                    "topics": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "guide": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read how to use one of the platform's helpers in an app",
+        "description": "Exact imports and code samples for data tables, sign-in, the app's own\nbackend, AI and web data. Read the topic before using it.",
+        "x-listed-name": "builder_apiGetAppGuide",
+        "x-replaces": [
+          "builder_apiGetAppGuide"
+        ]
+      }
+    },
+    "/api/v0/apps/{appId}/check": {
+      "post": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_checkApp",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The app could not be opened; try again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "What the app looks like and what went wrong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "description": "True when the app opened with no errors"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "screenshotUrl": {
+                      "type": "string",
+                      "description": "Picture of the first screen. Look at it, and show it to the owner."
+                    },
+                    "editorUrl": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Run an app and see the result",
+        "description": "Compiles and opens the app in a real browser, then returns a screenshot and\nevery error it hit. Run it after each round of changes, fix the errors and\nlook at the screenshot before telling the owner it is ready. Check the phone\nsize too. Takes about 10 to 30 seconds.",
+        "x-listed-name": "builder_apiCheckApp",
+        "x-replaces": [
+          "builder_apiCheckApp"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "device": {
+                    "type": "string",
+                    "description": "desktop (default) or phone"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/apps/{appId}/tables": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_listAppTables",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The app's tables and columns",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tables": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "scope": {
+                            "type": "string"
+                          },
+                          "columns": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "List an app's data tables",
+        "x-listed-name": "builder_apiListAppTables",
+        "x-replaces": [
+          "builder_apiListAppTables"
+        ]
+      },
+      "post": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_createAppTable",
+        "parameters": [
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The new table",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a data table for an app",
+        "description": "scope decides who sees the rows, so choose it deliberately. In an external\napp anyone can sign in, so whatever visitors submit (bookings, orders,\ncontact requests) must use scope backend: their names and phone numbers\nwould otherwise be readable by strangers.",
+        "x-listed-name": "builder_apiCreateAppTable",
+        "x-replaces": [
+          "builder_apiCreateAppTable"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Letters, digits and underscores"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "Who sees the rows. External apps: backend (no visitor sees them; only the app's own backend and your team), user (each signed-in visitor sees only their own), org (members of a visitor-made organization share them), global (every visitor sees all of them). Internal apps: company (the whole team) or user (each member their own)."
+                  },
+                  "backendOnlyWrites": {
+                    "type": "boolean",
+                    "description": "External apps: visitors may read rows but only the app's backend writes them"
+                  },
+                  "columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "text, longtext, number, boolean, date, datetime, json, url or email"
+                        },
+                        "required": {
+                          "type": "boolean"
+                        },
+                        "uniqueConstraint": {
+                          "type": "boolean",
+                          "description": "Refuse a second row with the same value (409), even when both arrive at once. Use it for anything that can be taken only once, such as a time slot."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "name",
+                  "columns"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/apps/{appId}/tables/{tableName}": {
+      "patch": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_updateAppTable",
+        "parameters": [
+          {
+            "name": "tableName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App or table not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The table after the change",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add columns to an app's table, or change who sees its rows",
+        "x-listed-name": "builder_apiUpdateAppTable",
+        "x-replaces": [
+          "builder_apiUpdateAppTable"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the app"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "description": "Who sees the rows. External apps: backend (no visitor sees them; only the app's own backend and your team), user (each signed-in visitor sees only their own), org (members of a visitor-made organization share them), global (every visitor sees all of them). Internal apps: company (the whole team) or user (each member their own)."
+                  },
+                  "addColumns": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "text, longtext, number, boolean, date, datetime, json, url or email"
+                        },
+                        "required": {
+                          "type": "boolean"
+                        },
+                        "uniqueConstraint": {
+                          "type": "boolean",
+                          "description": "Refuse a second row with the same value (409), even when both arrive at once. Use it for anything that can be taken only once, such as a time slot."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "companyId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/apps/{appId}/tables/{tableName}/rows": {
+      "get": {
+        "tags": [
+          "App Builder"
+        ],
+        "operationId": "app_builder_listAppRows",
+        "parameters": [
+          {
+            "name": "tableName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the app"
+            },
+            "description": "Company ID that owns the app"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Default 50, max 500"
+            },
+            "description": "Default 50, max 500"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "App or table not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The rows, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read what people saved in an app, newest first",
+        "description": "For questions about the app's data, such as today's bookings. In a user or\norg table each visitor's rows stay private to them and are not returned.",
+        "x-listed-name": "builder_apiListAppRows",
+        "x-replaces": [
+          "builder_apiListAppRows"
+        ]
       }
     },
     "/api/v0/websites": {
@@ -98949,7 +101162,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_createWebsite",
+        "operationId": "website_builder_createWebsite",
         "parameters": [],
         "responses": {
           "400": {
@@ -99004,6 +101217,10 @@
         },
         "summary": "Create a new website from scratch",
         "description": "Creates an empty starter website and returns its id. Choose its look\nhere: a brandKitId, or a designStyleId from the design style library\n(list design styles, medium=website) and/or a colorPalette.\n\nTo have the built-in website builder agent design and build it: list the\nsite's threads, move the first thread onto a review branch (update\nthread), run the agent in it with a description of the site, and read\nthe thread until the agent finishes. Only that first thread designs in\nthe chosen style. Or write the pages, layouts and assets onto a review\nbranch yourself (write file, upload asset).\n\nEither way, check the branch with validate and a preview link, approve\nit into main (merge), then publish to put it live.",
+        "x-listed-name": "site_builder_createWebsite",
+        "x-replaces": [
+          "site_builder_createWebsite"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -99057,7 +101274,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiListWebsites",
+        "operationId": "website_builder_listWebsites",
         "parameters": [
           {
             "name": "companyId",
@@ -99155,7 +101372,11 @@
           }
         },
         "summary": "List the company's websites",
-        "description": "Start here: returns each website's id and name so you can audit or optimize\none. branchCount is how many review branches already have unmerged changes."
+        "description": "Start here: returns each website's id and name so you can audit or optimize\none. branchCount is how many review branches already have unmerged changes.",
+        "x-listed-name": "site_builder_apiListWebsites",
+        "x-replaces": [
+          "site_builder_apiListWebsites"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/preview-session": {
@@ -99163,7 +101384,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_createWebsitePreviewSession",
+        "operationId": "website_builder_createWebsitePreviewSession",
         "parameters": [
           {
             "name": "websiteId",
@@ -99228,6 +101449,10 @@
         },
         "summary": "Get a preview link for a website or one of its review branches",
         "description": "Returns `url`, a link anyone can open in a browser for the next 4 hours to\nbrowse the site exactly as it will look \u2014 pass `branch` to preview a\nreview branch's changes before approving it, or omit it for the live\n(main) version.\n\nThe preview is a real navigable origin, not an HTML blob: the editor's\niframe cannot send a bearer header, so access is carried by a short-lived,\nwebsite-scoped token in the path. Everything under that prefix \u2014 pages\nand assets \u2014 resolves the way it will on the published site, so relative\nassets and links just work.",
+        "x-listed-name": "site_builder_createWebsitePreviewSession",
+        "x-replaces": [
+          "site_builder_createWebsitePreviewSession"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -99259,7 +101484,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_listWebsiteThreads",
+        "operationId": "website_builder_listWebsiteThreads",
         "parameters": [
           {
             "name": "websiteId",
@@ -99327,6 +101552,10 @@
         },
         "summary": "List a website's builder threads",
         "description": "Each thread is a conversation with the website builder agent and carries\nthe branch its edits go to. A new website has one thread, \"Main\", on\nmain: that first thread is the one that designs in the website's design\nstyle or palette, so move it onto a review branch (update thread) and run\nthe agent in it to build a new site.",
+        "x-listed-name": "site_builder_listWebsiteThreads",
+        "x-replaces": [
+          "site_builder_listWebsiteThreads"
+        ],
         "x-features": [
           "chat"
         ]
@@ -99335,7 +101564,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_createWebsiteThread",
+        "operationId": "website_builder_createWebsiteThread",
         "parameters": [
           {
             "name": "websiteId",
@@ -99412,6 +101641,10 @@
         },
         "summary": "Start a new website builder thread",
         "description": "Starts a fresh conversation with the website builder agent, for a new\npiece of work on an existing site. Pass branch so the agent's edits land\non a review branch. To build a brand-new website, use its first thread\ninstead (list threads) \u2014 only that one designs in the chosen style.",
+        "x-listed-name": "site_builder_createWebsiteThread",
+        "x-replaces": [
+          "site_builder_createWebsiteThread"
+        ],
         "x-features": [
           "chat"
         ],
@@ -99450,10 +101683,10 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_getWebsiteThreadMessages",
+        "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99461,7 +101694,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99522,6 +101755,10 @@
         },
         "summary": "Read a website builder thread",
         "description": "Returns the conversation with the agent, including each tool call it made.\nAfter running the agent, read this about every 30 seconds: the run is\nfinished when the last assistant message has loading false, and its\ncontent is the agent's summary of what it built.",
+        "x-listed-name": "site_builder_getWebsiteThreadMessages",
+        "x-replaces": [
+          "site_builder_getWebsiteThreadMessages"
+        ],
         "x-features": [
           "chat"
         ]
@@ -99530,10 +101767,10 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_patchWebsiteThread",
+        "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99541,7 +101778,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99615,6 +101852,10 @@
         },
         "summary": "Move a website builder thread onto a review branch, or rename it",
         "description": "Pass branch to make the thread's agent write to that review branch\ninstead of main. Required before running the agent over the API.",
+        "x-listed-name": "site_builder_patchWebsiteThread",
+        "x-replaces": [
+          "site_builder_patchWebsiteThread"
+        ],
         "x-features": [
           "chat"
         ],
@@ -99657,10 +101898,10 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_stopWebsiteThreadRun",
+        "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99668,7 +101909,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99716,6 +101957,10 @@
         },
         "summary": "Stop the website builder agent",
         "description": "Asks the thread's running agent turn to wrap up. Its work so far is kept.",
+        "x-listed-name": "site_builder_stopWebsiteThreadRun",
+        "x-replaces": [
+          "site_builder_stopWebsiteThreadRun"
+        ],
         "x-features": [
           "chat"
         ],
@@ -99746,7 +101991,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_websiteChat",
+        "operationId": "website_builder_websiteChat",
         "parameters": [
           {
             "name": "websiteId",
@@ -99814,6 +102059,10 @@
         },
         "summary": "Run the website builder agent",
         "description": "Sends a message to the built-in website builder agent, which designs and\nwrites the site's pages, layouts and assets itself \u2014 the same agent as\nthe editor's chat. The thread must be on a review branch; the agent\nwrites there, never to main. Returns at once while the agent works (a\nfull site build takes several minutes): read the thread until its last\nmessage is no longer loading, check it with a preview link, then approve\nthe branch (merge) and publish. Send a follow-up message on the same\nthread to make changes.\n\nThe editor gets the turn as a server-sent event stream; API callers get\nthe 202 and read the thread instead.",
+        "x-listed-name": "site_builder_websiteChat",
+        "x-replaces": [
+          "site_builder_websiteChat"
+        ],
         "x-features": [
           "chat"
         ],
@@ -99854,7 +102103,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_mergeWebsiteBranch",
+        "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
             "name": "branch",
@@ -99926,6 +102175,10 @@
         },
         "summary": "Approve a review branch into the live (main) version of a website",
         "description": "Copies the branch's changed files onto main (branch wins) and deletes the\nbranch. This does not publish: call publish afterwards to deploy main to\nthe public site. Only approve a branch the owner has asked you to approve.\n\nThe merged tree is validated first \u2014 a branch that would leave the site\nunrenderable is refused with the problems, since it could never publish.",
+        "x-listed-name": "site_builder_mergeWebsiteBranch",
+        "x-replaces": [
+          "site_builder_mergeWebsiteBranch"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -99953,7 +102206,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_discardWebsiteBranch",
+        "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
             "name": "branch",
@@ -100030,7 +102283,11 @@
           }
         },
         "summary": "Discard a website review branch",
-        "description": "Rejects the branch: drops every change it holds without touching main or\nthe live site, and moves the branch's builder threads back to main. The\ndiscarded changes cannot be recovered. Only discard a branch the owner has\nasked you to reject or clean up; main itself can never be discarded."
+        "description": "Rejects the branch: drops every change it holds without touching main or\nthe live site, and moves the branch's builder threads back to main. The\ndiscarded changes cannot be recovered. Only discard a branch the owner has\nasked you to reject or clean up; main itself can never be discarded.",
+        "x-listed-name": "site_builder_discardWebsiteBranch",
+        "x-replaces": [
+          "site_builder_discardWebsiteBranch"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/pages": {
@@ -100038,7 +102295,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiListWebsitePages",
+        "operationId": "website_builder_listWebsitePages",
         "parameters": [
           {
             "name": "websiteId",
@@ -100131,7 +102388,11 @@
           }
         },
         "summary": "List a website's pages",
-        "description": "Each entry maps a public route (e.g. /about) to the file that renders it,\nso you know which files to read and where fixes belong."
+        "description": "Each entry maps a public route (e.g. /about) to the file that renders it,\nso you know which files to read and where fixes belong.",
+        "x-listed-name": "site_builder_apiListWebsitePages",
+        "x-replaces": [
+          "site_builder_apiListWebsitePages"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/file": {
@@ -100139,7 +102400,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiReadWebsiteFile",
+        "operationId": "website_builder_readWebsiteFile",
         "parameters": [
           {
             "name": "websiteId",
@@ -100249,13 +102510,17 @@
           }
         },
         "summary": "Read one website file",
-        "description": "Returns the full content of a file so you can inspect it before proposing a\nchange. Pass a branch to read your in-progress version, or omit it for the\nlive file."
+        "description": "Returns the full content of a file so you can inspect it before proposing a\nchange. Pass a branch to read your in-progress version, or omit it for the\nlive file.",
+        "x-listed-name": "site_builder_apiReadWebsiteFile",
+        "x-replaces": [
+          "site_builder_apiReadWebsiteFile"
+        ]
       },
       "put": {
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiWriteWebsiteFile",
+        "operationId": "website_builder_writeWebsiteFile",
         "parameters": [
           {
             "name": "websiteId",
@@ -100325,6 +102590,10 @@
         },
         "summary": "Write a website file onto a review branch",
         "description": "Applies a fix. The branch is REQUIRED and must not be \"main\": the change\nlands on a review branch the owner approves, never the live site. The branch\nis created automatically on the first write. Branch changes reach the live\nsite only after the owner approves them; publishing deploys main only.\nSend the full new content, or a list of find-and-replace edits to change\npart of an existing text file without resending it.",
+        "x-listed-name": "site_builder_apiWriteWebsiteFile",
+        "x-replaces": [
+          "site_builder_apiWriteWebsiteFile"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -100394,7 +102663,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiDeleteWebsiteFile",
+        "operationId": "website_builder_deleteWebsiteFile",
         "parameters": [
           {
             "name": "websiteId",
@@ -100493,7 +102762,11 @@
           }
         },
         "summary": "Delete a website file on a review branch",
-        "description": "Removes a file on a review branch (a branch tombstone). The branch is\nREQUIRED and must not be \"main\"."
+        "description": "Removes a file on a review branch (a branch tombstone). The branch is\nREQUIRED and must not be \"main\".",
+        "x-listed-name": "site_builder_apiDeleteWebsiteFile",
+        "x-replaces": [
+          "site_builder_apiDeleteWebsiteFile"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/validate": {
@@ -100501,7 +102774,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiValidateWebsite",
+        "operationId": "website_builder_validateWebsite",
         "parameters": [
           {
             "name": "websiteId",
@@ -100596,7 +102869,11 @@
           }
         },
         "summary": "Validate a website renders cleanly",
-        "description": "Reports broken includes, missing layouts, template cycles and invalid\nsite.json. Run this after writing fixes to a branch to confirm nothing broke."
+        "description": "Reports broken includes, missing layouts, template cycles and invalid\nsite.json. Run this after writing fixes to a branch to confirm nothing broke.",
+        "x-listed-name": "site_builder_apiValidateWebsite",
+        "x-replaces": [
+          "site_builder_apiValidateWebsite"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/seo-audit": {
@@ -100604,7 +102881,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiSeoAuditWebsite",
+        "operationId": "website_builder_seoAuditWebsite",
         "parameters": [
           {
             "name": "websiteId",
@@ -100690,7 +102967,11 @@
           }
         },
         "summary": "Audit a website's SEO and AEO",
-        "description": "Returns a score plus per-page state and issues (worst first): titles, meta\ndescriptions, canonical/robots, alt text, heading hierarchy, structured data,\nOpen Graph, broken internal links, orphan pages, and FAQ-schema opportunities.\nRead-only \u2014 pass no branch to audit the live site."
+        "description": "Returns a score plus per-page state and issues (worst first): titles, meta\ndescriptions, canonical/robots, alt text, heading hierarchy, structured data,\nOpen Graph, broken internal links, orphan pages, and FAQ-schema opportunities.\nRead-only \u2014 pass no branch to audit the live site.",
+        "x-listed-name": "site_builder_apiSeoAuditWebsite",
+        "x-replaces": [
+          "site_builder_apiSeoAuditWebsite"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/lighthouse": {
@@ -100698,7 +102979,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiLighthouseWebsite",
+        "operationId": "website_builder_lighthouseWebsite",
         "parameters": [
           {
             "name": "websiteId",
@@ -100794,7 +103075,11 @@
           }
         },
         "summary": "Lighthouse-score a published page",
-        "description": "Returns performance, accessibility, best-practices and SEO scores plus Core\nWeb Vitals for one live page. Only works after the site is published; for a\npre-publish check use the seo-audit endpoint instead."
+        "description": "Returns performance, accessibility, best-practices and SEO scores plus Core\nWeb Vitals for one live page. Only works after the site is published; for a\npre-publish check use the seo-audit endpoint instead.",
+        "x-listed-name": "site_builder_apiLighthouseWebsite",
+        "x-replaces": [
+          "site_builder_apiLighthouseWebsite"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/search": {
@@ -100802,7 +103087,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiSearchWebsiteFiles",
+        "operationId": "website_builder_searchWebsiteFiles",
         "parameters": [
           {
             "name": "websiteId",
@@ -100942,7 +103227,11 @@
           }
         },
         "summary": "Search a website's files",
-        "description": "Finds the lines that match a regular expression across the site's files,\nwith optional context, so you can locate the exact text to change without\nreading whole files. Pass a branch to search your in-progress version.\nUse the matches as oldString values when writing edits."
+        "description": "Finds the lines that match a regular expression across the site's files,\nwith optional context, so you can locate the exact text to change without\nreading whole files. Pass a branch to search your in-progress version.\nUse the matches as oldString values when writing edits.",
+        "x-listed-name": "site_builder_apiSearchWebsiteFiles",
+        "x-replaces": [
+          "site_builder_apiSearchWebsiteFiles"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/assets": {
@@ -100950,7 +103239,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiUploadWebsiteAsset",
+        "operationId": "website_builder_uploadWebsiteAsset",
         "parameters": [
           {
             "name": "websiteId",
@@ -101048,6 +103337,10 @@
         },
         "summary": "Upload an image, document or media file onto a review branch",
         "description": "Adds a binary file to the site: images (png, jpg, webp, gif, avif, ico),\ndocuments (pdf, doc/docx, xls/xlsx, ppt/pptx, zip), audio/video (mp4,\nwebm, mov, mp3, wav, ogg, m4a) and fonts. Pass sourceUrl to have the\nserver fetch a public URL (best for images), or contentBase64 for bytes\nyou already hold; multipart file uploads are also accepted. Images are\noptimized; documents download when linked. Up to 50MB. The branch is\nREQUIRED and must not be \"main\". Reference the file by the returned path.\nHTML, CSS, JS and SVG are source files \u2014 write those with the write-file\nendpoint.",
+        "x-listed-name": "site_builder_apiUploadWebsiteAsset",
+        "x-replaces": [
+          "site_builder_apiUploadWebsiteAsset"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -101092,7 +103385,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiListWebsiteBranches",
+        "operationId": "website_builder_listWebsiteBranches",
         "parameters": [
           {
             "name": "websiteId",
@@ -101185,7 +103478,11 @@
           }
         },
         "summary": "List a website's review branches",
-        "description": "Shows the review branches you (or the owner) have created and how many files\neach changes, so you can see what is already staged before you audit again."
+        "description": "Shows the review branches you (or the owner) have created and how many files\neach changes, so you can see what is already staged before you audit again.",
+        "x-listed-name": "site_builder_apiListWebsiteBranches",
+        "x-replaces": [
+          "site_builder_apiListWebsiteBranches"
+        ]
       }
     },
     "/api/v0/websites/{websiteId}/branches/{branch}/diff": {
@@ -101193,7 +103490,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiWebsiteBranchDiff",
+        "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
             "name": "branch",
@@ -101287,7 +103584,11 @@
           }
         },
         "summary": "Diff a review branch against the live site",
-        "description": "Returns the changed files and their before/after, i.e. exactly what the\nowner will review before approving."
+        "description": "Returns the changed files and their before/after, i.e. exactly what the\nowner will review before approving.",
+        "x-listed-name": "site_builder_apiWebsiteBranchDiff",
+        "x-replaces": [
+          "site_builder_apiWebsiteBranchDiff"
+        ]
       }
     },
     "/api/v0/websites/collections": {
@@ -101295,7 +103596,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiListWebsiteCollections",
+        "operationId": "website_builder_listWebsiteCollections",
         "parameters": [
           {
             "name": "companyId",
@@ -101363,13 +103664,17 @@
           }
         },
         "summary": "List the company's CMS collections",
-        "description": "Collections hold repeating content (blog posts, service-area pages). Each\nlists the websites that use it; a site renders a collection's entries as\npages through a /pages/<name>/[slug].html template."
+        "description": "Collections hold repeating content (blog posts, service-area pages). Each\nlists the websites that use it; a site renders a collection's entries as\npages through a /pages/<name>/[slug].html template.",
+        "x-listed-name": "site_builder_apiListWebsiteCollections",
+        "x-replaces": [
+          "site_builder_apiListWebsiteCollections"
+        ]
       },
       "post": {
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiCreateWebsiteCollection",
+        "operationId": "website_builder_createWebsiteCollection",
         "parameters": [],
         "responses": {
           "400": {
@@ -101427,6 +103732,10 @@
         },
         "summary": "Create a CMS collection",
         "description": "Creates an empty collection and, when websiteId is given, links it to that\nwebsite. Add entries with the create-entry endpoint.",
+        "x-listed-name": "site_builder_apiCreateWebsiteCollection",
+        "x-replaces": [
+          "site_builder_apiCreateWebsiteCollection"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -101471,7 +103780,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiListWebsiteEntries",
+        "operationId": "website_builder_listWebsiteEntries",
         "parameters": [
           {
             "name": "collectionId",
@@ -101603,7 +103912,11 @@
           }
         },
         "summary": "List a collection's entries",
-        "description": "Paginated, newest first. Filter by status or title search."
+        "description": "Paginated, newest first. Filter by status or title search.",
+        "x-listed-name": "site_builder_apiListWebsiteEntries",
+        "x-replaces": [
+          "site_builder_apiListWebsiteEntries"
+        ]
       }
     },
     "/api/v0/websites/entries": {
@@ -101611,7 +103924,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiCreateWebsiteEntry",
+        "operationId": "website_builder_createWebsiteEntry",
         "parameters": [],
         "responses": {
           "400": {
@@ -101659,6 +103972,10 @@
         },
         "summary": "Create a draft CMS entry",
         "description": "Adds a draft entry to a collection. Drafts are not on the live site; the\nowner reviews and publishes them from the editor.",
+        "x-listed-name": "site_builder_apiCreateWebsiteEntry",
+        "x-replaces": [
+          "site_builder_apiCreateWebsiteEntry"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -101735,11 +104052,97 @@
       }
     },
     "/api/v0/websites/entries/{entryId}": {
+      "get": {
+        "tags": [
+          "Websites"
+        ],
+        "operationId": "website_builder_getWebsiteEntry",
+        "parameters": [
+          {
+            "name": "entryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the website"
+            },
+            "description": "Company ID that owns the website"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "companyId missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No company access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Entry not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The entry, with its body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "description": "The entry: id, collectionId, slug, title, body, status and SEO fields"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read a CMS entry",
+        "description": "Returns one entry with its markdown body. Read it before an update that\nchanges the body, since an update replaces the whole body.",
+        "x-listed-name": "site_builder_apiGetWebsiteEntry",
+        "x-replaces": [
+          "site_builder_apiGetWebsiteEntry"
+        ]
+      },
       "patch": {
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiUpdateWebsiteEntry",
+        "operationId": "website_builder_updateWebsiteEntry",
         "parameters": [
           {
             "name": "entryId",
@@ -101796,6 +104199,10 @@
         },
         "summary": "Update a CMS entry",
         "description": "Edits an entry's content and SEO fields. Only the fields sent are changed.\nStatus cannot be changed here.",
+        "x-listed-name": "site_builder_apiUpdateWebsiteEntry",
+        "x-replaces": [
+          "site_builder_apiUpdateWebsiteEntry"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -101870,7 +104277,7 @@
         "tags": [
           "Websites"
         ],
-        "operationId": "site_builder_apiUnpublishWebsiteEntry",
+        "operationId": "website_builder_unpublishWebsiteEntry",
         "parameters": [
           {
             "name": "entryId",
@@ -101927,6 +104334,10 @@
         },
         "summary": "Unpublish a CMS entry",
         "description": "Moves a published entry back to draft and rebuilds the sites showing it,\nso its page leaves the live site and its listings. Use it to retire a\nduplicate or outdated post; pair it with a redirect in /redirects.json so\nthe old URL keeps working. Publishing stays in the editor.",
+        "x-listed-name": "site_builder_apiUnpublishWebsiteEntry",
+        "x-replaces": [
+          "site_builder_apiUnpublishWebsiteEntry"
+        ],
         "requestBody": {
           "required": true,
           "content": {
