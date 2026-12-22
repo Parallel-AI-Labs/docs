@@ -9645,7 +9645,7 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
@@ -9763,7 +9763,7 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
@@ -16566,7 +16566,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16574,7 +16574,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -16701,7 +16701,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16709,7 +16709,7 @@
             }
           },
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -21196,7 +21196,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21204,7 +21204,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21266,7 +21266,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21274,7 +21274,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25499,7 +25499,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25507,7 +25507,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25719,7 +25719,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25727,7 +25727,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25793,7 +25793,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25801,7 +25801,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29421,7 +29421,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29429,7 +29429,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29709,7 +29709,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29717,7 +29717,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30459,7 +30459,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30467,7 +30467,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30865,7 +30865,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30873,7 +30873,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30941,7 +30941,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30949,7 +30949,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33637,7 +33637,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33645,7 +33645,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33709,7 +33709,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33717,7 +33717,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34875,7 +34875,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34883,7 +34883,7 @@
             }
           },
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41094,7 +41094,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -41102,7 +41102,7 @@
             }
           },
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42405,7 +42405,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42413,7 +42413,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42526,7 +42526,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42534,7 +42534,7 @@
             }
           },
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -62985,7 +62985,7 @@
           }
         },
         "summary": "Import people-search results into an existing smart list.",
-        "description": "Send either rows (1\u201350 results from leads_searchPeopleDatabase, passed\nback unchanged) or filters plus count (or importAll=true) to import a\nfiltered search of up to 50,000 people. Runs in the background and returns\na taskId: poll lists_getTaskStatus until status is completed, failed or\ncancelled. A pending task with taskMetadata.waitReason is waiting for data\ncredits or the provider and resumes on its own. People already in the list\nwith the same LinkedIn URL or email are updated, not duplicated.\nEach page of up to 50 people costs 1 data credit (profiles plus company\ndata). includeEmail (default true) adds 1 per email found; includePhone\n(default false) adds 2 per phone found. requireEmail and requirePhone\n(default false) leave out people without an email or a phone after\nenrichment; they count as failed and cost nothing. Pass a fresh UUID as importId and\nreuse it on retries so a retry returns the same task.",
+        "description": "Send either rows (1\u201350 results from leads_searchPeopleDatabase, passed\nback unchanged) or filters plus count (or importAll=true) to import a\nfiltered search of up to 50,000 people. Runs in the background and returns\na taskId: poll lists_getTaskStatus until status is completed, failed or\ncancelled. A pending task with taskMetadata.waitReason is waiting for data\ncredits or the provider and resumes on its own. People already in the list\nwith the same LinkedIn URL or email are updated, not duplicated.\nEach page of up to 50 people costs 1 data credit (profiles plus company\ndata). includeEmail (default true) adds 1 per email found. requireEmail\n(default false) leaves out people without an email after enrichment; they\ncount as failed and cost nothing. Pass a fresh UUID as importId and reuse\nit on retries so a retry returns the same task.",
         "requestBody": {
           "required": true,
           "content": {
@@ -63156,7 +63156,7 @@
           }
         },
         "summary": "Import people-search results straight into a sequence, without a smart list.",
-        "description": "Takes the same rows or filters/count, includeEmail/includePhone and\nimportId options as leads_importPeopleDatabaseResults, at the same data\ncredit cost, but adds each person as a sequence member. Each person needs\nan email, LinkedIn URL or phone the sequence can reach; people already in\nthe sequence are updated and keep their place. Send\nrequireEmail=true for email sequences, or requirePhone=true (with\nincludePhone) for SMS or call sequences, to leave out people who\ncannot be reached that way. Returns a taskId: poll\nlists_getTaskStatus until status is completed, failed or cancelled.",
+        "description": "Takes the same rows or filters/count, enrichment and importId\noptions as leads_importPeopleDatabaseResults, at the same data\ncredit cost, but adds each person as a sequence member. Each person needs\nan email, LinkedIn URL or phone the sequence can reach; people already in\nthe sequence are updated and keep their place. Send\nrequireEmail=true for email sequences, or requirePhone=true (with\nincludePhone) for SMS or call sequences, to leave out people who\ncannot be reached that way. Returns a taskId: poll\nlists_getTaskStatus until status is completed, failed or cancelled.",
         "requestBody": {
           "required": true,
           "content": {
@@ -63308,7 +63308,7 @@
           }
         },
         "summary": "Export people-search results to a CSV file.",
-        "description": "Takes the same rows or filters/count, includeEmail/includePhone and\nimportId options as leads_importPeopleDatabaseResults, at the same data\ncredit cost, but writes a CSV instead of a smart list. Returns a taskId:\npoll lists_getTaskStatus until status is completed, then read\nresult.downloadUrl (valid for 24 hours). The link is also emailed to the\ncaller.",
+        "description": "Takes the same rows or filters/count, enrichment and importId\noptions as leads_importPeopleDatabaseResults, at the same data\ncredit cost, but writes a CSV instead of a smart list. Returns a taskId:\npoll lists_getTaskStatus until status is completed, then read\nresult.downloadUrl (valid for 24 hours). The link is also emailed to the\ncaller.",
         "requestBody": {
           "required": true,
           "content": {
@@ -63385,7 +63385,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63393,7 +63393,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63488,7 +63488,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63496,7 +63496,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -72079,7 +72079,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72087,7 +72087,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72126,7 +72126,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72134,7 +72134,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72212,7 +72212,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72220,7 +72220,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72261,7 +72261,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72269,7 +72269,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73613,7 +73613,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -73621,7 +73621,7 @@
             }
           },
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92833,7 +92833,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -92841,7 +92841,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95046,7 +95046,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95054,7 +95054,7 @@
             }
           },
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98588,7 +98588,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98596,7 +98596,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99404,7 +99404,7 @@
         "operationId": "app_builder_revertAppRevision",
         "parameters": [
           {
-            "name": "revisionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99412,7 +99412,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "revisionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100885,7 +100885,7 @@
         "operationId": "app_builder_updateAppTable",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -100893,7 +100893,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101042,7 +101042,7 @@
         "operationId": "app_builder_listAppRows",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101050,7 +101050,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102217,7 +102217,7 @@
         "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -102225,7 +102225,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102320,7 +102320,7 @@
         "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -102328,7 +102328,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103604,7 +103604,7 @@
         "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -103612,7 +103612,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
