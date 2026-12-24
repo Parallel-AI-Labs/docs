@@ -8429,7 +8429,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8437,7 +8437,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8572,7 +8572,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8580,7 +8580,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8745,7 +8745,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8753,7 +8753,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9645,14 +9645,14 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9660,7 +9660,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9763,14 +9763,14 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9778,7 +9778,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9890,7 +9890,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9898,7 +9898,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10045,7 +10045,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10053,7 +10053,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10940,7 +10940,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10948,7 +10948,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11046,7 +11046,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11054,7 +11054,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11182,7 +11182,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11190,7 +11190,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11241,7 +11241,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11249,7 +11249,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -17608,6 +17608,9 @@
         },
         "summary": "Generate an AI image from a text prompt.",
         "description": "Creates an image using the specified model (GPT Image or Google) and\nreturns its ID and public URL when generation completes.",
+        "x-features": [
+          "image"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -17900,6 +17903,158 @@
         "summary": "Delete an image by ID.",
         "description": "Permanently removes the image and any associated data."
       },
+      "put": {
+        "tags": [
+          "Images"
+        ],
+        "operationId": "images_updateImage",
+        "parameters": [
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Missing description",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Image not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The updated image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Image ID"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Image URL (internal)"
+                    },
+                    "publicUrl": {
+                      "type": "string",
+                      "description": "Public image URL"
+                    },
+                    "prompt": {
+                      "type": "string",
+                      "description": "Generation prompt"
+                    },
+                    "revisedPrompt": {
+                      "type": "string",
+                      "description": "Revised prompt from the model"
+                    },
+                    "provider": {
+                      "type": "string",
+                      "description": "Image provider (e.g. openai, google, bytedance)"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "Model used for generation"
+                    },
+                    "created": {
+                      "type": "number",
+                      "description": "Creation timestamp"
+                    },
+                    "updated": {
+                      "type": "number",
+                      "description": "Last update timestamp"
+                    },
+                    "public": {
+                      "type": "boolean",
+                      "description": "Whether the image is publicly accessible"
+                    }
+                  },
+                  "description": "Image object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rename or re-tag an image.",
+        "description": "Replaces the image's description, the text that names and tags it in the\nmedia library. The image file and its URL stay the same.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (optional, defaults to API key company)"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "New name, description or tags for the image (e.g., \"storefront, summer sale\"). Replaces the current text and is returned as `prompt`. Alias: `description`."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Alias for `prompt`."
+                  }
+                },
+                "required": [
+                  "prompt"
+                ],
+                "description": "Request body for updating an image"
+              }
+            }
+          },
+          "description": "The new description"
+        }
+      },
       "get": {
         "tags": [
           "Images"
@@ -18024,6 +18179,114 @@
         "description": "Returns the image metadata including URLs and generation details."
       }
     },
+    "/api/v0/images/delete": {
+      "post": {
+        "tags": [
+          "Images"
+        ],
+        "operationId": "images_deleteImages",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "imageIds is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Which images were deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "IDs that were deleted"
+                    },
+                    "notFound": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "IDs that are not in your media library"
+                    }
+                  },
+                  "description": "Which images were deleted"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete images from the media library.",
+        "description": "Also removes them from any posts that use them. Emails that already use an\nimage still show it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (optional, defaults to API key company)"
+                  },
+                  "imageIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "IDs of the images to delete, from the image list"
+                  }
+                },
+                "required": [
+                  "imageIds"
+                ],
+                "description": "Request body for deleting images"
+              }
+            }
+          },
+          "description": "Images to delete"
+        }
+      }
+    },
     "/api/v0/images/upload": {
       "post": {
         "tags": [
@@ -18110,8 +18373,8 @@
             }
           }
         },
-        "summary": "Upload an image file directly.",
-        "description": "Accepts image files (PNG, JPG, JPEG, GIF, WEBP) up to 10MB.\nThe original image is stored as-is; format conversion happens at\nserve time via the ?format= query parameter.",
+        "summary": "Upload an image to the media library.",
+        "description": "Pass sourceUrl to copy an image from a public URL, or contentBase64 for a\nfile you already hold; multipart uploads are also accepted. PNG, JPG, GIF\nor WEBP, up to 10MB. Use the returned publicUrl to show the image in an\nemail or page. The original image is stored as-is; format conversion\nhappens at serve time via the ?format= query parameter.",
         "requestBody": {
           "required": true,
           "content": {
@@ -18130,16 +18393,24 @@
                   "description": {
                     "type": "string",
                     "description": "Alias for `prompt`. Optional description/tags for the image."
+                  },
+                  "sourceUrl": {
+                    "type": "string",
+                    "description": "Public http(s) URL to copy the image from (preferred). Send exactly one of sourceUrl or contentBase64."
+                  },
+                  "contentBase64": {
+                    "type": "string",
+                    "description": "The image file, base64-encoded (a data: URL prefix is accepted). Only for a file you already hold; prefer sourceUrl."
                   }
                 },
                 "required": [
                   "companyId"
                 ],
-                "description": "Form data for uploading an image"
+                "description": "The image to upload: sourceUrl, contentBase64, or a multipart form with an 'image' file"
               }
             }
           },
-          "description": "Image upload form data (multipart/form-data)"
+          "description": "The image to upload"
         }
       }
     },
@@ -18241,6 +18512,9 @@
         },
         "summary": "Apply a template overlay to an existing image.",
         "description": "Takes a source image and applies a template overlay from a brand image,\nthen saves and returns the resulting image.",
+        "x-features": [
+          "image"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -18300,7 +18574,10 @@
           }
         },
         "summary": "List all supported image models.",
-        "description": "Returns a list of available image generation models with their\nIDs, names, and providers. This endpoint is public and does not\nrequire authentication."
+        "description": "Returns a list of available image generation models with their\nIDs, names, and providers. This endpoint is public and does not\nrequire authentication.",
+        "x-features": [
+          "image"
+        ]
       }
     },
     "/api/v0/stock-images/search": {
@@ -25960,7 +26237,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25968,7 +26245,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26034,7 +26311,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26042,7 +26319,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30700,7 +30977,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30708,7 +30985,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31106,7 +31383,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31114,7 +31391,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31182,7 +31459,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31190,7 +31467,7 @@
             }
           },
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34036,7 +34313,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34044,7 +34321,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41183,7 +41460,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41191,7 +41468,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41251,7 +41528,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41259,7 +41536,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -42646,7 +42923,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42654,7 +42931,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42767,7 +43044,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42775,7 +43052,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54923,7 +55200,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54931,7 +55208,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55527,7 +55804,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55535,7 +55812,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55635,7 +55912,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55643,7 +55920,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55959,7 +56236,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55967,7 +56244,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56009,7 +56286,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56017,7 +56294,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56098,7 +56375,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56106,7 +56383,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56150,7 +56427,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56158,7 +56435,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -60547,7 +60824,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -60643,7 +60920,7 @@
           }
         }
       },
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -72320,7 +72597,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72328,7 +72605,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72367,7 +72644,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72375,7 +72652,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72453,7 +72730,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72461,7 +72738,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72502,7 +72779,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -72510,7 +72787,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73854,7 +74131,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -73862,7 +74139,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93119,7 +93396,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -93127,7 +93404,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95907,7 +96184,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95915,7 +96192,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95974,7 +96251,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95982,7 +96259,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96070,7 +96347,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96078,7 +96355,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96139,7 +96416,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96147,7 +96424,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96527,7 +96804,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96535,7 +96812,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96594,7 +96871,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96602,7 +96879,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96690,7 +96967,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96698,7 +96975,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96759,7 +97036,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96767,7 +97044,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98874,7 +99151,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98882,7 +99159,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101171,7 +101448,7 @@
         "operationId": "app_builder_updateAppTable",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101179,7 +101456,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101443,7 +101720,7 @@
         "operationId": "app_builder_listAppRows",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101451,7 +101728,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101590,7 +101867,7 @@
         "operationId": "app_builder_exportAppRows",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101598,7 +101875,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101685,14 +101962,6 @@
         "operationId": "app_builder_updateAppRow",
         "parameters": [
           {
-            "name": "tableName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "rowId",
             "in": "path",
             "required": true,
@@ -101702,6 +101971,14 @@
           },
           {
             "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101823,14 +102100,6 @@
         "operationId": "app_builder_deleteAppRow",
         "parameters": [
           {
-            "name": "tableName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "rowId",
             "in": "path",
             "required": true,
@@ -101840,6 +102109,14 @@
           },
           {
             "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -103125,7 +103402,7 @@
         "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -103133,7 +103410,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103228,7 +103505,7 @@
         "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -103236,7 +103513,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104512,7 +104789,7 @@
         "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -104520,7 +104797,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
