@@ -219,7 +219,7 @@
     },
     {
       "name": "Video",
-      "description": "Generate AI videos from text and images. For a screen-recorded walkthrough or tutorial of a website or the app, use canvas_recordWebWalkthrough."
+      "description": "Upload videos from a URL or your computer, and generate AI videos from text and images. For a screen-recorded walkthrough or tutorial of a website or the app, use canvas_recordWebWalkthrough."
     },
     {
       "name": "Voices",
@@ -4644,7 +4644,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4652,7 +4652,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -8429,7 +8429,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8437,7 +8437,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8572,7 +8572,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8580,7 +8580,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8745,7 +8745,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -8753,7 +8753,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9645,14 +9645,14 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9660,7 +9660,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9763,14 +9763,14 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9778,7 +9778,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9890,7 +9890,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9898,7 +9898,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10045,7 +10045,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10053,7 +10053,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10940,7 +10940,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10948,7 +10948,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11046,7 +11046,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11054,7 +11054,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11182,7 +11182,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11190,7 +11190,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11241,7 +11241,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11249,7 +11249,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16570,7 +16570,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -16578,7 +16578,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16705,7 +16705,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -16713,7 +16713,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -18342,6 +18342,18 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "uploadUrl": {
+                      "type": "string",
+                      "description": "With upload: the link to send the image to"
+                    },
+                    "expiresIn": {
+                      "type": "integer",
+                      "description": "With upload: seconds the link works for"
+                    },
+                    "howTo": {
+                      "type": "string",
+                      "description": "With upload: how to use the link"
+                    },
                     "id": {
                       "type": "string",
                       "description": "Image ID"
@@ -18374,7 +18386,7 @@
           }
         },
         "summary": "Upload an image to the media library.",
-        "description": "Pass sourceUrl to copy an image from a public URL, or contentBase64 for a\nfile you already hold; multipart uploads are also accepted. PNG, JPG, GIF\nor WEBP, up to 10MB. Use the returned publicUrl to show the image in an\nemail or page. The original image is stored as-is; format conversion\nhappens at serve time via the ?format= query parameter.",
+        "description": "From a public URL: pass sourceUrl. From a computer: pass upload: true to\nget an uploadUrl, and send the file to it from a shell, or give the link to\nthe user, who picks the file on the page it opens. PNG, JPG, GIF or WEBP,\nup to 10MB. Use the image's publicUrl to show it in an email or page. The\noriginal image is stored as-is; format conversion happens at serve time via\nthe ?format= query parameter.",
         "requestBody": {
           "required": true,
           "content": {
@@ -18396,17 +18408,22 @@
                   },
                   "sourceUrl": {
                     "type": "string",
-                    "description": "Public http(s) URL to copy the image from (preferred). Send exactly one of sourceUrl or contentBase64."
+                    "description": "Public http(s) URL to copy the image from (preferred). Send exactly one of sourceUrl, upload or contentBase64."
+                  },
+                  "upload": {
+                    "type": "boolean",
+                    "description": "For a file on a computer: returns an uploadUrl (15 minutes) to send the file to with curl -T, or for the user to open and pick the file, so its bytes stay out of this call",
+                    "default": false
                   },
                   "contentBase64": {
                     "type": "string",
-                    "description": "The image file, base64-encoded (a data: URL prefix is accepted). Only for a file you already hold; prefer sourceUrl."
+                    "description": "Only for a tiny image (up to 100KB): its bytes, base64-encoded. Anything bigger: use upload."
                   }
                 },
                 "required": [
                   "companyId"
                 ],
-                "description": "The image to upload: sourceUrl, contentBase64, or a multipart form with an 'image' file"
+                "description": "The image to upload: sourceUrl, upload, contentBase64, or a multipart form with an 'image' file"
               }
             }
           },
@@ -18479,6 +18496,18 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "uploadUrl": {
+                      "type": "string",
+                      "description": "With upload: the link to send the image to"
+                    },
+                    "expiresIn": {
+                      "type": "integer",
+                      "description": "With upload: seconds the link works for"
+                    },
+                    "howTo": {
+                      "type": "string",
+                      "description": "With upload: how to use the link"
+                    },
                     "id": {
                       "type": "string",
                       "description": "Image ID"
@@ -19469,6 +19498,9 @@
         },
         "summary": "Create a video using AI generation.",
         "description": "Queues a video generation job for the provided prompt and video model, and\nreturns immediately with the video id and a 'generating' status. Generation\ntakes minutes, so poll the status endpoint to find out when it is ready.",
+        "x-features": [
+          "video"
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -19774,6 +19806,235 @@
         "description": "Returns a paginated list of videos for the company."
       }
     },
+    "/api/v0/videos/upload": {
+      "post": {
+        "tags": [
+          "Video"
+        ],
+        "operationId": "video_uploadVideo",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request or file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The video being processed, or the link to upload it to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uploadUrl": {
+                      "type": "string",
+                      "description": "With upload: the link to send the video to"
+                    },
+                    "expiresIn": {
+                      "type": "integer",
+                      "description": "With upload: seconds the link works for"
+                    },
+                    "howTo": {
+                      "type": "string",
+                      "description": "With upload: how to use the link"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Video ID, to check its status with"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "processing, until the video is ready to use"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Video name"
+                    }
+                  },
+                  "description": "The video being processed, or the link to upload it to"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Upload a video.",
+        "description": "From a public URL: pass sourceUrl. From a computer: pass upload: true to\nget an uploadUrl, and send the file to it from a shell, or give the link to\nthe user, who picks the file on the page it opens. MP4, MOV, WEBM or M4V,\nup to 200MB. The video is converted to MP4 in the background: check its\nstatus until it is completed, which gives its public url and thumbnails.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (optional, defaults to API key company)"
+                  },
+                  "sourceUrl": {
+                    "type": "string",
+                    "description": "Public http(s) URL of the video file to copy (the file itself, not a YouTube or Vimeo page). Send exactly one of sourceUrl or upload."
+                  },
+                  "upload": {
+                    "type": "boolean",
+                    "description": "For a file on a computer: returns an uploadUrl (15 minutes) to send the file to with curl -T, or for the user to open and pick the file",
+                    "default": false
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name for the video, with its extension, e.g. tour.mp4 (default: the file name)"
+                  }
+                },
+                "description": "The video to upload: sourceUrl, upload, or a multipart form with a 'file'"
+              }
+            }
+          },
+          "description": "The video to upload"
+        }
+      }
+    },
+    "/api/v0/videos/delete": {
+      "post": {
+        "tags": [
+          "Video"
+        ],
+        "operationId": "video_deleteVideos",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "videoIds is required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Feature not enabled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Which videos were deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "deleted": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "IDs that were deleted"
+                    },
+                    "notFound": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "IDs that are not among your videos"
+                    }
+                  },
+                  "description": "Which videos were deleted"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Delete videos from your library.",
+        "description": "Links to a deleted video that were already shared keep working.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (optional, defaults to API key company)"
+                  },
+                  "videoIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "IDs of the videos to delete, from the video list"
+                  }
+                },
+                "required": [
+                  "videoIds"
+                ],
+                "description": "Request body for deleting videos"
+              }
+            }
+          },
+          "description": "Videos to delete"
+        }
+      }
+    },
     "/api/v0/videos/{videoId}": {
       "delete": {
         "tags": [
@@ -19909,6 +20170,18 @@
                     "error": {
                       "type": "string",
                       "description": "Failure reason (if failed)"
+                    },
+                    "duration": {
+                      "type": "number",
+                      "description": "Length in seconds, when known"
+                    },
+                    "thumbnailUrl": {
+                      "type": "string",
+                      "description": "Still image of an uploaded video"
+                    },
+                    "emailThumbnailUrl": {
+                      "type": "string",
+                      "description": "The still image with a play button: put it in an email, linked to url"
                     }
                   },
                   "description": "Video status response"
@@ -20000,6 +20273,18 @@
                     "error": {
                       "type": "string",
                       "description": "Failure reason (if failed)"
+                    },
+                    "duration": {
+                      "type": "number",
+                      "description": "Length in seconds, when known"
+                    },
+                    "thumbnailUrl": {
+                      "type": "string",
+                      "description": "Still image of an uploaded video"
+                    },
+                    "emailThumbnailUrl": {
+                      "type": "string",
+                      "description": "The still image with a play button: put it in an email, linked to url"
                     }
                   },
                   "description": "Video status response"
@@ -20008,8 +20293,8 @@
             }
           }
         },
-        "summary": "Get video generation status.",
-        "description": "Returns the current status of video generation. When complete,\nincludes the video URL."
+        "summary": "Get the status of a video being generated or uploaded.",
+        "description": "When it is completed, includes the video URL. Email apps don't play video:\nin an email, show an uploaded video's emailThumbnailUrl (a still with a play\nbutton) as an image linked to url."
       }
     },
     "/api/v0/videos/models": {
@@ -20057,7 +20342,10 @@
           }
         },
         "summary": "Get available video models.",
-        "description": "Returns a list of available video generation models.\nThis endpoint is public and does not require authentication."
+        "description": "Returns a list of available video generation models.\nThis endpoint is public and does not require authentication.",
+        "x-features": [
+          "video"
+        ]
       }
     },
     "/api/v0/videos/styles": {
@@ -20074,7 +20362,10 @@
         },
         "summary": "Get available video styles (deprecated).",
         "description": "This endpoint is deprecated as video models handle styles internally.\nReturns an empty object for backwards compatibility.",
-        "deprecated": true
+        "deprecated": true,
+        "x-features": [
+          "video"
+        ]
       }
     },
     "/api/v0/agents": {
@@ -29939,7 +30230,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -29947,7 +30238,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30227,7 +30518,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30235,7 +30526,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30977,7 +31268,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30985,7 +31276,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31383,7 +31674,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31391,7 +31682,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31459,7 +31750,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31467,7 +31758,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32259,7 +32550,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32267,7 +32558,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32366,7 +32657,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32374,7 +32665,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34155,7 +34446,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34163,7 +34454,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34227,7 +34518,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34235,7 +34526,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34313,7 +34604,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34321,7 +34612,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35393,7 +35684,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35401,7 +35692,7 @@
             }
           },
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36987,7 +37278,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36995,7 +37286,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37143,7 +37434,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37151,7 +37442,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41460,7 +41751,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41468,7 +41759,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41528,7 +41819,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41536,7 +41827,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -56236,7 +56527,7 @@
         "operationId": "content_getCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56244,7 +56535,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56286,7 +56577,7 @@
         "operationId": "content_updateCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56294,7 +56585,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56375,7 +56666,7 @@
         "operationId": "content_deleteCanvasDesignThread",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56383,7 +56674,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56427,7 +56718,7 @@
         "operationId": "content_stopCanvasDesignThreadRun",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56435,7 +56726,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96248,7 +96539,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96256,7 +96547,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96315,7 +96606,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96323,7 +96614,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96411,7 +96702,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96419,7 +96710,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96480,7 +96771,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96488,7 +96779,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96868,7 +97159,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96876,7 +97167,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96935,7 +97226,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96943,7 +97234,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97031,7 +97322,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97039,7 +97330,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97100,7 +97391,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97108,7 +97399,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99215,7 +99506,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99223,7 +99514,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100031,7 +100322,7 @@
         "operationId": "app_builder_revertAppRevision",
         "parameters": [
           {
-            "name": "revisionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100039,7 +100330,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "revisionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101512,7 +101803,7 @@
         "operationId": "app_builder_updateAppTable",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101520,7 +101811,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101784,7 +102075,7 @@
         "operationId": "app_builder_listAppRows",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101792,7 +102083,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -101931,7 +102222,7 @@
         "operationId": "app_builder_exportAppRows",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101939,7 +102230,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -102026,7 +102317,7 @@
         "operationId": "app_builder_updateAppRow",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102034,7 +102325,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -102164,7 +102455,7 @@
         "operationId": "app_builder_deleteAppRow",
         "parameters": [
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102172,7 +102463,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -102411,7 +102702,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102419,7 +102710,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103466,7 +103757,7 @@
         "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -103474,7 +103765,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103569,7 +103860,7 @@
         "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -103577,7 +103868,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104853,7 +105144,7 @@
         "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -104861,7 +105152,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
