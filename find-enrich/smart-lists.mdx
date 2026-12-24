@@ -183,6 +183,7 @@ Lookup columns pull in live status from elsewhere in the platform:
 - **Sequence Status** — shows where each contact stands in your sequences
 - **Agent Conversations** — shows agent chat activity tied to each row
 - **List Lookup** — shows a column from another list
+- **Formula** — works a value out from the row's other columns
 
 ### Showing a Column From Another List
 
@@ -197,6 +198,33 @@ Use **List Lookup** when two lists describe the same people or companies, such a
 Capital letters, extra spaces and the `https://www.` part of a web address are ignored when matching. If several rows match, the oldest one with a value is used. The value is read live, so it changes when the other list does, and you can use it in run conditions, such as "Plan equals Priority".
 
 Everyone who can open this list sees the values, even if they cannot open the other list.
+
+### Formulas
+
+A **Formula** column works a value out from the other columns, like a spreadsheet. It is always up to date and uses no credits.
+
+1. Click **Actions** and choose **Formula**
+2. Name the column and write the formula. **Column** and **Function** insert what you need
+3. Check the preview for your newest rows, then click **Add**
+
+Write columns as `{{Column Name}}` and text in double quotes. Some examples:
+
+| Formula | Result |
+|---------|--------|
+| `{{Hours}} * {{Rate}}` | 570 |
+| `IF({{Employees}} > 50, "Enterprise", "Small")` | Enterprise |
+| `PROPER({{First Name}} & " " & {{Last Name}})` | Maria Lopez |
+| `DOMAIN({{Email}})` | acme.com |
+| `COALESCE({{Work Email}}, {{Personal Email}})` | The first one that is filled in |
+| `DAYS(TODAY(), {{Last Contacted}})` | 14 |
+
+Amounts such as `$1,200` and `15%` are read as numbers. If a value is empty, a sum or product with it is empty too. A formula can use another formula or a List Lookup, and you can use its result in run conditions and variables. Formula columns cannot be sorted or filtered.
+
+### Keeping Results Fresh
+
+Some actions can run again on rows they already ran on. Open the action and set **Run again** to every day, week or month, with **Auto-Run** on. Each run costs the same as the first.
+
+**Run again** is available for Research Agent, AI text and scoring, HTTP Request, Decision, Lead Qualification, CRM Lookup, Sync to CRM and System Match. Actions that would send or add something twice, such as notifications and sequences, do not have it.
 
 ### Watching for Signals
 
