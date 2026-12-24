@@ -153,6 +153,7 @@ Smart Lists do far more than store data. **Actions** run automatically on each r
 | **Enrichment Waterfall** | Find emails, profile details, and optionally phone numbers for each row, matched by email, phone, LinkedIn URL, or full name with company. Uses data credits |
 | **Find Leads at Company** | Find people at each row's company by seniority, department, or job title. One match can fill in the row; you can review all matches from the cell and choose which to use or add to a list. Uses data credits |
 | **CRM Lookup** | Check whether a row already exists in your connected CRM |
+| **Signal** | Watch each row for a job change, new hires, open roles or funding. Uses data credits |
 
 ### AI Actions
 
@@ -196,6 +197,28 @@ Use **List Lookup** when two lists describe the same people or companies, such a
 Capital letters, extra spaces and the `https://www.` part of a web address are ignored when matching. If several rows match, the oldest one with a value is used. The value is read live, so it changes when the other list does, and you can use it in run conditions, such as "Plan equals Priority".
 
 Everyone who can open this list sees the values, even if they cannot open the other list.
+
+### Watching for Signals
+
+A **Signal** column checks each row every day, week or month and tells you when something changes.
+
+| Signal | Finds | The row needs |
+|--------|-------|---------------|
+| **Job change** | The person moves to another company or gets a new title | A LinkedIn URL or email |
+| **New hires** | People who joined the company in the last 90 days, by job title if you like | A website |
+| **Open roles** | New job postings, by job title if you like | A website |
+| **Funding** | News of a new funding round | A company name |
+
+1. Click **Actions** and choose **Signal**
+2. Pick what to watch for and how often to check
+3. Leave **Auto-Run** on, so new rows are watched and checks repeat
+4. Save. For rows already in the list, choose **Run Action** on the column once
+
+A cell with a bell found a signal. Click it to see what was found, when, and a link to the source. The signal stays until a newer one replaces it. For a job change, the first check only notes the person's current job.
+
+**Act on a signal:** add another action, such as **Send Notification** or **Sequence Action**, turn on Auto-Run, and set its run condition to the Signal column with **Found a signal**. It runs again for each new signal.
+
+A check uses 1 data credit per row, only when it finds data.
 
 ### Saving an API Response to Columns
 
