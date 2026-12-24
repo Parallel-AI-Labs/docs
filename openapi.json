@@ -4644,7 +4644,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -4652,7 +4652,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -9645,7 +9645,7 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
@@ -9763,7 +9763,7 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
@@ -10940,7 +10940,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -10948,7 +10948,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11046,7 +11046,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11054,7 +11054,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11182,7 +11182,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11190,7 +11190,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11241,7 +11241,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11249,7 +11249,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25503,7 +25503,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25511,7 +25511,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30463,7 +30463,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30471,7 +30471,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30869,7 +30869,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30877,7 +30877,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30945,7 +30945,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30953,7 +30953,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33799,7 +33799,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33807,7 +33807,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41098,7 +41098,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -41106,7 +41106,7 @@
             }
           },
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42409,7 +42409,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42417,7 +42417,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42530,7 +42530,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42538,7 +42538,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54686,7 +54686,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -54694,7 +54694,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55290,7 +55290,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55298,7 +55298,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55398,7 +55398,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55406,7 +55406,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63389,7 +63389,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63397,7 +63397,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63492,7 +63492,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63500,7 +63500,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -83487,89 +83487,12 @@
       }
     },
     "/api/v0/seo/keywords/research": {
-      "get": {
+      "post": {
         "tags": [
           "SEO"
         ],
         "operationId": "seo_researchKeywordsRoute",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID"
-            },
-            "description": "Company ID"
-          },
-          {
-            "name": "keyword",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Seed keyword to research. The lookup expands this into related terms automatically."
-            },
-            "description": "Seed keyword to research. The lookup expands this into related terms automatically."
-          },
-          {
-            "name": "country",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Two-letter country code. Defaults to \"us\"."
-            },
-            "description": "Two-letter country code. Defaults to \"us\"."
-          },
-          {
-            "name": "language",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Two-letter language code. Defaults to \"en\"."
-            },
-            "description": "Two-letter language code. Defaults to \"en\"."
-          },
-          {
-            "name": "includeSerp",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "description": "Also return the top organic results for the seed keyword"
-            },
-            "description": "Also return the top organic results for the seed keyword"
-          },
-          {
-            "name": "refresh",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "description": "Bypass the cache and re-purchase. Costs credits - leave false unless the data is known to be stale."
-            },
-            "description": "Bypass the cache and re-purchase. Costs credits - leave false unless the data is known to be stale."
-          },
-          {
-            "name": "sortBy",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Sort field. One of: volume, cpc, competition, keyword. Defaults to volume.",
-              "enum": [
-                "volume",
-                "cpc",
-                "competition",
-                "keyword"
-              ]
-            },
-            "description": "Sort field. One of: volume, cpc, competition, keyword. Defaults to volume."
-          }
-        ],
+        "parameters": [],
         "responses": {
           "400": {
             "description": "Keyword required",
@@ -83728,57 +83651,68 @@
           }
         },
         "summary": "Research search demand for a keyword.",
-        "description": "Expands the seed keyword into related terms and returns volume, CPC and\ncompetition for each. Answers from cache when it can; only purchases the\nterms that are missing, and reports whether anything was bought."
+        "description": "Expands the seed keyword into related terms and returns volume, CPC and\ncompetition for each. Answers from cache when it can; only purchases the\nterms that are missing, and reports whether anything was bought.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "keyword": {
+                    "type": "string",
+                    "description": "Seed keyword to research. The lookup expands this into related terms automatically."
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Two-letter country code. Defaults to \"us\"."
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Two-letter language code. Defaults to \"en\"."
+                  },
+                  "includeSerp": {
+                    "type": "boolean",
+                    "description": "Also return the top organic results for the seed keyword"
+                  },
+                  "refresh": {
+                    "type": "boolean",
+                    "description": "Bypass the cache and re-purchase. Costs credits - leave false unless the data is known to be stale."
+                  },
+                  "sortBy": {
+                    "type": "string",
+                    "description": "Sort field. One of: volume, cpc, competition, keyword. Defaults to volume.",
+                    "enum": [
+                      "volume",
+                      "cpc",
+                      "competition",
+                      "keyword"
+                    ]
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "keyword"
+                ],
+                "description": "Look up search demand for a keyword and the terms around it"
+              }
+            }
+          },
+          "description": "Keyword to research"
+        }
       }
     },
     "/api/v0/seo/domain/overview": {
-      "get": {
+      "post": {
         "tags": [
           "SEO"
         ],
         "operationId": "seo_domainOverviewRoute",
-        "parameters": [
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID"
-            },
-            "description": "Company ID"
-          },
-          {
-            "name": "domain",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Domain to look up, e.g. \"example.com\". Scheme and www are stripped automatically."
-            },
-            "description": "Domain to look up, e.g. \"example.com\". Scheme and www are stripped automatically."
-          },
-          {
-            "name": "refresh",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "description": "Bypass the cache and re-purchase. Costs credits."
-            },
-            "description": "Bypass the cache and re-purchase. Costs credits."
-          },
-          {
-            "name": "cacheOnly",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean",
-              "description": "Return only cached data and never purchase. A miss comes back with found=false, cached=false."
-            },
-            "description": "Return only cached data and never purchase. A miss comes back with found=false, cached=false."
-          }
-        ],
+        "parameters": [],
         "responses": {
           "400": {
             "description": "Domain required",
@@ -83876,7 +83810,41 @@
           }
         },
         "summary": "Look up authority and traffic for a domain.",
-        "description": "Returns domain rating, estimated monthly organic traffic, total backlinks\nand referring domain count. Served from cache when available."
+        "description": "Returns domain rating, estimated monthly organic traffic, total backlinks\nand referring domain count. Served from cache when available.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Domain to look up, e.g. \"example.com\". Scheme and www are stripped automatically."
+                  },
+                  "refresh": {
+                    "type": "boolean",
+                    "description": "Bypass the cache and re-purchase. Costs credits."
+                  },
+                  "cacheOnly": {
+                    "type": "boolean",
+                    "description": "Return only cached data and never purchase. A miss comes back with found=false, cached=false."
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "domain"
+                ],
+                "description": "Look up authority and traffic for a domain"
+              }
+            }
+          },
+          "description": "Domain to look up"
+        }
       }
     },
     "/api/v0/seo/domain/history": {
@@ -88668,7 +88636,28 @@
           "SEO"
         ],
         "operationId": "seo_searchConsoleConnectionsRoute",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Flags which connection's site covers this domain"
+            },
+            "description": "Flags which connection's site covers this domain"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful response"
@@ -88690,8 +88679,64 @@
             "description": "Successful response"
           }
         },
-        "summary": "Queries a site already ranks for in Google Search Console, tagged for",
-        "description": "seeding a monitored website's keywords and AEO prompts: which are questions\n(prompts), branded, in striking distance, or already listed.\n\nBody: {integrationId, domain, days?, trackedKeywords?, trackedPrompts?,\nbrandNames?} -- the lists are whatever the project form currently holds.\nFree -- reads the company's Search Console connection."
+        "summary": "List the searches a site already ranks for in Google Search Console.",
+        "description": "Each one is tagged as a question, branded, in striking distance or already\ntracked, to help pick keywords and prompts for a monitored website. Reads\nthe company's Search Console connection; saves nothing and is free.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "integrationId": {
+                    "type": "string",
+                    "description": "Search Console connection ID, from the connections list"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Domain to read, e.g. \"example.com\""
+                  },
+                  "days": {
+                    "type": "integer",
+                    "description": "How many days of searches to read"
+                  },
+                  "trackedKeywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Keywords already tracked, to mark them"
+                  },
+                  "trackedPrompts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Prompts already tracked, to mark them"
+                  },
+                  "brandNames": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Brand names, to mark branded searches"
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "integrationId",
+                  "domain"
+                ],
+                "description": "Search Console connection and domain to read"
+              }
+            }
+          },
+          "description": "Connection and domain to read"
+        }
       }
     },
     "/api/v0/seo/projects/{projectId}/pause": {
@@ -90490,7 +90535,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90498,7 +90543,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90648,7 +90693,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -90656,7 +90701,7 @@
             }
           },
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95050,7 +95095,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -95058,7 +95103,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98592,7 +98637,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98600,7 +98645,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99408,7 +99453,7 @@
         "operationId": "app_builder_revertAppRevision",
         "parameters": [
           {
-            "name": "revisionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99416,7 +99461,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "revisionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101788,7 +101833,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -101796,7 +101841,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104789,92 +104834,6 @@
       }
     },
     "/api/v0/websites/entries/{entryId}": {
-      "get": {
-        "tags": [
-          "Websites"
-        ],
-        "operationId": "website_builder_getWebsiteEntry",
-        "parameters": [
-          {
-            "name": "entryId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "companyId",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Company ID that owns the website"
-            },
-            "description": "Company ID that owns the website"
-          }
-        ],
-        "responses": {
-          "400": {
-            "description": "companyId missing",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid credentials",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "No company access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Entry not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "The entry, with its body",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {},
-                  "description": "The entry: id, collectionId, slug, title, body, status and SEO fields"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Read a CMS entry",
-        "description": "Returns one entry with its markdown body. Read it before an update that\nchanges the body, since an update replaces the whole body.",
-        "x-listed-name": "site_builder_apiGetWebsiteEntry",
-        "x-replaces": [
-          "site_builder_apiGetWebsiteEntry"
-        ]
-      },
       "patch": {
         "tags": [
           "Websites"
