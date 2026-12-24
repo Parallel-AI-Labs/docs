@@ -181,6 +181,32 @@ Lookup columns pull in live status from elsewhere in the platform:
 
 - **Sequence Status** — shows where each contact stands in your sequences
 - **Agent Conversations** — shows agent chat activity tied to each row
+- **List Lookup** — shows a column from another list
+
+### Showing a Column From Another List
+
+Use **List Lookup** when two lists describe the same people or companies, such as a lead list and a list of contracts.
+
+1. Click **Actions** and choose **List Lookup**
+2. Under **Look in**, pick the other list
+3. Pick the column in this list and the column there that hold the same value, such as email or website
+4. Pick the column to show, and name it
+5. Click **Add**
+
+Capital letters, extra spaces and the `https://www.` part of a web address are ignored when matching. If several rows match, the oldest one with a value is used. The value is read live, so it changes when the other list does, and you can use it in run conditions, such as "Plan equals Priority".
+
+Everyone who can open this list sees the values, even if they cannot open the other list.
+
+### Saving an API Response to Columns
+
+An **HTTP Request** action can fill in columns from the JSON it gets back.
+
+1. Set up the request
+2. Under **Save Response to Columns**, click **Test**. This sends one real request using your newest row and saves nothing
+3. Pick a response field, then the column to save it in. Type a new name to create a column
+4. Save the action and run it
+
+A field that is missing from a response leaves the cell as it was.
 
 > The exact set of actions you see depends on your plan and which integrations you've connected.
 
@@ -247,10 +273,10 @@ To stop contacting people, use the same action with **Remove from sequence** or 
 
 ### Seeing What a List Is Connected To
 
-Open a list and switch from **Table** to **Graph**. The left side shows what adds rows to the list, such as forms, landing pages, agents, LinkedIn signals, sequences and other lists. The right side shows where its rows go, such as sequences, campaigns, other lists, your CRM and notifications.
+Open a list, click **Display** and choose **Graph**. The left side shows what adds rows to the list, such as forms, landing pages, agents, LinkedIn signals, sequences and other lists. The right side shows where its rows go, such as sequences, campaigns, other lists, your CRM and notifications.
 
 - A solid line runs on its own. A dashed line does not: it is run by hand, paused, still a draft or finished.
-- Click an item to open it. Clicking another list shows that list's graph.
+- Click an item to open it. Clicking another list moves the graph to that list. The back arrow returns to the previous one.
 - Something marked **Deleted** no longer exists, so change or remove the action that points to it.
 
 ### Enriching Before You Reach Out
