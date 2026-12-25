@@ -150,11 +150,14 @@ precedence over a separately supplied `poll` field.
 | **Draft** | Created but not sending — edit freely |
 | **Scheduled** | Queued for a future send |
 | **Sending** | Actively going out (paced automatically) |
+| **Paused** | Ran out of credits partway. Add credits within 3 days and it continues by itself; after that, choose **Resume** |
 | **Sent** | Completed — recipients and metrics are locked |
 | **Failed** | A send error occurred — you can fix and retry |
-| **Cancelled** | A scheduled send was cancelled — edit and reschedule |
+| **Cancelled** | A scheduled send was cancelled, or a paused one was stopped — edit and send again |
 
 Sends are paced automatically so your campaign goes out at a steady rate rather than all at once. Recipients are captured from the list when sending begins, so later changes to the list don't affect a campaign already in flight.
+
+The campaign's owner gets a notification when it starts sending, finishes, pauses, or fails, with an email too if their email notifications are on. A paused campaign that continues only goes to the people who haven't received it yet.
 
 ## Tracking Performance
 
