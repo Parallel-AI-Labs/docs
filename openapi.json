@@ -2229,6 +2229,10 @@
                     "description": "Whose folder path is, when a teammate shares one at the same path as yours: ownerUid of the shared folder's entry in listFiles (default: your own folder first)",
                     "default": null
                   },
+                  "semanticIndex": {
+                    "type": "boolean",
+                    "description": "Index for semantic search: whether it can be found by meaning. true or false, or null to follow the folder it is in. Turning it on uses credits, once per file. Images, video and other files without text have none"
+                  },
                   "companyId": {
                     "type": "string",
                     "description": "Company ID"
@@ -2555,6 +2559,303 @@
       }
     },
     "/api/v0/documents/folders/{folderId}": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "operationId": "documents_getFolder",
+        "parameters": [
+          {
+            "name": "folderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID."
+            },
+            "description": "Company ID."
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not the owner or an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Folder not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The folder and its settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Folder ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Folder name"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "The folder it is in"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "uid": {
+                      "type": "string",
+                      "description": "The owner's user ID"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "What the folder is for"
+                    },
+                    "semanticIndex": {
+                      "type": "boolean",
+                      "description": "Index for semantic search: whether it can be found by meaning. true or false, or null to follow the folder it is in. Turning it on uses credits, once per file. Images, video and other files without text have none"
+                    },
+                    "indexStatus": {
+                      "type": "string",
+                      "description": "Whether it is indexed for semantic search; of a folder, what the files in it follow. Not sent for files without text",
+                      "enum": [
+                        "indexed",
+                        "indexing",
+                        "notIndexed"
+                      ]
+                    },
+                    "can": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "edit",
+                          "add",
+                          "rename",
+                          "settings",
+                          "editTags",
+                          "move",
+                          "moveOut",
+                          "copy",
+                          "share",
+                          "shareOutside",
+                          "transfer",
+                          "delete",
+                          "restore"
+                        ]
+                      },
+                      "description": "What you may do with it. move keeps it in its owner's folders, moveOut takes it to another owner's or your own"
+                    },
+                    "displayPath": {
+                      "type": "string",
+                      "description": "The folder it is in, to show: in a teammate's shared folder it starts at that folder. Send path, not this, to other actions"
+                    }
+                  },
+                  "description": "A folder and its settings"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a folder's description and index setting. Only its owner and admins can."
+      },
+      "put": {
+        "tags": [
+          "Documents"
+        ],
+        "operationId": "documents_updateFolder",
+        "parameters": [
+          {
+            "name": "folderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request or not enough credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not the owner or an admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Folder not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The folder and its settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Folder ID"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Folder name"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "The folder it is in"
+                    },
+                    "companyId": {
+                      "type": "string",
+                      "description": "Company ID"
+                    },
+                    "uid": {
+                      "type": "string",
+                      "description": "The owner's user ID"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "What the folder is for"
+                    },
+                    "semanticIndex": {
+                      "type": "boolean",
+                      "description": "Index for semantic search: whether it can be found by meaning. true or false, or null to follow the folder it is in. Turning it on uses credits, once per file. Images, video and other files without text have none"
+                    },
+                    "indexStatus": {
+                      "type": "string",
+                      "description": "Whether it is indexed for semantic search; of a folder, what the files in it follow. Not sent for files without text",
+                      "enum": [
+                        "indexed",
+                        "indexing",
+                        "notIndexed"
+                      ]
+                    },
+                    "can": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "edit",
+                          "add",
+                          "rename",
+                          "settings",
+                          "editTags",
+                          "move",
+                          "moveOut",
+                          "copy",
+                          "share",
+                          "shareOutside",
+                          "transfer",
+                          "delete",
+                          "restore"
+                        ]
+                      },
+                      "description": "What you may do with it. move keeps it in its owner's folders, moveOut takes it to another owner's or your own"
+                    },
+                    "displayPath": {
+                      "type": "string",
+                      "description": "The folder it is in, to show: in a teammate's shared folder it starts at that folder. Send path, not this, to other actions"
+                    }
+                  },
+                  "description": "A folder and its settings"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change a folder's description or index setting.",
+        "description": "semanticIndex applies to every file in the folder that has no setting of its own.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID (default: from the API key)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "What the folder is for"
+                  },
+                  "semanticIndex": {
+                    "type": "boolean",
+                    "description": "Index for semantic search: whether it can be found by meaning. true or false, or null to follow the folder it is in. Turning it on uses credits, once per file. Images, video and other files without text have none"
+                  }
+                },
+                "description": "What to change; anything not sent stays as it is"
+              }
+            }
+          },
+          "description": "The settings to change"
+        }
+      },
       "delete": {
         "tags": [
           "Documents"
@@ -2648,7 +2949,7 @@
           }
         },
         "summary": "Delete a folder and everything in it.",
-        "description": "Send delete=true to delete; the files inside go to recently deleted,\nwhere restoreFile brings them back. Without delete=true nothing changes:\nthe answer lists what would be deleted, to check first."
+        "description": "Send delete=true to delete; the folder goes to recently deleted, where\nrestoreFile brings it back with what is in it. Without delete=true nothing changes:\nthe answer lists what would be deleted, to check first."
       }
     },
     "/api/v0/documents/folders/{folderId}/tags": {
@@ -2906,12 +3207,15 @@
                               "type": "string",
                               "enum": [
                                 "edit",
+                                "add",
                                 "rename",
+                                "settings",
                                 "editTags",
                                 "move",
                                 "moveOut",
                                 "copy",
                                 "share",
+                                "shareOutside",
                                 "transfer",
                                 "delete",
                                 "restore"
@@ -3009,7 +3313,8 @@
             "description": "List of recently deleted documents"
           }
         },
-        "summary": "List files deleted in the last few days that you can restore.",
+        "summary": "List files and folders deleted in the last few days that you can restore.",
+        "description": "What was deleted with a folder in this list is not listed by itself: it comes back with the folder.",
         "x-replaces": [
           "documents_getRecentlyDeleted"
         ]
@@ -3100,7 +3405,7 @@
             }
           }
         },
-        "summary": "Restore a deleted file.",
+        "summary": "Restore a deleted file, or a folder with what was deleted with it.",
         "x-replaces": [
           "documents_restoreDocument"
         ]
@@ -3622,6 +3927,10 @@
                     "description": "Text type, e.g. .md (default: from the name, else .txt)",
                     "default": null
                   },
+                  "semanticIndex": {
+                    "type": "boolean",
+                    "description": "Index for semantic search: whether it can be found by meaning. true or false, or null to follow the folder it is in. Turning it on uses credits, once per file. Images, video and other files without text have none"
+                  },
                   "path": {
                     "type": "string",
                     "description": "Folder path to create it in (default: /)",
@@ -3737,7 +4046,7 @@
             }
           }
         },
-        "summary": "Change a file: edit its text, replace its contents, rename or retag it.",
+        "summary": "Change a file: edit its text, replace its contents, rename or retag it, or turn its indexing on or off.",
         "description": "For a page send edits (find and replace) instead of the whole text. For\nany file, upload: true returns an uploadUrl to send new contents to from\nyour shell (curl -T). Send baseUpdated from your read so a newer save by\nsomeone else is never overwritten. CompanyId is derived from the API key.",
         "x-replaces": [
           "documents_updateDocument"
@@ -3787,6 +4096,10 @@
                   "baseUpdated": {
                     "type": "number",
                     "description": "The document's updated value from when you read it. If someone saved it since, nothing is saved and the answer is 409"
+                  },
+                  "semanticIndex": {
+                    "type": "boolean",
+                    "description": "Index for semantic search: whether it can be found by meaning. true or false, or null to follow the folder it is in. Turning it on uses credits, once per file. Images, video and other files without text have none"
                   },
                   "name": {
                     "type": "string",
@@ -4204,7 +4517,7 @@
         "operationId": "documents_getFileVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4212,7 +4525,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11004,7 +11317,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11012,7 +11325,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11110,7 +11423,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11118,7 +11431,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11246,7 +11559,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11254,7 +11567,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11305,7 +11618,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11313,7 +11626,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16634,7 +16947,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -16642,7 +16955,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -16769,7 +17082,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -16777,7 +17090,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21832,7 +22145,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21840,7 +22153,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21902,7 +22215,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21910,7 +22223,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25801,7 +26114,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25809,7 +26122,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25907,7 +26220,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -25915,7 +26228,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26035,7 +26348,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26043,7 +26356,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26372,7 +26685,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26380,7 +26693,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30294,7 +30607,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30302,7 +30615,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30582,7 +30895,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30590,7 +30903,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31332,7 +31645,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31340,7 +31653,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31738,7 +32051,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31746,7 +32059,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31814,7 +32127,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31822,7 +32135,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32614,7 +32927,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32622,7 +32935,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32721,7 +33034,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32729,7 +33042,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34510,7 +34823,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34518,7 +34831,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34582,7 +34895,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34590,7 +34903,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34668,7 +34981,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34676,7 +34989,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35748,7 +36061,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35756,7 +36069,7 @@
             }
           },
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37342,7 +37655,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37350,7 +37663,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37498,7 +37811,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37506,7 +37819,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -41815,7 +42128,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41823,7 +42136,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41883,7 +42196,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41891,7 +42204,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -41967,7 +42280,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -41975,7 +42288,7 @@
             }
           },
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55555,7 +55868,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -55563,7 +55876,7 @@
             }
           },
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -64598,7 +64911,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -64606,7 +64919,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -64701,7 +65014,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -64709,7 +65022,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -73292,7 +73605,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73300,7 +73613,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73339,7 +73652,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73347,7 +73660,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73425,7 +73738,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73433,7 +73746,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73474,7 +73787,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -73482,7 +73795,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -91744,7 +92057,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91752,7 +92065,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91902,7 +92215,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -91910,7 +92223,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94091,7 +94404,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94099,7 +94412,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96304,7 +96617,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96312,7 +96625,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96879,7 +97192,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96887,7 +97200,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96946,7 +97259,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96954,7 +97267,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97042,7 +97355,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97050,7 +97363,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97111,7 +97424,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97119,7 +97432,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103677,7 +103990,7 @@
         "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103685,7 +103998,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103761,7 +104074,7 @@
         "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103769,7 +104082,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103892,7 +104205,7 @@
         "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103900,7 +104213,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
