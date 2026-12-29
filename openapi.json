@@ -40,7 +40,7 @@
     },
     {
       "name": "CRM",
-      "description": "The CRM: people (one resolved profile per person, merged across sequences, lists, conversations and campaigns, with their activity timeline), accounts, deals on pipelines, notes and tasks. Every CRM tool starts with crm_."
+      "description": "The CRM: people (one resolved profile per person, merged across sequences, lists, conversations and campaigns, with their activity timeline), accounts, deals on pipelines, notes and tasks. Those tools start with crm_. Also booking pages (public links where people book a meeting with the team, on working hours and connected Google or Outlook calendars) and the meetings booked on them: those tools start with booking_."
     },
     {
       "name": "Canvas",
@@ -5130,7 +5130,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -5138,7 +5138,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -9135,7 +9135,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9143,7 +9143,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9278,7 +9278,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9286,7 +9286,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9451,7 +9451,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9459,7 +9459,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10358,7 +10358,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10366,7 +10366,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10476,7 +10476,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10484,7 +10484,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10596,7 +10596,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10604,7 +10604,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10751,7 +10751,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10759,7 +10759,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -11646,7 +11646,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11654,7 +11654,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11752,7 +11752,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11760,7 +11760,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11888,7 +11888,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11896,7 +11896,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11947,7 +11947,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11955,7 +11955,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21202,6 +21202,10 @@
                       "type": "string",
                       "description": "Smart list ID"
                     },
+                    "bookingPageId": {
+                      "type": "string",
+                      "description": "Booking page the agent books meetings on"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -21292,6 +21296,10 @@
                   "contactListId": {
                     "type": "string",
                     "description": "Smart list ID for contact collection"
+                  },
+                  "bookingPageId": {
+                    "type": "string",
+                    "description": "Booking page (booking_listBookingPages) the agent offers open times from and books meetings on, on every channel. Null turns booking off"
                   },
                   "aiContactCaptureEnabled": {
                     "type": "boolean",
@@ -21462,6 +21470,10 @@
                           "contactListId": {
                             "type": "string",
                             "description": "Smart list ID"
+                          },
+                          "bookingPageId": {
+                            "type": "string",
+                            "description": "Booking page the agent books meetings on"
                           },
                           "aiContactCaptureEnabled": {
                             "type": "boolean",
@@ -21634,6 +21646,10 @@
                       "type": "string",
                       "description": "Smart list ID"
                     },
+                    "bookingPageId": {
+                      "type": "string",
+                      "description": "Booking page the agent books meetings on"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -21796,6 +21812,10 @@
                       "type": "string",
                       "description": "Smart list ID"
                     },
+                    "bookingPageId": {
+                      "type": "string",
+                      "description": "Booking page the agent books meetings on"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -21886,6 +21906,10 @@
                   "contactListId": {
                     "type": "string",
                     "description": "Smart list ID for contact collection"
+                  },
+                  "bookingPageId": {
+                    "type": "string",
+                    "description": "Booking page (booking_listBookingPages) the agent offers open times from and books meetings on, on every channel. Null turns booking off"
                   },
                   "aiContactCaptureEnabled": {
                     "type": "boolean",
@@ -22203,6 +22227,10 @@
                     "contactListId": {
                       "type": "string",
                       "description": "Smart list ID"
+                    },
+                    "bookingPageId": {
+                      "type": "string",
+                      "description": "Booking page the agent books meetings on"
                     },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
@@ -26473,7 +26501,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26481,7 +26509,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26579,7 +26607,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26587,7 +26615,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26707,7 +26735,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26715,7 +26743,7 @@
             }
           },
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27044,7 +27072,7 @@
         "operationId": "lists_getRowHistory",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27052,7 +27080,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31754,7 +31782,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31762,7 +31790,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32042,7 +32070,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32050,7 +32078,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34074,7 +34102,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34082,7 +34110,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34181,7 +34209,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34189,7 +34217,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35970,7 +35998,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35978,7 +36006,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36042,7 +36070,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36050,7 +36078,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36128,7 +36156,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36136,7 +36164,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42025,6 +42053,709 @@
         "summary": "The contract as a PDF: signed fields filled in, plus a signing certificate with the audit trail."
       }
     },
+    "/api/v0/booking/pages": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_listBookingPages",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text in the page name"
+            },
+            "description": "Text in the page name"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "List booking pages with their public links."
+      },
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_createBookingPage",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Create a booking page. Its url is public straight away.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "What the meeting is, e.g. \"Intro call\""
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Shown to visitors above the times"
+                  },
+                  "durationMinutes": {
+                    "type": "integer",
+                    "description": "Length: one of 15, 20, 30, 45, 60, 90, 120. Default 30"
+                  },
+                  "bufferMinutes": {
+                    "type": "integer",
+                    "description": "Free time between meetings: one of 0, 5, 10, 15, 30, 60"
+                  },
+                  "locationType": {
+                    "type": "string",
+                    "description": "One of video, phone, custom. video adds a Google Meet or Teams link from the team member's connected calendar"
+                  },
+                  "locationText": {
+                    "type": "string",
+                    "description": "The address or instructions, for locationType custom"
+                  },
+                  "hours": {
+                    "type": "object",
+                    "description": "Working hours: {timezone: IANA name, monday..sunday: {enabled, startTime: \"09:00\", endTime: \"17:00\", moreBlocks: [{startTime, endTime}]}, skipHolidays, holidayCountry}. Default weekdays 9 to 5"
+                  },
+                  "rules": {
+                    "type": "object",
+                    "description": "Availability rules: {minNoticeHours (default 4), maxDaysAhead (default 60), dailyLimit (meetings per team member per day, or null), dates: [{date: \"2027-01-31\", blocks: [{startTime, endTime}]}]}. A special date replaces that day's hours; empty blocks closes it"
+                  },
+                  "design": {
+                    "type": "object",
+                    "description": "The look: {layout: cover|split|minimal, accentColor, backgroundColor, textColor, fontFamily, corners: round|soft|square, logoUrl, coverUrl, hidePhotos, hideBusinessName, buttonText}. Send all of it; whatever is left out follows the brand kit"
+                  },
+                  "questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Questions for guests: [{id, label, type: text|paragraph|select|checkbox, required, options (for select)}]"
+                  },
+                  "confirmationMessage": {
+                    "type": "string",
+                    "description": "Shown to guests once they are booked"
+                  },
+                  "redirectUrl": {
+                    "type": "string",
+                    "description": "https page to send guests to once booked, instead of the confirmation"
+                  },
+                  "hostUids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "User ids of the team members who take these meetings (company_users_getCompanyUsers). With several, each booking goes to the free person with the fewest upcoming ones. Default: you"
+                  },
+                  "calendar": {
+                    "type": "object",
+                    "description": "The calendar your own bookings go on, from listMyCalendars: {integrationId, calendarId, name}. Null uses your main calendar"
+                  },
+                  "remindersEnabled": {
+                    "type": "boolean",
+                    "description": "Email guests 24 hours and 1 hour before"
+                  },
+                  "textRemindersEnabled": {
+                    "type": "boolean",
+                    "description": "Also text guests who left a phone number 1 hour before, when a company number can text"
+                  },
+                  "isActive": {
+                    "type": "boolean",
+                    "description": "False pauses the page: its link stops taking bookings"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "A booking page. When creating, only name is needed."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/booking/pages/{pageId}": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_getBookingPage",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Get a booking page."
+      },
+      "patch": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_updateBookingPage",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Change a booking page. Only the fields sent change; the link stays the same.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "What the meeting is, e.g. \"Intro call\""
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Shown to visitors above the times"
+                  },
+                  "durationMinutes": {
+                    "type": "integer",
+                    "description": "Length: one of 15, 20, 30, 45, 60, 90, 120. Default 30"
+                  },
+                  "bufferMinutes": {
+                    "type": "integer",
+                    "description": "Free time between meetings: one of 0, 5, 10, 15, 30, 60"
+                  },
+                  "locationType": {
+                    "type": "string",
+                    "description": "One of video, phone, custom. video adds a Google Meet or Teams link from the team member's connected calendar"
+                  },
+                  "locationText": {
+                    "type": "string",
+                    "description": "The address or instructions, for locationType custom"
+                  },
+                  "hours": {
+                    "type": "object",
+                    "description": "Working hours: {timezone: IANA name, monday..sunday: {enabled, startTime: \"09:00\", endTime: \"17:00\", moreBlocks: [{startTime, endTime}]}, skipHolidays, holidayCountry}. Default weekdays 9 to 5"
+                  },
+                  "rules": {
+                    "type": "object",
+                    "description": "Availability rules: {minNoticeHours (default 4), maxDaysAhead (default 60), dailyLimit (meetings per team member per day, or null), dates: [{date: \"2027-01-31\", blocks: [{startTime, endTime}]}]}. A special date replaces that day's hours; empty blocks closes it"
+                  },
+                  "design": {
+                    "type": "object",
+                    "description": "The look: {layout: cover|split|minimal, accentColor, backgroundColor, textColor, fontFamily, corners: round|soft|square, logoUrl, coverUrl, hidePhotos, hideBusinessName, buttonText}. Send all of it; whatever is left out follows the brand kit"
+                  },
+                  "questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Questions for guests: [{id, label, type: text|paragraph|select|checkbox, required, options (for select)}]"
+                  },
+                  "confirmationMessage": {
+                    "type": "string",
+                    "description": "Shown to guests once they are booked"
+                  },
+                  "redirectUrl": {
+                    "type": "string",
+                    "description": "https page to send guests to once booked, instead of the confirmation"
+                  },
+                  "hostUids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "User ids of the team members who take these meetings (company_users_getCompanyUsers). With several, each booking goes to the free person with the fewest upcoming ones. Default: you"
+                  },
+                  "calendar": {
+                    "type": "object",
+                    "description": "The calendar your own bookings go on, from listMyCalendars: {integrationId, calendarId, name}. Null uses your main calendar"
+                  },
+                  "remindersEnabled": {
+                    "type": "boolean",
+                    "description": "Email guests 24 hours and 1 hour before"
+                  },
+                  "textRemindersEnabled": {
+                    "type": "boolean",
+                    "description": "Also text guests who left a phone number 1 hour before, when a company number can text"
+                  },
+                  "isActive": {
+                    "type": "boolean",
+                    "description": "False pauses the page: its link stops taking bookings"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "A booking page. When creating, only name is needed."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_deleteBookingPage",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Delete a booking page. Its link stops working; meetings already booked stay."
+      }
+    },
+    "/api/v0/booking/calendars": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_listMyCalendars",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "List your own connected Google and Outlook calendars that bookings can go on."
+      }
+    },
+    "/api/v0/booking/pages/{pageId}/times": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_getBookingTimes",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "First day, YYYY-MM-DD"
+            },
+            "description": "First day, YYYY-MM-DD"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Last day, YYYY-MM-DD (at most 45 days later)"
+            },
+            "description": "Last day, YYYY-MM-DD (at most 45 days later)"
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "IANA time zone the days are in. Default: the page's"
+            },
+            "description": "IANA time zone the days are in. Default: the page's"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "The open start times on a booking page, in UTC."
+      }
+    },
+    "/api/v0/booking/pages/{pageId}/bookings": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_createBooking",
+        "parameters": [
+          {
+            "name": "pageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Book a meeting for a guest. They are emailed a confirmation with links to reschedule or cancel.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "One of the times getBookingTimes returned"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Guest name"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Guest email"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Guest phone. Required when the meeting is a phone call"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Anything the team member should know"
+                  },
+                  "answers": {
+                    "type": "object",
+                    "description": "Answers to the page's questions: {questionId: answer}"
+                  },
+                  "timeZone": {
+                    "type": "string",
+                    "description": "Guest's IANA time zone, for their emails"
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "start",
+                  "name",
+                  "email"
+                ],
+                "description": "A meeting to book for a guest. The guest gets a confirmation email."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/booking/bookings": {
+      "get": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_listBookings",
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Company ID"
+            },
+            "description": "Company ID"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Page number (1-indexed)"
+            },
+            "description": "Page number (1-indexed)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Items per page (max 100)"
+            },
+            "description": "Items per page (max 100)"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Text in the guest's name or email"
+            },
+            "description": "Text in the guest's name or email"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "One of upcoming, past, cancelled. Default upcoming"
+            },
+            "description": "One of upcoming, past, cancelled. Default upcoming"
+          },
+          {
+            "name": "hostUid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this team member's meetings"
+            },
+            "description": "Only this team member's meetings"
+          },
+          {
+            "name": "pageId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this booking page"
+            },
+            "description": "Only this booking page"
+          },
+          {
+            "name": "personId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this CRM person"
+            },
+            "description": "Only this CRM person"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "List booked meetings: upcoming (soonest first), past or cancelled."
+      }
+    },
+    "/api/v0/booking/bookings/{bookingId}/reschedule": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_rescheduleBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Move a meeting to another open time with the same team member.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "start": {
+                    "type": "string",
+                    "description": "One of the times getBookingTimes returned"
+                  }
+                },
+                "required": [
+                  "companyId",
+                  "start"
+                ],
+                "description": "A new time for a meeting. The guest is emailed."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/booking/bookings/{bookingId}/cancel": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_cancelBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Cancel a meeting and take it off the calendar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Why, for your own records"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Cancel a meeting. The guest is emailed."
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v0/inboxes": {
       "post": {
         "tags": [
@@ -43275,7 +44006,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -43283,7 +44014,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -43343,7 +44074,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -43351,7 +44082,7 @@
             }
           },
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -49393,7 +50124,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -49401,7 +50132,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66058,7 +66789,7 @@
         "operationId": "leads_getStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66066,7 +66797,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66161,7 +66892,7 @@
         "operationId": "leads_applyStagedLeads",
         "parameters": [
           {
-            "name": "listId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -66169,7 +66900,7 @@
             }
           },
           {
-            "name": "rowId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -74826,7 +75557,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -74834,7 +75565,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -74873,7 +75604,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -74881,7 +75612,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -74959,7 +75690,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -74967,7 +75698,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75008,7 +75739,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75016,7 +75747,7 @@
             }
           },
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -102196,7 +102927,7 @@
         "operationId": "app_builder_revertAppRevision",
         "parameters": [
           {
-            "name": "appId",
+            "name": "revisionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102204,7 +102935,7 @@
             }
           },
           {
-            "name": "revisionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104576,7 +105307,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104584,7 +105315,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105211,7 +105942,7 @@
         "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105219,7 +105950,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105295,7 +106026,7 @@
         "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105303,7 +106034,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105426,7 +106157,7 @@
         "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105434,7 +106165,7 @@
             }
           },
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
