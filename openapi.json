@@ -5130,7 +5130,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -5138,7 +5138,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11646,7 +11646,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11654,7 +11654,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11752,7 +11752,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11760,7 +11760,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11888,7 +11888,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11896,7 +11896,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11947,7 +11947,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11955,7 +11955,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22504,7 +22504,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22512,7 +22512,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22574,7 +22574,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22582,7 +22582,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27537,6 +27537,794 @@
         }
       }
     },
+    "/api/v0/lists/{listId}/queue/claim": {
+      "post": {
+        "tags": [
+          "Lists"
+        ],
+        "operationId": "lists_claimRows",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid value or unknown column",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "List not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The rows this caller now holds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "claims": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rowId": {
+                            "type": "string",
+                            "description": "The row id (UUID)"
+                          },
+                          "claimToken": {
+                            "type": "string",
+                            "description": "Proof of this claim. Needed to finish or extend it."
+                          },
+                          "leaseExpiresAt": {
+                            "type": "string",
+                            "description": "When the row goes back to the queue unless finished or extended (ISO 8601)"
+                          },
+                          "leaseSeconds": {
+                            "type": "integer",
+                            "description": "Seconds from this reply until then, for a caller without a clock"
+                          },
+                          "attempt": {
+                            "type": "integer",
+                            "description": "How many times the row has been claimed, this one included. After 5 it counts as failed instead of being handed out again."
+                          },
+                          "lastError": {
+                            "type": "string",
+                            "description": "The error the previous agent gave, or null"
+                          },
+                          "row": {
+                            "type": "object",
+                            "description": "The row: rowId, dateAdded and its column name to value pairs"
+                          }
+                        },
+                        "description": "A row this caller now holds"
+                      },
+                      "description": "Oldest first. Empty when no matching row is waiting."
+                    },
+                    "unfinished": {
+                      "type": "integer",
+                      "description": "Only when claims is empty: rows of the whole list, whatever the where, that another agent holds or that wait for a retry. 0 means no more work will come back."
+                    },
+                    "nextAvailableAt": {
+                      "type": "string",
+                      "description": "Only when claims is empty: when the first unfinished row can be claimed if nobody finishes it before (ISO 8601)"
+                    }
+                  },
+                  "description": "The claimed rows"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Claim the next rows of a list to work on, so that no other agent gets them.",
+        "description": "Use a list as a work queue shared by several agents: every row waits until\nan agent claims it, and two calls never return the same row. Work on the\nrows, then call finishRows with each claimToken. A row not finished before\nits lease ends goes back to the queue for another agent; call\nextendRowClaims when the work takes longer. Rows added to the list join the\nqueue by themselves.\n\nNo claims means nothing is waiting now. If unfinished is 0 the work is done;\notherwise those rows come back only if the agents holding them stop or retry.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "limit": {
+                    "type": "integer",
+                    "description": "Most rows to claim, 1 to 100. Default 1."
+                  },
+                  "leaseSeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the rows go back to the queue unless they are finished or extended. 30 to 86400, default 600."
+                  },
+                  "claimedBy": {
+                    "type": "string",
+                    "description": "A name for the agent, shown in the queue status. It does not affect who may finish the row: the claimToken does."
+                  },
+                  "where": {
+                    "type": "object",
+                    "properties": {
+                      "combinator": {
+                        "type": "string",
+                        "description": "How the top-level filters and groups combine: \"AND\" (all must match) or \"OR\" (any may match). Uppercase. Defaults to \"AND\"."
+                      },
+                      "filters": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "field": {
+                              "type": "string",
+                              "description": "The column NAME to test (exactly as it appears in the list headers / row keys \u2014 not the column id). Lookup and system columns (those starting with \"__\", plus \"dateAdded\") are not valid filter fields."
+                            },
+                            "operator": {
+                              "type": "string",
+                              "description": "Comparison operator. One of: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. String operators (contains/not_contains/starts_with/ends_with) require the cell to be a string. greater_than/less_than/\u2026or_equals compare numbers (\"$1,200\" is 1200) or dates (YYYY-MM-DD), and fail closed (no match) when a side is empty or is not one. For is_empty/is_not_empty the \"value\" is ignored."
+                            },
+                            "value": {
+                              "type": "string",
+                              "description": "The value to compare against. Usually a string; use a number for numeric operators. Omit (or use \"\") for is_empty / is_not_empty."
+                            }
+                          },
+                          "required": [
+                            "field",
+                            "operator"
+                          ],
+                          "description": "A single condition: compare one column's value against `value` using `operator`."
+                        },
+                        "description": "Top-level field comparisons."
+                      },
+                      "groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "combinator": {
+                              "type": "string",
+                              "description": "How this group's filters and sub-groups combine: \"AND\" (all must match) or \"OR\" (any may match). Uppercase. Defaults to \"AND\"."
+                            },
+                            "filters": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "field": {
+                                    "type": "string",
+                                    "description": "The column NAME to test (exactly as it appears in the list headers / row keys \u2014 not the column id). Lookup and system columns (those starting with \"__\", plus \"dateAdded\") are not valid filter fields."
+                                  },
+                                  "operator": {
+                                    "type": "string",
+                                    "description": "Comparison operator. One of: equals, not_equals, contains, not_contains, starts_with, ends_with, is_empty, is_not_empty, greater_than, less_than, greater_than_or_equals, less_than_or_equals. String operators (contains/not_contains/starts_with/ends_with) require the cell to be a string. greater_than/less_than/\u2026or_equals compare numbers (\"$1,200\" is 1200) or dates (YYYY-MM-DD), and fail closed (no match) when a side is empty or is not one. For is_empty/is_not_empty the \"value\" is ignored."
+                                  },
+                                  "value": {
+                                    "type": "string",
+                                    "description": "The value to compare against. Usually a string; use a number for numeric operators. Omit (or use \"\") for is_empty / is_not_empty."
+                                  }
+                                },
+                                "required": [
+                                  "field",
+                                  "operator"
+                                ],
+                                "description": "A single condition: compare one column's value against `value` using `operator`."
+                              },
+                              "description": "Field comparisons in this group."
+                            },
+                            "groups": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "Recursive reference (same schema)"
+                              },
+                              "description": "Further nested groups (same shape). Nesting is unlimited."
+                            }
+                          },
+                          "description": "A nested group of conditions combined by its own combinator. Groups let you mix AND and OR \u2014 e.g. outer AND with an inner OR group. Groups may themselves contain further groups."
+                        },
+                        "description": "Nested condition groups, for mixing AND and OR logic."
+                      }
+                    },
+                    "description": "Only claim rows that match this conditions tree ({combinator, filters, groups}). Filters may use any column name and \"rowId\". An unknown column name returns a 400. Omit to claim any row."
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the list. Required when authenticating with a personal access key (pak_\u2026) \u2014 the key is not tied to a specific company so the server cannot infer it. Required when authenticating with a company API key only if the key belongs to a user who has access to multiple companies; otherwise it defaults to the key's company. Optional for JWT (dashboard) auth \u2014 defaults to the user's active company."
+                  }
+                },
+                "description": "Claim the oldest waiting rows of a list. All fields are optional; an empty body claims one row.\n\nExample: claim up to 5 rows that have an email:\n{\"limit\": 5, \"leaseSeconds\": 900, \"claimedBy\": \"research-agent-2\", \"where\": {\"combinator\": \"AND\", \"filters\": [{\"field\": \"Email\", \"operator\": \"is_not_empty\", \"value\": \"\"}], \"groups\": []}}"
+              }
+            }
+          },
+          "description": "How many rows, for how long, and which"
+        }
+      }
+    },
+    "/api/v0/lists/{listId}/queue/finish": {
+      "post": {
+        "tags": [
+          "Lists"
+        ],
+        "operationId": "lists_finishRows",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid claim, outcome or column",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "List not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "One result per claim; check finished on each",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rowId": {
+                            "type": "string",
+                            "description": "The row id"
+                          },
+                          "finished": {
+                            "type": "boolean",
+                            "description": "False when the claim is no longer valid: nothing was saved for this row"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "The row's state now: completed, failed, or queued after a retry"
+                          },
+                          "error": {
+                            "type": "string",
+                            "description": "Why it was not finished"
+                          }
+                        },
+                        "description": "What happened to one claim"
+                      }
+                    }
+                  },
+                  "description": "One result per claim, in the order sent"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Finish rows claimed with claimRows: completed, failed, or back for a retry.",
+        "description": "Pass the results as values: they are saved on the row together with the\noutcome, and only if this claim still holds the row. Each claim gets its\nown result, so check finished on each. Sending the same call again is safe.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "claims": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "rowId": {
+                          "type": "string",
+                          "description": "The row id"
+                        },
+                        "claimToken": {
+                          "type": "string",
+                          "description": "The claimToken returned with it"
+                        },
+                        "outcome": {
+                          "type": "string",
+                          "description": "\"completed\": done. \"failed\": cannot be done, do not hand it out again. \"retry\": put it back in the queue for another try; after 5 attempts it becomes failed.",
+                          "enum": [
+                            "completed",
+                            "failed",
+                            "retry"
+                          ]
+                        },
+                        "values": {
+                          "type": "object",
+                          "description": "Column name to value, saved on the row together with the outcome, e.g. {\"Status\": \"Qualified\"}. Only data columns; an unknown name returns a 400."
+                        },
+                        "error": {
+                          "type": "string",
+                          "description": "What went wrong. Given to the next agent as lastError and shown in the queue status."
+                        },
+                        "retryAfterSeconds": {
+                          "type": "integer",
+                          "description": "With \"retry\": do not hand the row out before this many seconds, 0 to 86400. Default 0."
+                        }
+                      },
+                      "required": [
+                        "rowId",
+                        "claimToken",
+                        "outcome"
+                      ],
+                      "description": "A claim and how it ended"
+                    },
+                    "description": "1 to 100 claims"
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the list. Required when authenticating with a personal access key (pak_\u2026) \u2014 the key is not tied to a specific company so the server cannot infer it. Required when authenticating with a company API key only if the key belongs to a user who has access to multiple companies; otherwise it defaults to the key's company. Optional for JWT (dashboard) auth \u2014 defaults to the user's active company."
+                  }
+                },
+                "required": [
+                  "claims"
+                ],
+                "description": "Finish claimed rows.\n\nExample:\n{\"claims\": [{\"rowId\": \"<rowId>\", \"claimToken\": \"<claimToken>\", \"outcome\": \"completed\", \"values\": {\"Status\": \"Qualified\"}}]}"
+              }
+            }
+          },
+          "description": "The claims and how each one ended"
+        }
+      }
+    },
+    "/api/v0/lists/{listId}/queue/extend": {
+      "post": {
+        "tags": [
+          "Lists"
+        ],
+        "operationId": "lists_extendRowClaims",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid claim or leaseSeconds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "List not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "One result per claim; check extended on each",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rowId": {
+                            "type": "string",
+                            "description": "The row id"
+                          },
+                          "extended": {
+                            "type": "boolean",
+                            "description": "False when the claim is no longer valid: stop working on this row"
+                          },
+                          "leaseExpiresAt": {
+                            "type": "string",
+                            "description": "The new end of the lease (ISO 8601), when extended"
+                          },
+                          "leaseSeconds": {
+                            "type": "integer",
+                            "description": "Seconds from this reply until then"
+                          },
+                          "error": {
+                            "type": "string",
+                            "description": "Why it was not extended"
+                          }
+                        },
+                        "description": "What happened to one claim"
+                      }
+                    }
+                  },
+                  "description": "One result per claim, in the order sent"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Keep rows claimed with claimRows for longer when the work is not done yet.",
+        "description": "Call it before the lease ends. If extended is false, another agent may have\nthe row now: stop working on it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "claims": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "rowId": {
+                          "type": "string",
+                          "description": "The row id"
+                        },
+                        "claimToken": {
+                          "type": "string",
+                          "description": "The claimToken returned with it"
+                        }
+                      },
+                      "required": [
+                        "rowId",
+                        "claimToken"
+                      ],
+                      "description": "A claim, as returned when the row was claimed"
+                    },
+                    "description": "1 to 100 claims"
+                  },
+                  "leaseSeconds": {
+                    "type": "integer",
+                    "description": "Seconds before the rows go back to the queue unless they are finished or extended. 30 to 86400, default 600. Counted from now."
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the list. Required when authenticating with a personal access key (pak_\u2026) \u2014 the key is not tied to a specific company so the server cannot infer it. Required when authenticating with a company API key only if the key belongs to a user who has access to multiple companies; otherwise it defaults to the key's company. Optional for JWT (dashboard) auth \u2014 defaults to the user's active company."
+                  }
+                },
+                "required": [
+                  "claims"
+                ],
+                "description": "Claims to keep for longer"
+              }
+            }
+          },
+          "description": "The claims to keep"
+        }
+      }
+    },
+    "/api/v0/lists/{listId}/queue": {
+      "get": {
+        "tags": [
+          "Lists"
+        ],
+        "operationId": "lists_getRowQueueStatus",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "companyId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Company ID that owns the list. Required when authenticating with a personal access key (pak_\u2026) \u2014 the key is not tied to a specific company so the server cannot infer it. Required when authenticating with a company API key only if the key belongs to a user who has access to multiple companies; otherwise it defaults to the key's company. Optional for JWT (dashboard) auth \u2014 defaults to the user's active company."
+            },
+            "description": "Company ID that owns the list. Required when authenticating with a personal access key (pak_\u2026) \u2014 the key is not tied to a specific company so the server cannot infer it. Required when authenticating with a company API key only if the key belongs to a user who has access to multiple companies; otherwise it defaults to the key's company. Optional for JWT (dashboard) auth \u2014 defaults to the user's active company."
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "List not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Rows in each state, and the latest failed rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "description": "Rows in the list"
+                    },
+                    "available": {
+                      "type": "integer",
+                      "description": "Can be claimed now"
+                    },
+                    "delayed": {
+                      "type": "integer",
+                      "description": "Waiting for their retryAfterSeconds to pass"
+                    },
+                    "claimed": {
+                      "type": "integer",
+                      "description": "Held by an agent now"
+                    },
+                    "completed": {
+                      "type": "integer",
+                      "description": "Done"
+                    },
+                    "failed": {
+                      "type": "integer",
+                      "description": "Failed, or out of attempts"
+                    },
+                    "failedRows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rowId": {
+                            "type": "string",
+                            "description": "The row id"
+                          },
+                          "error": {
+                            "type": "string",
+                            "description": "The last error an agent gave, or null when agents took the row and never answered"
+                          },
+                          "attempts": {
+                            "type": "integer",
+                            "description": "Times it was claimed"
+                          },
+                          "claimedBy": {
+                            "type": "string",
+                            "description": "The last agent that held it"
+                          }
+                        },
+                        "description": "A row that failed"
+                      },
+                      "description": "The latest 50 failed rows"
+                    }
+                  },
+                  "description": "How many rows are in each state"
+                }
+              }
+            }
+          }
+        },
+        "summary": "See how far agents are through a list they work on with claimRows.",
+        "description": "Counts the rows that are available, delayed, claimed, completed and failed,\nand lists the latest failed rows with their errors. This is not the progress\nof a table action; for that use getActionQueueStatus."
+      }
+    },
+    "/api/v0/lists/{listId}/queue/requeue": {
+      "post": {
+        "tags": [
+          "Lists"
+        ],
+        "operationId": "lists_requeueRows",
+        "parameters": [
+          {
+            "name": "listId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Pass either rowIds or status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "List not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "How many rows were put back",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "requeued": {
+                      "type": "integer",
+                      "description": "Rows put back. Rows that were waiting, or held by an agent, are not counted."
+                    }
+                  },
+                  "description": "Result of putting rows back"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Put completed or failed rows back in the queue so agents can claim them again.",
+        "description": "Their attempts start over. The values on the rows are kept, and rows an\nagent holds right now are left alone.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rowIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "1 to 100 row ids"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Put back every row in this state: \"failed\" or \"completed\"",
+                    "enum": [
+                      "completed",
+                      "failed"
+                    ]
+                  },
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID that owns the list. Required when authenticating with a personal access key (pak_\u2026) \u2014 the key is not tied to a specific company so the server cannot infer it. Required when authenticating with a company API key only if the key belongs to a user who has access to multiple companies; otherwise it defaults to the key's company. Optional for JWT (dashboard) auth \u2014 defaults to the user's active company."
+                  }
+                },
+                "description": "Which finished rows to put back. Pass rowIds or status, not both."
+              }
+            }
+          },
+          "description": "Which finished rows to put back"
+        }
+      }
+    },
     "/api/v0/lists/{listId}/deduplicate": {
       "post": {
         "tags": [
@@ -30966,7 +31754,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -30974,7 +31762,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31254,7 +32042,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31262,7 +32050,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35182,7 +35970,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35190,7 +35978,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35254,7 +36042,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -35262,7 +36050,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36420,7 +37208,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36428,7 +37216,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38014,7 +38802,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38022,7 +38810,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38170,7 +38958,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38178,7 +38966,7 @@
             }
           },
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42487,7 +43275,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -42495,7 +43283,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -42555,7 +43343,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -42563,7 +43351,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -48605,7 +49393,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -48613,7 +49401,7 @@
             }
           },
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56831,7 +57619,7 @@
         "operationId": "content_getCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56839,7 +57627,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56939,7 +57727,7 @@
         "operationId": "content_useCanvasDesignMedia",
         "parameters": [
           {
-            "name": "canvasId",
+            "name": "videoId",
             "in": "path",
             "required": true,
             "schema": {
@@ -56947,7 +57735,7 @@
             }
           },
           {
-            "name": "videoId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -62127,7 +62915,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -62223,7 +63011,7 @@
           }
         }
       },
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -75572,7 +76360,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -75580,7 +76368,7 @@
             }
           },
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97625,7 +98413,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97633,7 +98421,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97692,7 +98480,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97700,7 +98488,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97788,7 +98576,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97796,7 +98584,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97857,7 +98645,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -97865,7 +98653,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98245,7 +99033,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98253,7 +99041,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98312,7 +99100,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98320,7 +99108,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98408,7 +99196,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98416,7 +99204,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98477,7 +99265,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98485,7 +99273,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103788,7 +104576,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103796,7 +104584,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104423,7 +105211,7 @@
         "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104431,7 +105219,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104507,7 +105295,7 @@
         "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104515,7 +105303,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104638,7 +105426,7 @@
         "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104646,7 +105434,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104843,7 +105631,7 @@
         "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -104851,7 +105639,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104946,7 +105734,7 @@
         "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -104954,7 +105742,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106230,7 +107018,7 @@
         "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -106238,7 +107026,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
