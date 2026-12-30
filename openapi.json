@@ -5130,7 +5130,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -5138,7 +5138,7 @@
             }
           },
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -9135,7 +9135,7 @@
         "operationId": "projects_getProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9143,7 +9143,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9278,7 +9278,7 @@
         "operationId": "projects_updateProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9286,7 +9286,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9451,7 +9451,7 @@
         "operationId": "projects_deleteProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -9459,7 +9459,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10358,7 +10358,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10366,7 +10366,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10476,7 +10476,7 @@
         "operationId": "projects_exportProjectFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10484,7 +10484,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10596,7 +10596,7 @@
         "operationId": "projects_publishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10604,7 +10604,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10751,7 +10751,7 @@
         "operationId": "projects_unpublishFile",
         "parameters": [
           {
-            "name": "project_id",
+            "name": "file_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -10759,7 +10759,7 @@
             }
           },
           {
-            "name": "file_id",
+            "name": "project_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -11646,7 +11646,7 @@
         "operationId": "memories_getMemory",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11654,7 +11654,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11752,7 +11752,7 @@
         "operationId": "memories_updateMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11760,7 +11760,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11888,7 +11888,7 @@
         "operationId": "memories_deleteMemoryRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11896,7 +11896,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11947,7 +11947,7 @@
         "operationId": "memories_toggleMemoryActiveRoute",
         "parameters": [
           {
-            "name": "companyId",
+            "name": "memoryId",
             "in": "path",
             "required": true,
             "schema": {
@@ -11955,7 +11955,7 @@
             }
           },
           {
-            "name": "memoryId",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -21206,6 +21206,13 @@
                       "type": "string",
                       "description": "Booking page the agent books meetings on"
                     },
+                    "paymentProductIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Products the agent can ask customers to pay for"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -21299,7 +21306,14 @@
                   },
                   "bookingPageId": {
                     "type": "string",
-                    "description": "Booking page (booking_listBookingPages) the agent offers open times from and books meetings on, on every channel. Null turns booking off"
+                    "description": "Booking page (booking_listBookingPages) the agent offers open times from and books meetings on, on every channel. When the page costs money, the customer has to pay before the booking is confirmed. Null turns booking off"
+                  },
+                  "paymentProductIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Products (payments_listProducts) the agent can ask customers to pay for, on every channel, at the product's own price. Needs Stripe connected under Payments. Empty turns it off"
                   },
                   "aiContactCaptureEnabled": {
                     "type": "boolean",
@@ -21474,6 +21488,13 @@
                           "bookingPageId": {
                             "type": "string",
                             "description": "Booking page the agent books meetings on"
+                          },
+                          "paymentProductIds": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Products the agent can ask customers to pay for"
                           },
                           "aiContactCaptureEnabled": {
                             "type": "boolean",
@@ -21650,6 +21671,13 @@
                       "type": "string",
                       "description": "Booking page the agent books meetings on"
                     },
+                    "paymentProductIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Products the agent can ask customers to pay for"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -21816,6 +21844,13 @@
                       "type": "string",
                       "description": "Booking page the agent books meetings on"
                     },
+                    "paymentProductIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Products the agent can ask customers to pay for"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -21909,7 +21944,14 @@
                   },
                   "bookingPageId": {
                     "type": "string",
-                    "description": "Booking page (booking_listBookingPages) the agent offers open times from and books meetings on, on every channel. Null turns booking off"
+                    "description": "Booking page (booking_listBookingPages) the agent offers open times from and books meetings on, on every channel. When the page costs money, the customer has to pay before the booking is confirmed. Null turns booking off"
+                  },
+                  "paymentProductIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Products (payments_listProducts) the agent can ask customers to pay for, on every channel, at the product's own price. Needs Stripe connected under Payments. Empty turns it off"
                   },
                   "aiContactCaptureEnabled": {
                     "type": "boolean",
@@ -22232,6 +22274,13 @@
                       "type": "string",
                       "description": "Booking page the agent books meetings on"
                     },
+                    "paymentProductIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Products the agent can ask customers to pay for"
+                    },
                     "aiContactCaptureEnabled": {
                       "type": "boolean",
                       "description": "Whether AI passively extracts contact info from conversations"
@@ -22532,7 +22581,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22540,7 +22589,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22602,7 +22651,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22610,7 +22659,7 @@
             }
           },
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27292,7 +27341,7 @@
         "operationId": "lists_deleteHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27300,7 +27349,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27366,7 +27415,7 @@
         "operationId": "lists_editHeader",
         "parameters": [
           {
-            "name": "listId",
+            "name": "headerId",
             "in": "path",
             "required": true,
             "schema": {
@@ -27374,7 +27423,7 @@
             }
           },
           {
-            "name": "headerId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34102,7 +34151,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34110,7 +34159,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34209,7 +34258,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34217,7 +34266,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36156,7 +36205,7 @@
         "operationId": "sequences_getMemberProfile",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "memberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36164,7 +36213,7 @@
             }
           },
           {
-            "name": "memberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -42143,9 +42192,32 @@
                     "type": "string",
                     "description": "Shown to visitors above the times"
                   },
+                  "kind": {
+                    "type": "string",
+                    "description": "One of meeting, class. A meeting is offered whenever the team is free in its hours; a class happens at its classTimes. Default meeting; it cannot change later"
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "description": "How many people can book the same time, 1 to 500. More than 1 makes it a group meeting. Default 1, or 10 for a class"
+                  },
+                  "maxSeats": {
+                    "type": "integer",
+                    "description": "How many spots one guest can book, 1 to 10. Default 1"
+                  },
+                  "classTimes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "When a class happens, in the time zone of hours: [{day: monday..sunday for every week, or date: \"2027-01-31\" for once, startTime: \"09:00\", hostUid (who teaches it; default the first team member)}]. The working hours are not used for a class; holidays and special dates are"
+                  },
+                  "payment": {
+                    "type": "object",
+                    "description": "What one spot costs: {productId} for a product from payments_listProducts, or {amount: \"45\", currency: \"USD\"}. Guests pay by card before the booking is confirmed, on every channel, agents included. Needs Stripe connected under Payments. Null is free"
+                  },
                   "durationMinutes": {
                     "type": "integer",
-                    "description": "Length: one of 15, 20, 30, 45, 60, 90, 120. Default 30"
+                    "description": "Length: one of 15, 20, 30, 45, 60, 75, 90, 120, 180, 240. Default 30"
                   },
                   "bufferMinutes": {
                     "type": "integer",
@@ -42293,9 +42365,32 @@
                     "type": "string",
                     "description": "Shown to visitors above the times"
                   },
+                  "kind": {
+                    "type": "string",
+                    "description": "One of meeting, class. A meeting is offered whenever the team is free in its hours; a class happens at its classTimes. Default meeting; it cannot change later"
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "description": "How many people can book the same time, 1 to 500. More than 1 makes it a group meeting. Default 1, or 10 for a class"
+                  },
+                  "maxSeats": {
+                    "type": "integer",
+                    "description": "How many spots one guest can book, 1 to 10. Default 1"
+                  },
+                  "classTimes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "When a class happens, in the time zone of hours: [{day: monday..sunday for every week, or date: \"2027-01-31\" for once, startTime: \"09:00\", hostUid (who teaches it; default the first team member)}]. The working hours are not used for a class; holidays and special dates are"
+                  },
+                  "payment": {
+                    "type": "object",
+                    "description": "What one spot costs: {productId} for a product from payments_listProducts, or {amount: \"45\", currency: \"USD\"}. Guests pay by card before the booking is confirmed, on every channel, agents included. Needs Stripe connected under Payments. Null is free"
+                  },
                   "durationMinutes": {
                     "type": "integer",
-                    "description": "Length: one of 15, 20, 30, 45, 60, 90, 120. Default 30"
+                    "description": "Length: one of 15, 20, 30, 45, 60, 75, 90, 120, 180, 240. Default 30"
                   },
                   "bufferMinutes": {
                     "type": "integer",
@@ -42489,7 +42584,7 @@
             "description": "Successful response"
           }
         },
-        "summary": "The open start times on a booking page, in UTC."
+        "summary": "The open start times on a booking page, in UTC. Group meetings and classes also get the spots left at each."
       }
     },
     "/api/v0/booking/pages/{pageId}/bookings": {
@@ -42513,7 +42608,7 @@
             "description": "Successful response"
           }
         },
-        "summary": "Book a meeting for a guest. They are emailed a confirmation with links to reschedule or cancel.",
+        "summary": "Book a meeting or a spot in a class for a guest. They are emailed a confirmation, or how to pay when it costs money.",
         "requestBody": {
           "required": true,
           "content": {
@@ -42552,6 +42647,14 @@
                   "timeZone": {
                     "type": "string",
                     "description": "Guest's IANA time zone, for their emails"
+                  },
+                  "seats": {
+                    "type": "integer",
+                    "description": "Spots to book, up to the page's maxSeats. Default 1"
+                  },
+                  "requirePayment": {
+                    "type": "boolean",
+                    "description": "On a page that costs money, the booking stays pending and the guest is emailed a link to pay within 24 hours (payUrl). False books it without payment. Default true"
                   }
                 },
                 "required": [
@@ -42645,6 +42748,16 @@
             "description": "Only this booking page"
           },
           {
+            "name": "sessionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this group meeting or class: everyone who booked it"
+            },
+            "description": "Only this group meeting or class: everyone who booked it"
+          },
+          {
             "name": "personId",
             "in": "query",
             "required": false,
@@ -42660,7 +42773,7 @@
             "description": "Successful response"
           }
         },
-        "summary": "List booked meetings: upcoming (soonest first), past or cancelled."
+        "summary": "List booked meetings and class spots: upcoming (soonest first, with those waiting for payment), past or cancelled."
       }
     },
     "/api/v0/booking/bookings/{bookingId}/reschedule": {
@@ -42734,6 +42847,54 @@
           }
         },
         "summary": "Cancel a meeting and take it off the calendar.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "companyId": {
+                    "type": "string",
+                    "description": "Company ID"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Why, for your own records"
+                  }
+                },
+                "required": [
+                  "companyId"
+                ],
+                "description": "Cancel a meeting. The guest is emailed."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v0/booking/sessions/{sessionId}/cancel": {
+      "post": {
+        "tags": [
+          "CRM"
+        ],
+        "operationId": "booking_cancelBookingSession",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "summary": "Cancel a group meeting or class for everyone who booked it (sessionId on their bookings).",
         "requestBody": {
           "required": true,
           "content": {
@@ -44010,7 +44171,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44018,7 +44179,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44078,7 +44239,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44086,7 +44247,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -45473,7 +45634,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45481,7 +45642,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45594,7 +45755,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45602,7 +45763,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63650,7 +63811,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -63746,7 +63907,7 @@
           }
         }
       },
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -94013,7 +94174,7 @@
         "operationId": "seo_projectLighthouseSnapshotRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94021,7 +94182,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94171,7 +94332,7 @@
         "operationId": "seo_exportLighthouseRoute",
         "parameters": [
           {
-            "name": "projectId",
+            "name": "snapshotId",
             "in": "path",
             "required": true,
             "schema": {
@@ -94179,7 +94340,7 @@
             }
           },
           {
-            "name": "snapshotId",
+            "name": "projectId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99148,7 +99309,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99156,7 +99317,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99215,7 +99376,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99223,7 +99384,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99311,7 +99472,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99319,7 +99480,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99380,7 +99541,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99388,7 +99549,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99768,7 +99929,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99776,7 +99937,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99835,7 +99996,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99843,7 +100004,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99931,7 +100092,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99939,7 +100100,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100000,7 +100161,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100008,7 +100169,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104561,7 +104722,7 @@
         "operationId": "app_builder_updateAppTable",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -104569,7 +104730,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104833,7 +104994,7 @@
         "operationId": "app_builder_listAppRows",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -104841,7 +105002,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -104980,7 +105141,7 @@
         "operationId": "app_builder_exportAppRows",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -104988,7 +105149,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105075,6 +105236,14 @@
         "operationId": "app_builder_updateAppRow",
         "parameters": [
           {
+            "name": "tableName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "rowId",
             "in": "path",
             "required": true,
@@ -105084,14 +105253,6 @@
           },
           {
             "name": "appId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -105213,6 +105374,14 @@
         "operationId": "app_builder_deleteAppRow",
         "parameters": [
           {
+            "name": "tableName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "rowId",
             "in": "path",
             "required": true,
@@ -105222,14 +105391,6 @@
           },
           {
             "name": "appId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -105460,7 +105621,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105468,7 +105629,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106095,7 +106256,7 @@
         "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106103,7 +106264,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106179,7 +106340,7 @@
         "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106187,7 +106348,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106310,7 +106471,7 @@
         "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106318,7 +106479,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106515,7 +106676,7 @@
         "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -106523,7 +106684,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106618,7 +106779,7 @@
         "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -106626,7 +106787,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107902,7 +108063,7 @@
         "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -107910,7 +108071,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
