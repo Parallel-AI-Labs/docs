@@ -4654,7 +4654,7 @@
         "operationId": "documents_getFileVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "documentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -4662,7 +4662,7 @@
             }
           },
           {
-            "name": "documentId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -5158,7 +5158,7 @@
         "operationId": "keys_getApiKey",
         "parameters": [
           {
-            "name": "name",
+            "name": "companyId",
             "in": "path",
             "required": true,
             "schema": {
@@ -5166,7 +5166,7 @@
             }
           },
           {
-            "name": "companyId",
+            "name": "name",
             "in": "path",
             "required": true,
             "schema": {
@@ -10379,7 +10379,7 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
@@ -10497,7 +10497,7 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
@@ -17334,7 +17334,7 @@
         "operationId": "organizations_updateOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -17342,7 +17342,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -17469,7 +17469,7 @@
         "operationId": "organizations_removeOrganizationMember",
         "parameters": [
           {
-            "name": "orgId",
+            "name": "memberUid",
             "in": "path",
             "required": true,
             "schema": {
@@ -17477,7 +17477,7 @@
             }
           },
           {
-            "name": "memberUid",
+            "name": "orgId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31863,7 +31863,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31871,7 +31871,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32151,7 +32151,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32159,7 +32159,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32901,7 +32901,7 @@
         "operationId": "sequences_getSequenceMemberTimeline",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32909,7 +32909,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33307,7 +33307,7 @@
         "operationId": "sequences_triggerSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33315,7 +33315,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33383,7 +33383,7 @@
         "operationId": "sequences_removeSequenceMember",
         "parameters": [
           {
-            "name": "sequenceMemberId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -33391,7 +33391,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "sequenceMemberId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36079,7 +36079,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36087,7 +36087,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36151,7 +36151,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36159,7 +36159,7 @@
             }
           },
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37317,7 +37317,7 @@
         "operationId": "crm_deleteNote",
         "parameters": [
           {
-            "name": "personId",
+            "name": "noteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -37325,7 +37325,7 @@
             }
           },
           {
-            "name": "noteId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38911,7 +38911,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38919,7 +38919,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39067,7 +39067,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39075,7 +39075,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -44355,7 +44355,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -44363,7 +44363,7 @@
             }
           },
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -50321,7 +50321,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50329,7 +50329,7 @@
             }
           },
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -57943,7 +57943,7 @@
         "operationId": "content_writeVideoScene",
         "parameters": [
           {
-            "name": "sceneId",
+            "name": "canvasId",
             "in": "path",
             "required": true,
             "schema": {
@@ -57951,7 +57951,7 @@
             }
           },
           {
-            "name": "canvasId",
+            "name": "sceneId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63843,7 +63843,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -63939,7 +63939,7 @@
           }
         }
       },
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -75754,7 +75754,7 @@
         "operationId": "landing_pages_getLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75762,7 +75762,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75801,7 +75801,7 @@
         "operationId": "landing_pages_updateLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75809,7 +75809,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75887,7 +75887,7 @@
         "operationId": "landing_pages_deleteLandingPageThread",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75895,7 +75895,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75936,7 +75936,7 @@
         "operationId": "landing_pages_stopLandingPageThreadRun",
         "parameters": [
           {
-            "name": "page_id",
+            "name": "thread_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -75944,7 +75944,7 @@
             }
           },
           {
-            "name": "thread_id",
+            "name": "page_id",
             "in": "path",
             "required": true,
             "schema": {
@@ -95124,6 +95124,26 @@
             "description": "Campaigns per page (1-100, default 25)"
           },
           {
+            "name": "listId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only campaigns to this Smart List"
+            },
+            "description": "Only campaigns to this Smart List"
+          },
+          {
+            "name": "scheduleType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only this schedule type (one of: now, scheduled, signup). \"signup\" lists them in the order a person gets them"
+            },
+            "description": "Only this schedule type (one of: now, scheduled, signup). \"signup\" lists them in the order a person gets them"
+          },
+          {
             "name": "summary",
             "in": "query",
             "required": false,
@@ -95249,7 +95269,11 @@
                           },
                           "scheduleType": {
                             "type": "string",
-                            "description": "Schedule type (now, scheduled)"
+                            "description": "Schedule type (now, scheduled, signup)"
+                          },
+                          "signupDelayMinutes": {
+                            "type": "integer",
+                            "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                           },
                           "scheduledAt": {
                             "type": "string",
@@ -95506,7 +95530,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -95691,7 +95719,11 @@
                   },
                   "scheduleType": {
                     "type": "string",
-                    "description": "Schedule type (one of: now, scheduled). Default: now"
+                    "description": "Schedule type (one of: now, scheduled, signup). Default: now"
+                  },
+                  "signupDelayMinutes": {
+                    "type": "integer",
+                    "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                   },
                   "scheduledAt": {
                     "type": "string",
@@ -95861,7 +95893,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -96124,7 +96160,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -96309,7 +96349,11 @@
                   },
                   "scheduleType": {
                     "type": "string",
-                    "description": "Schedule type (one of: now, scheduled)"
+                    "description": "Schedule type (one of: now, scheduled, signup)"
+                  },
+                  "signupDelayMinutes": {
+                    "type": "integer",
+                    "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                   },
                   "scheduledAt": {
                     "type": "string",
@@ -96553,7 +96597,7 @@
         "operationId": "marketing_campaigns_restoreCampaignVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96561,7 +96605,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -96689,7 +96733,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -96955,7 +97003,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -97221,7 +97273,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -97347,8 +97403,8 @@
             }
           }
         },
-        "summary": "Begin sending a draft campaign immediately, or resume a paused one.",
-        "description": "The campaign must have a senderProfileId, listId, subject, and bodyHtml.\nOnce this returns, the per-minute cron paces the actual sends so delivery\nis spread out over time \u2014 expect the status to stay in \"sending\" while the\nbacklog drains, then flip to \"sent\" when the list is exhausted.\n\nA campaign that runs out of credits becomes \"paused\". It continues by\nitself if credits are added within 3 days; after that, call this to send to\nthe remaining recipients. Nobody is emailed twice."
+        "summary": "Begin sending a draft campaign immediately, or resume a paused one. Turns",
+        "description": "on an email sent when people sign up (scheduleType \"signup\").\n\nThe campaign must have a senderProfileId, listId, subject, and bodyHtml.\nOnce this returns, the per-minute cron paces the actual sends so delivery\nis spread out over time \u2014 expect the status to stay in \"sending\" while the\nbacklog drains, then flip to \"sent\" when the list is exhausted.\n\nA campaign that runs out of credits becomes \"paused\". It continues by\nitself if credits are added within 3 days; after that, call this to send to\nthe remaining recipients. Nobody is emailed twice."
       }
     },
     "/api/v0/marketing-campaigns/{campaignId}/ab-winner": {
@@ -97487,7 +97543,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -97774,7 +97834,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -98065,7 +98129,11 @@
                     },
                     "scheduleType": {
                       "type": "string",
-                      "description": "Schedule type (now, scheduled)"
+                      "description": "Schedule type (now, scheduled, signup)"
+                    },
+                    "signupDelayMinutes": {
+                      "type": "integer",
+                      "description": "With scheduleType \"signup\": how many minutes after signing up a person gets this email, 0 for right away (4320 is 3 days). An email sent right away ignores the sending windows. The app calls these Automations; several on one list make a series. Turn one on with the send action and off with cancel. While on, its status is \"sending\" and it goes once to each person who confirms on the list's signup page, submits a form that adds to the list, or is added by the list's webhook. People already on the list, imported or typed in never get it."
                     },
                     "scheduledAt": {
                       "type": "string",
@@ -98192,7 +98260,7 @@
           }
         },
         "summary": "Cancel a scheduled campaign so it will not begin sending, or a paused",
-        "description": "one so it will not continue.\n\nOnly campaigns in \"scheduled\" or \"paused\" status can be cancelled.\nCampaigns that are sending or sent cannot be cancelled."
+        "description": "one so it will not continue.\n\nAlso turns off an email sent when people sign up (scheduleType \"signup\"):\npeople still waiting for it will not get it. Other campaigns that are\nsending or sent cannot be cancelled."
       }
     },
     "/api/v0/marketing-campaigns/{campaignId}/test-send": {
@@ -98766,7 +98834,7 @@
         "operationId": "marketing_campaigns_deleteCampaignRecipient",
         "parameters": [
           {
-            "name": "recipientId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -98774,7 +98842,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "recipientId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99341,7 +99409,7 @@
         "operationId": "marketing_campaigns_getCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99349,7 +99417,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99408,7 +99476,7 @@
         "operationId": "marketing_campaigns_updateCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99416,7 +99484,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99504,7 +99572,7 @@
         "operationId": "marketing_campaigns_deleteCampaignEmailBuilderThread",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99512,7 +99580,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99573,7 +99641,7 @@
         "operationId": "marketing_campaigns_stopCampaignEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "threadId",
+            "name": "campaignId",
             "in": "path",
             "required": true,
             "schema": {
@@ -99581,7 +99649,7 @@
             }
           },
           {
-            "name": "campaignId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102716,7 +102784,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -102724,7 +102792,7 @@
             }
           },
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105527,7 +105595,7 @@
         "operationId": "app_builder_updateAppRow",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105535,7 +105603,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105665,7 +105733,7 @@
         "operationId": "app_builder_deleteAppRow",
         "parameters": [
           {
-            "name": "rowId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105673,7 +105741,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "rowId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105912,7 +105980,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105920,7 +105988,7 @@
             }
           },
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106547,7 +106615,7 @@
         "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106555,7 +106623,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106631,7 +106699,7 @@
         "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106639,7 +106707,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106762,7 +106830,7 @@
         "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106770,7 +106838,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
