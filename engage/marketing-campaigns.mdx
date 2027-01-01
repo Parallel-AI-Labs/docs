@@ -52,6 +52,21 @@ You don't need a separate Smart List for each audience. Add a column that labels
 - Recipients are picked when sending starts. Rows added or relabeled after that don't join a campaign that is already sending.
 - Through the API or MCP, set `listConditions` on the campaign, for example `{"combinator": "AND", "filters": [{"field": "Segment", "operator": "equals", "value": "Customer"}], "groups": []}`.
 
+### By what people did with earlier emails
+
+Next to your list's columns, **Send only to rows where** has **Email opened**, **Email clicked** and **Email sent**. Each can be in the last number of days, not in the last number of days, ever, or never.
+
+- To win back quiet readers, use `Email opened`, `Not in the last`, `90` days, and add `Email sent`, `Ever` so people you have never emailed are left out.
+- Opens by security scanners and mail privacy tools don't count.
+- Through the API or MCP, use the fields `engagement.opened`, `engagement.clicked` and `engagement.sent` in `listConditions` with the operators `in_last_days`, `not_in_last_days`, `ever` and `never`.
+
+## Showing a Block to Some People
+
+One campaign can read differently for different people. In the Visual Builder, select a block, then click **Edit** in the bar under the email to choose who sees it, by your list's columns or by what they did with earlier emails. Everyone else gets the email without that block.
+
+- It works on single blocks, sections and wrappers, but not on one column of a section.
+- Test emails show every block. Your public archive leaves out blocks that only some people see.
+
 ## A/B Testing
 
 Test up to three versions of a campaign on part of the list, then send the best one to everyone else.
@@ -102,6 +117,10 @@ edit the question, two to six answers, fonts, and button colors in the right pan
 The saved `bodyDocument` owns the poll definition and styling; the server derives
 the campaign's `poll` and rendered `bodyHtml` from it.
 
+### Follow-up questions
+
+Turn a poll into a short survey: with the Poll block selected, open **Follow-up questions** and add up to five, each multiple choice or a written answer. The vote counts as soon as someone clicks. The other questions are on the page they land on, and all of them are optional. Answers are in the campaign's report under **Poll Results**.
+
 ### HTML campaigns through the API or MCP
 
 Supply `bodyHtml` without `bodyDocument`. The campaign's `poll` field owns the
@@ -142,6 +161,17 @@ On update, nonblank `bodyHtml` without `bodyDocument` clears the previous visual
 document and switches the campaign to HTML editing. If you supply a visual
 document containing a Poll block, edit that block instead: its definition takes
 precedence over a separately supplied `poll` field.
+
+## Your Archive and Web Versions
+
+- **Archive page:** a public page with your past emails. Its link is under **Categories**. Choose **Show in archive** from a campaign's menu, or check **Show in the public archive** in its settings. Campaigns are left out unless you do. Names and other merge fields are removed.
+- **View in browser:** drag the **Web version** block into an email to add a link that opens that reader's own copy as a web page.
+
+## Signup Forms on Your Website
+
+Under **Categories**, pick a list in **Signup page**, then copy the code in **On your website** into your site. **Inline** shows the form in the page, and **Popup** opens it from a link.
+
+People confirm from an email before they join the list. The list's **Signup Source** column says where each person came from: the **Source** you name in the code, or your website's address. To track a link you share, add `?source=Instagram` to the end of the signup page link.
 
 ## Campaign Statuses
 
