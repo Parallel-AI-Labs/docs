@@ -10379,7 +10379,7 @@
       }
     },
     "/api/v0/projects/{project_id}/files/{file_id}/export": {
-      "get": {
+      "post": {
         "tags": [
           "Projects"
         ],
@@ -10497,7 +10497,7 @@
           "description": "POST exports current editor content without saving; GET exports the saved file"
         }
       },
-      "post": {
+      "get": {
         "tags": [
           "Projects"
         ],
@@ -22609,7 +22609,7 @@
         "operationId": "agents_checkConversationActivity",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22617,7 +22617,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22679,7 +22679,7 @@
         "operationId": "agents_getConversationDetails",
         "parameters": [
           {
-            "name": "agentId",
+            "name": "sessionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -22687,7 +22687,7 @@
             }
           },
           {
-            "name": "sessionId",
+            "name": "agentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26582,7 +26582,7 @@
         "operationId": "lists_deleteTableAction",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26590,7 +26590,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26688,7 +26688,7 @@
         "operationId": "lists_getActionSummary",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26696,7 +26696,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26816,7 +26816,7 @@
         "operationId": "lists_getActionQueueStatus",
         "parameters": [
           {
-            "name": "actionId",
+            "name": "listId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26824,7 +26824,7 @@
             }
           },
           {
-            "name": "listId",
+            "name": "actionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31863,7 +31863,7 @@
         "operationId": "sequences_updateSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -31871,7 +31871,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32151,7 +32151,7 @@
         "operationId": "sequences_deleteSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -32159,7 +32159,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34183,7 +34183,7 @@
         "operationId": "sequences_editSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34191,7 +34191,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34290,7 +34290,7 @@
         "operationId": "sequences_previewSequenceExecution",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "executionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -34298,7 +34298,7 @@
             }
           },
           {
-            "name": "executionId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36079,7 +36079,7 @@
         "operationId": "sequences_testSequenceStep",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36087,7 +36087,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36151,7 +36151,7 @@
         "operationId": "sequences_sendTestEmail",
         "parameters": [
           {
-            "name": "sequenceId",
+            "name": "stepId",
             "in": "path",
             "required": true,
             "schema": {
@@ -36159,7 +36159,7 @@
             }
           },
           {
-            "name": "stepId",
+            "name": "sequenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38911,7 +38911,7 @@
         "operationId": "crm_updatePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -38919,7 +38919,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39067,7 +39067,7 @@
         "operationId": "crm_deletePersonActivity",
         "parameters": [
           {
-            "name": "personId",
+            "name": "activityId",
             "in": "path",
             "required": true,
             "schema": {
@@ -39075,7 +39075,7 @@
             }
           },
           {
-            "name": "activityId",
+            "name": "personId",
             "in": "path",
             "required": true,
             "schema": {
@@ -44203,7 +44203,7 @@
         "operationId": "inbox_getUniboxSmsThread",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44211,7 +44211,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44271,7 +44271,7 @@
         "operationId": "inbox_sendUniboxSms",
         "parameters": [
           {
-            "name": "contactNumber",
+            "name": "phoneNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44279,7 +44279,7 @@
             }
           },
           {
-            "name": "phoneNumber",
+            "name": "contactNumber",
             "in": "path",
             "required": true,
             "schema": {
@@ -44355,7 +44355,7 @@
         "operationId": "inbox_getUniboxLinkedInThread",
         "parameters": [
           {
-            "name": "integrationId",
+            "name": "profileKey",
             "in": "path",
             "required": true,
             "schema": {
@@ -44363,7 +44363,7 @@
             }
           },
           {
-            "name": "profileKey",
+            "name": "integrationId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45666,7 +45666,7 @@
         "operationId": "inbox_sendDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45674,7 +45674,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45787,7 +45787,7 @@
         "operationId": "inbox_deleteDraft",
         "parameters": [
           {
-            "name": "draftId",
+            "name": "inboxId",
             "in": "path",
             "required": true,
             "schema": {
@@ -45795,7 +45795,7 @@
             }
           },
           {
-            "name": "inboxId",
+            "name": "draftId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50321,7 +50321,7 @@
         "operationId": "content_openContentImageCanvas",
         "parameters": [
           {
-            "name": "imageId",
+            "name": "contentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -50329,7 +50329,7 @@
             }
           },
           {
-            "name": "contentId",
+            "name": "imageId",
             "in": "path",
             "required": true,
             "schema": {
@@ -63843,7 +63843,7 @@
       }
     },
     "/api/v0/co-founder/accounts/{slot}/posting-schedule": {
-      "put": {
+      "delete": {
         "tags": [
           "Co-Founder"
         ],
@@ -63939,7 +63939,7 @@
           }
         }
       },
-      "delete": {
+      "put": {
         "tags": [
           "Co-Founder"
         ],
@@ -77288,7 +77288,7 @@
         "operationId": "forms_deleteFormResponse",
         "parameters": [
           {
-            "name": "formId",
+            "name": "responseId",
             "in": "path",
             "required": true,
             "schema": {
@@ -77296,7 +77296,7 @@
             }
           },
           {
-            "name": "responseId",
+            "name": "formId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100077,7 +100077,7 @@
         "operationId": "marketing_campaigns_getTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100085,7 +100085,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100144,7 +100144,7 @@
         "operationId": "marketing_campaigns_updateTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100152,7 +100152,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100240,7 +100240,7 @@
         "operationId": "marketing_campaigns_deleteTemplateEmailBuilderThread",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100248,7 +100248,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100309,7 +100309,7 @@
         "operationId": "marketing_campaigns_stopTemplateEmailBuilderThreadRun",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -100317,7 +100317,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103158,7 +103158,7 @@
         "operationId": "marketing_campaigns_restoreTemplateVersion",
         "parameters": [
           {
-            "name": "templateId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103166,7 +103166,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "templateId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103974,7 +103974,7 @@
         "operationId": "app_builder_revertAppRevision",
         "parameters": [
           {
-            "name": "appId",
+            "name": "revisionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -103982,7 +103982,7 @@
             }
           },
           {
-            "name": "revisionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105455,7 +105455,7 @@
         "operationId": "app_builder_updateAppTable",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -105463,7 +105463,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105727,7 +105727,7 @@
         "operationId": "app_builder_listAppRows",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -105735,7 +105735,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105874,7 +105874,7 @@
         "operationId": "app_builder_exportAppRows",
         "parameters": [
           {
-            "name": "appId",
+            "name": "tableName",
             "in": "path",
             "required": true,
             "schema": {
@@ -105882,7 +105882,7 @@
             }
           },
           {
-            "name": "tableName",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -105969,14 +105969,6 @@
         "operationId": "app_builder_updateAppRow",
         "parameters": [
           {
-            "name": "appId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "tableName",
             "in": "path",
             "required": true,
@@ -105986,6 +105978,14 @@
           },
           {
             "name": "rowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106107,14 +106107,6 @@
         "operationId": "app_builder_deleteAppRow",
         "parameters": [
           {
-            "name": "appId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "tableName",
             "in": "path",
             "required": true,
@@ -106124,6 +106116,14 @@
           },
           {
             "name": "rowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106354,7 +106354,7 @@
         "operationId": "app_builder_restoreAppVersion",
         "parameters": [
           {
-            "name": "appId",
+            "name": "versionId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106362,7 +106362,7 @@
             }
           },
           {
-            "name": "versionId",
+            "name": "appId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106989,7 +106989,7 @@
         "operationId": "website_builder_getWebsiteThreadMessages",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -106997,7 +106997,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107073,7 +107073,7 @@
         "operationId": "website_builder_patchWebsiteThread",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107081,7 +107081,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107204,7 +107204,7 @@
         "operationId": "website_builder_stopWebsiteThreadRun",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "threadId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107212,7 +107212,7 @@
             }
           },
           {
-            "name": "threadId",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107409,7 +107409,7 @@
         "operationId": "website_builder_mergeWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -107417,7 +107417,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -107512,7 +107512,7 @@
         "operationId": "website_builder_discardWebsiteBranch",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -107520,7 +107520,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
@@ -108796,7 +108796,7 @@
         "operationId": "website_builder_websiteBranchDiff",
         "parameters": [
           {
-            "name": "websiteId",
+            "name": "branch",
             "in": "path",
             "required": true,
             "schema": {
@@ -108804,7 +108804,7 @@
             }
           },
           {
-            "name": "branch",
+            "name": "websiteId",
             "in": "path",
             "required": true,
             "schema": {
